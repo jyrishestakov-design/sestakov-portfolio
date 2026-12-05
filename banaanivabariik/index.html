@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Banaanivabariik · shesta.eu</title>
+<meta name="description" content="Banaanivabariik — ajas rändav point-and-click seiklus, kus punklaulja Banaan muudab Eesti ajalugu. Arenduses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#121110; --panel:#1b1a17; --line:#33302a; --fg:#efe9da; --muted:#a39d8c;
+  --banana:#f5d33f; --banana-ink:#151410; --punk:#e5484d; --soviet:#c8382e; --green:#8fbf5a;
+  --display:"Rubik Mono One","Impact",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--mono);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 60px;
+  background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:4px 4px}
+a{color:var(--banana)}
+.wrap{max-width:900px;margin:0 auto}
+.back{color:var(--muted);text-decoration:none;font-weight:600}.back:hover{color:var(--banana)}
+
+/* hero */
+.hero{position:relative;margin:22px 0 18px;padding:28px 22px 24px;background:var(--banana);color:var(--banana-ink);
+  clip-path:polygon(0 4%,100% 0,98% 92%,3% 100%);}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(28px,8vw,62px);line-height:.95;margin:0;letter-spacing:-.02em;
+  text-transform:uppercase;transform:rotate(-1.5deg)}
+.hero p{margin:12px 0 0;max-width:56ch;font-weight:500}
+.stamp{position:absolute;right:18px;bottom:16px;border:3px solid var(--soviet);color:var(--soviet);font-family:var(--display);font-size:12px;
+  padding:4px 8px;transform:rotate(8deg);background:rgba(245,211,63,.6)}
+.hari{display:inline-block;width:.8em;height:.8em;vertical-align:-.05em}
+
+/* toolbar */
+.bar{position:sticky;top:0;z-index:5;background:rgba(18,17,16,.94);backdrop-filter:blur(6px);padding:10px 0;border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar input{flex:1 1 180px;min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--fg);font:inherit;padding:7px 10px;border-radius:3px}
+.bar input:focus{outline:2px solid var(--banana);outline-offset:0}
+.chip{font:inherit;font-size:13px;font-weight:600;background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:6px 10px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--banana);color:var(--banana-ink);border-color:var(--banana)}
+.toc{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:thin}
+.toc a{flex:none;font-size:13px;text-decoration:none;color:var(--muted);border-bottom:2px solid transparent;padding:2px 4px}
+.toc a:hover,.toc a.on{color:var(--banana);border-color:var(--banana)}
+
+/* sections */
+section.card{margin:18px 0;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--banana);border-radius:3px}
+section.card:nth-of-type(3n+2){border-left-color:var(--punk)}
+section.card:nth-of-type(3n){border-left-color:var(--green)}
+section.card>h2{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(17px,3.6vw,22px);text-transform:uppercase;cursor:pointer;
+  padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;user-select:none}
+section.card>h2::after{content:"–";color:var(--muted);font-family:var(--mono)}
+section.card.closed>h2::after{content:"+"}
+section.card.closed .body{display:none}
+.body{padding:0 18px 16px}
+.body h3{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--banana);margin:18px 0 6px}
+.body p{margin:8px 0}
+.body ul{margin:8px 0;padding-left:1.2em}
+.body li{margin:4px 0}
+.body li::marker{content:"✶ ";color:var(--banana)}
+blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid var(--banana);background:rgba(245,211,63,.07);font-style:italic}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;padding:1px 7px;border-radius:2px;vertical-align:1px;margin:0 2px}
+.tag.idee{background:var(--punk);color:#fff}
+.tag.kanon{background:var(--green);color:#10140a}
+mark{background:var(--banana);color:var(--banana-ink)}
+.hidden{display:none!important}
+.empty{color:var(--muted);text-align:center;padding:30px 0}
+.err{border:1px dashed var(--punk);padding:16px;color:var(--muted)}
+
+/* minimäng */
+#demo{margin:26px 0;border:2px solid var(--banana);border-radius:3px;background:#0c0c0b}
+#demo header{background:var(--banana);color:var(--banana-ink);font-family:var(--display);font-size:14px;padding:8px 14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#demo header label{font-family:var(--mono);font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center;cursor:pointer}
+.scene{display:grid;grid-template-columns:1fr;gap:14px;padding:14px}
+@media(min-width:700px){.scene{grid-template-columns:1.2fr 1fr}}
+.room{position:relative;aspect-ratio:4/3;background:linear-gradient(#2b3a3a 0 62%,#3b2f2a 62%);border:1px solid var(--line);overflow:hidden;
+  background-image:linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(#2b3a3a 0 62%,#3b2f2a 62%);
+  background-size:22px 22px,22px 22px,100% 100%}
+.hot{position:absolute;font:inherit;font-size:12px;font-weight:600;color:var(--fg);background:rgba(0,0,0,.55);border:1px dashed rgba(245,211,63,.6);border-radius:3px;
+  padding:4px 6px;cursor:pointer;line-height:1.2;text-align:center;max-width:44%}
+.hot:hover,.hot:focus-visible{background:var(--banana);color:var(--banana-ink);outline:none}
+.hot.done{opacity:.35;pointer-events:none;text-decoration:line-through}
+.hot:disabled{opacity:.35;cursor:not-allowed}
+.log{font-size:14px;min-height:190px;max-height:290px;overflow:auto;border:1px solid var(--line);padding:10px;background:var(--bg)}
+.log p{margin:0 0 8px}
+.log .b{color:var(--banana)}
+.log .sys{color:var(--muted);font-style:italic}
+.inv{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.inv span{font-size:12px;border:1px solid var(--banana);color:var(--banana);padding:2px 7px;border-radius:2px}
+.choices{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.choices button{font:inherit;font-size:14px;text-align:left;background:var(--panel);color:var(--fg);border:1px solid var(--line);padding:7px 10px;border-radius:3px;cursor:pointer}
+.choices button:hover,.choices button:focus-visible{border-color:var(--banana);color:var(--banana);outline:none}
+.foot{color:var(--muted);font-size:13px;margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← shesta.eu</a>
+
+  <div class="hero">
+    <span class="stamp">ARENDUSES</span>
+    <h1>Banaani&shy;vabariik</h1>
+    <p>Ajas rändav point-and-click seiklus, kus punklaulja Banaan muudab Eesti ajalugu. Ajamasina nimi on PERESTROIKA.</p>
+  </div>
+
+  <div class="bar" role="search">
+    <input id="q" type="search" placeholder="Otsi märkmetest…" aria-label="Otsi">
+    <button class="chip" data-f="all" aria-pressed="true">Kõik</button>
+    <button class="chip" data-f="kanon" aria-pressed="false">Kanooniline</button>
+    <button class="chip" data-f="idee" aria-pressed="false">Ideed</button>
+  </div>
+  <nav class="toc" id="toc" aria-label="Sisukord"></nav>
+
+  <div id="content"><p class="empty">Laen sisu…</p></div>
+
+  <div id="demo" aria-label="Vannitoa minidemo">
+    <header><span>▶ PROOVI: VANNITUBA</span><label><input type="checkbox" id="hard"> raskem versioon</label></header>
+    <div class="scene">
+      <div class="room" id="room">
+        <button class="hot" style="left:4%;top:64%;width:52%" data-a="vann">🛁 vann</button>
+        <button class="hot" style="right:4%;top:5%" data-a="kapp">🪞 peeglikapp</button>
+        <button class="hot" style="left:4%;top:44%" data-a="shampoon">🧴 kollane šampoon</button>
+        <button class="hot" style="right:4%;top:27%" data-a="tangid">tangid</button>
+        <button class="hot" style="left:4%;top:25%" data-a="hari">juuksehari</button>
+        <button class="hot" style="left:4%;top:5%" data-a="tv">📺 kõrvaltoa telekas</button>
+        <button class="hot" style="right:4%;top:66%" data-a="uks">🚪 uks</button>
+      </div>
+      <div>
+        <div class="log" id="log" aria-live="polite"></div>
+        <div class="choices" id="choices"></div>
+        <div class="inv" id="inv"></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="foot">Märkmed täienevad. <span class="tag kanon">KANOONILINE</span> = kirja pandud ja kehtib, <span class="tag idee">IDEE</span> = toorik. © Jüri-Illimar Reinberg-Šestakov</p>
+</div>
+
+<script>
+/* ---------- väike markdown → HTML ---------- */
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function inline(s){
+  s=esc(s);
+  s=s.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>");
+  s=s.replace(/\[(.+?)\]\((https?:[^)]+|[^)]+)\)/g,'<a href="$2">$1</a>');
+  s=s.replace(/\[IDEE\]/g,'<span class="tag idee">IDEE</span>').replace(/\[KANOONILINE\]/g,'<span class="tag kanon">KANOONILINE</span>');
+  return s;
+}
+function md(src){
+  const lines=src.replace(/\r/g,"").split("\n");let out="",list=false,para=[];
+  const flush=()=>{if(para.length){out+="<p>"+inline(para.join(" "))+"</p>";para=[]}};
+  const endList=()=>{if(list){out+="</ul>";list=false}};
+  for(const raw of lines){
+    const l=raw.trimEnd();
+    if(!l.trim()){flush();endList();continue}
+    let m;
+    if(m=l.match(/^(#{1,3})\s+(.*)/)){flush();endList();out+=`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`;continue}
+    if(m=l.match(/^\s*[-*]\s+(.*)/)){flush();if(!list){out+="<ul>";list=true}out+="<li>"+inline(m[1])+"</li>";continue}
+    if(m=l.match(/^>\s?(.*)/)){flush();endList();out+="<blockquote>"+inline(m[1])+"</blockquote>";continue}
+    endList();para.push(l.trim());
+  }
+  flush();endList();return out;
+}
+
+/* ---------- sisu laadimine ja sektsioonid ---------- */
+const content=document.getElementById("content"),toc=document.getElementById("toc");
+function slug(s){return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function build(text){
+  const tmp=document.createElement("div");tmp.innerHTML=md(text);
+  const h1=tmp.querySelector("h1");if(h1)h1.remove();
+  const lead=tmp.querySelector("blockquote");if(lead&&lead===tmp.firstElementChild){document.querySelector(".hero p").innerHTML=lead.innerHTML;lead.remove()}
+  content.innerHTML="";toc.innerHTML="";
+  let sec=null;
+  [...tmp.children].forEach(el=>{
+    if(el.tagName==="H2"){
+      sec=document.createElement("section");sec.className="card";sec.id=slug(el.textContent);
+      const body=document.createElement("div");body.className="body";
+      sec.append(el,body);content.append(sec);
+      el.addEventListener("click",()=>sec.classList.toggle("closed"));
+      el.tabIndex=0;el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();sec.classList.toggle("closed")}});
+      const a=document.createElement("a");a.href="#"+sec.id;a.textContent=el.textContent;toc.append(a);
+    }else if(sec){sec.lastChild.append(el)}else{content.append(el)}
+  });
+  content.querySelectorAll("section.card").forEach(s=>{
+    s.querySelectorAll(".body > *").forEach(el=>{el.dataset.txt=el.textContent.toLowerCase()});
+  });
+  applyFilter();
+}
+fetch("sisu.md",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(build)
+  .catch(()=>{content.innerHTML='<p class="err">Sisu faili <code>sisu.md</code> ei õnnestunud laadida. Lehte tuleb vaadata serveri kaudu (nt shesta.eu), mitte otse failist.</p>'});
+
+/* ---------- otsing ja filter ---------- */
+let mode="all";const q=document.getElementById("q");
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
+  mode=b.dataset.f;document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));applyFilter();
+}));
+q.addEventListener("input",applyFilter);
+function applyFilter(){
+  const term=q.value.trim().toLowerCase();let any=false;
+  content.querySelectorAll("section.card").forEach(s=>{
+    const hasTag=t=>s.querySelector(".tag."+t);
+    let show=mode==="all"||!!hasTag(mode);
+    // elementide tasemel filter: ideede režiimis näita ainult IDEE-märgisega ridu ja pealkirju
+    s.querySelectorAll(".body > *").forEach(el=>{
+      let ok=true;
+      if(mode!=="all"&&el.tagName!=="H3"){
+        ok=!!el.querySelector(".tag."+mode)||(el.tagName==="UL"&&[...el.children].some(li=>li.querySelector(".tag."+mode)));
+        if(el.tagName==="UL")[...el.children].forEach(li=>li.classList.toggle("hidden",!li.querySelector(".tag."+mode)));
+      }else if(el.tagName==="UL")[...el.children].forEach(li=>li.classList.remove("hidden"));
+      if(term&&!el.dataset.txt.includes(term))ok=false;
+      el.classList.toggle("hidden",!ok&&!(mode!=="all"&&el.tagName==="H3"&&!term));
+    });
+    if(term&&!s.textContent.toLowerCase().includes(term))show=false;
+    if(term&&show)s.classList.remove("closed");
+    s.classList.toggle("hidden",!show);if(show)any=true;
+    const a=toc.querySelector(`a[href="#${s.id}"]`);if(a)a.classList.toggle("hidden",!show);
+  });
+  let e=content.querySelector(".empty");
+  if(!any&&content.querySelector("section")){if(!e){e=document.createElement("p");e.className="empty";content.append(e)}e.textContent="Midagi ei leitud."}
+  else if(e&&content.querySelector("section"))e.remove();
+}
+/* aktiivne sisukorra link */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){toc.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id))}}),{rootMargin:"-30% 0px -60% 0px"});
+new MutationObserver(()=>content.querySelectorAll("section.card").forEach(s=>io.observe(s))).observe(content,{childList:true});
+
+/* ---------- vannitoa minidemo (Stseen 1 järgi) ---------- */
+const log=document.getElementById("log"),choices=document.getElementById("choices"),invEl=document.getElementById("inv"),hard=document.getElementById("hard");
+let S;
+function say(t,c){const p=document.createElement("p");if(c)p.className=c;p.innerHTML=t;log.append(p);log.scrollTop=log.scrollHeight}
+function inv(){invEl.innerHTML=[...S.inv].map(i=>`<span>${i}</span>`).join("")}
+function reset(){
+  S={inBath:true,water:true,inv:new Set(),kapp:false,lakkVisible:false,angry:0,hariTehtud:false,wantsBack:false};
+  log.innerHTML="";choices.innerHTML="";document.querySelectorAll(".hot").forEach(h=>{h.classList.remove("done");h.disabled=false});
+  say("Vahune vann. Vaht loksub pisut ja välja vupsab Banaani pea. Pea keskele on vaht moodustanud punkariharja kujulise riba.","sys");
+  say("Banaan seisab peegli ees, pühib vahu minema. Nägu mossis, põrnitseb ta peegelpilti. Siis vajub ta vanni tagasi.","sys");
+  say("„Ma pean vastuvõtu jaoks harja pähe tegema, aga ei viitsi...“","b");
+  inv();persuade();
+}
+const need=()=>{const n=["kollane šampoon","juuksetangid","juuksehari","haaknõel"];if(hard.checked)n.push("juukselakk");return n};
+function backToBath(){
+  S.wantsBack=true;S.inBath=true;
+  say("Banaan lööb käega ja pugeb vanni tagasi.","sys");
+  say("„Ma pean vastuvõtu jaoks harja pähe tegema, aga ei viitsi...“","b");
+  persuade();
+}
+function persuade(){
+  choices.innerHTML="";
+  say("<b>Mängija:</b> „Tee hari pähe!“ &nbsp; <span class='b'>Banaan: „Miks?“</span>");
+  ["Sest punk on põhiline.","Sest presidendile meeldib.","Sest juhe on koos.","Sest ma tahan presidendi vastuvõtul öelda, et minge oma poliitikaga p.. – ja sel ajal peab hari peas olema."]
+  .forEach(t=>{const b=document.createElement("button");b.textContent="„"+t+"“";b.onclick=()=>{say("<b>Mängija:</b> „"+t+"“");S.inBath=false;S.wantsBack=false;choices.innerHTML="";say("Banaan ronib vannist välja.","sys");checkHari()};choices.append(b)});
+}
+function got(item,btn){S.inv.add(item);inv();if(btn)btn.classList.add("done");say("Leitud: <b>"+item+"</b>.","sys");if(need().every(n=>S.inv.has(n)))checkHari();else backToBath()}
+function checkHari(){
+  if(S.hariTehtud||S.inBath)return;
+  if(need().every(n=>S.inv.has(n))){
+    S.hariTehtud=true;say("Kõik olemas. Banaan teeb kollase harja pähe"+(hard.checked?" ja laseb selle juukselakiga üle":"")+".","sys");
+    say("🍌 Uks elutuppa on lahti. (Stseen 2 tuleb…)","b");
+  }
+}
+document.getElementById("room").addEventListener("click",e=>{
+  const b=e.target.closest(".hot");if(!b)return;const a=b.dataset.a;
+  if(S.hariTehtud&&a!=="uks"){say("Hari on juba peas.","sys");return}
+  if(S.inBath&&a!=="vann"){say("Banaan lesib vannis. Enne tuleb ta välja meelitada.","sys");if(!choices.children.length)persuade();return}
+  switch(a){
+    case "vann":
+      if(S.inBath){if(!choices.children.length)persuade();return}
+      if(S.water){S.water=false;say("Banaan laseb vanni tühjaks. Põhjas lebab uppunud kollane mängupart.","sys");return}
+      if(!S.inv.has("haaknõel")){say("Mängupardi sees on haaknõel.","sys");got("haaknõel");return}
+      if(hard.checked&&S.lakkVisible&&!S.inv.has("juukselakk")){got("juukselakk");return}
+      say(hard.checked&&!S.lakkVisible?"Vann on tühi. Vanni all on midagi, aga ligi ei pääse.":"Tühi vann.","sys");return;
+    case "kapp":
+      if(!S.inv.has("haaknõel")){say("Peeglikapp on lukus.","sys");return}
+      say("Haaknõelaga muugib Banaan peeglikapi lahti.","sys");b.classList.add("done");return;
+    case "shampoon":got("kollane šampoon",b);return;
+    case "tangid":
+      if(!document.querySelector('[data-a="kapp"]').classList.contains("done")){say("Juuksetangid on peeglikapis.","sys");return}
+      got("juuksetangid",b);return;
+    case "hari":got("juuksehari",b);return;
+    case "tv":
+      say("Kõrvaltoa telekast kostab poliitiline vahepala.","sys");
+      if(hard.checked&&!S.lakkVisible){S.angry++;if(S.angry>=2){S.lakkVisible=true;say("Banaan vihastab ja lööb vanni jalaga. Vann vajub viltu ja ühe nurga alt paistab juukselakk.","b")}else say("Banaan hakkab närvi minema…","sys")}
+      return;
+    case "uks":
+      if(S.hariTehtud){say("Banaan astub elutuppa. Telekas mängivad uudised.","sys");return}
+      say("„Ma pean vastuvõtu jaoks harja pähe tegema, aga ei viitsi...“","b");return;
+  }
+});
+hard.addEventListener("change",reset);
+reset();
+</script>
+</body>
+</html>
