@@ -49,7 +49,7 @@
         "id": "log",
         "enabled": true,
         "title": "Shot Log",
-        "countLabel": "Valitud tööd 1999–2025",
+        "countLabel": "Valitud tööd 1999–2026",
         "menuLabel": "Shot Log",
         "inMenu": true,
         "notice": ""
@@ -166,6 +166,174 @@
     "works": [
       {
         "todo": false,
+        "title": "Jäneda mõis",
+        "titleEn": "",
+        "roles": "Motion design · 3D-animatsioon",
+        "year": "2023–26",
+        "role": "Teleklipid ja sotsiaalmeedia animatsioonid: Talupäevad, Aiapäevad (Blenderi 3D-lilled), Sügislaat, Presidendimatk, Jules Verne",
+        "type": "Ürituste reklaamid, püsiklient",
+        "duration": "",
+        "tools": "After Effects, Blender",
+        "producer": "Jäneda Mõis OÜ",
+        "director": "",
+        "cinematographer": "",
+        "source": "",
+        "format": "",
+        "camera": "",
+        "lens": "",
+        "fps": "",
+        "link": "",
+        "note": ""
+      },
+      {
+        "todo": false,
+        "title": "Chicken or Egg",
+        "titleEn": "",
+        "roles": "Mänguteaser · AI",
+        "year": "2026",
+        "role": "Mängu teaser: After Effects ja generatiivne AI",
+        "type": "Mäng",
+        "duration": "",
+        "tools": "After Effects, generatiivne AI",
+        "producer": "",
+        "director": "",
+        "cinematographer": "",
+        "source": "",
+        "format": "",
+        "camera": "",
+        "lens": "",
+        "fps": "",
+        "link": "",
+        "note": ""
+      },
+      {
+        "todo": false,
+        "title": "Aapo Mõra",
+        "titleEn": "",
+        "roles": "Logoanimatsioon",
+        "year": "2026",
+        "role": "Animeeritud ja joonistuv logo",
+        "type": "Muusikaprojekt",
+        "duration": "",
+        "tools": "After Effects",
+        "producer": "",
+        "director": "",
+        "cinematographer": "",
+        "source": "",
+        "format": "",
+        "camera": "",
+        "lens": "",
+        "fps": "",
+        "link": "",
+        "note": ""
+      },
+      {
+        "todo": false,
+        "title": "Villa Nyambu, Bali",
+        "titleEn": "",
+        "roles": "3D · AI-renderdused · montaaž",
+        "year": "2026",
+        "role": "Arhitektuurivideo Blenderi ja AI-renderdustega",
+        "type": "Arhitektuurivisualiseering",
+        "duration": "",
+        "tools": "Blender, AI, DaVinci Resolve",
+        "producer": "",
+        "director": "",
+        "cinematographer": "",
+        "source": "",
+        "format": "",
+        "camera": "",
+        "lens": "",
+        "fps": "",
+        "link": "",
+        "note": ""
+      },
+      {
+        "todo": false,
+        "title": "Eestimaa võimlemispidu 2026",
+        "titleEn": "",
+        "roles": "Tegelasanimatsioon",
+        "year": "2026",
+        "role": "Loomtegelaste animatsioonid (koos Mart Anderssoniga)",
+        "type": "Suursündmus",
+        "duration": "",
+        "tools": "After Effects",
+        "producer": "",
+        "director": "",
+        "cinematographer": "",
+        "source": "",
+        "format": "",
+        "camera": "",
+        "lens": "",
+        "fps": "",
+        "link": "",
+        "note": ""
+      },
+      {
+        "todo": false,
+        "title": "Ood armastusele",
+        "titleEn": "",
+        "roles": "Tiitrid · plakat · promoklipid",
+        "year": "2026",
+        "role": "Lavastuse tiitrid, plakat ja promoklipid",
+        "type": "Lavastus",
+        "duration": "",
+        "tools": "After Effects, Motion, DaVinci Resolve",
+        "producer": "",
+        "director": "",
+        "cinematographer": "",
+        "source": "",
+        "format": "",
+        "camera": "",
+        "lens": "",
+        "fps": "",
+        "link": "",
+        "note": ""
+      },
+      {
+        "todo": false,
+        "title": "VÄLJASÕIT",
+        "titleEn": "",
+        "roles": "Logoanimatsioon · tiitripakett",
+        "year": "2026",
+        "role": "Sarja visuaalne identiteet: animeeritud logo ja Fusioni tiitripakett DaVinci Resolve'ile",
+        "type": "Dokumentaalsari",
+        "duration": "",
+        "tools": "DaVinci Resolve Fusion, After Effects",
+        "producer": "",
+        "director": "",
+        "cinematographer": "",
+        "source": "",
+        "format": "",
+        "camera": "",
+        "lens": "",
+        "fps": "",
+        "link": "",
+        "note": ""
+      },
+      {
+        "todo": false,
+        "title": "Muhu Veinitalu",
+        "titleEn": "",
+        "roles": "Motion design · logoanimatsioon",
+        "year": "2026",
+        "role": "Kodulehe hero-animatsioon, logoanimatsioon ja veinituuri video",
+        "type": "Brändivideo",
+        "duration": "",
+        "tools": "After Effects",
+        "producer": "",
+        "director": "",
+        "cinematographer": "",
+        "source": "",
+        "format": "",
+        "camera": "",
+        "lens": "",
+        "fps": "",
+        "link": "",
+        "note": ""
+      },
+      {
+        "todo": false,
         "title": "Laulu- ja tantsupidu 2025",
         "titleEn": "",
         "roles": "Reklaammaterjalid · animeeritud visuaalid",
@@ -174,6 +342,69 @@
         "type": "Suursündmus",
         "duration": "",
         "tools": "",
+        "producer": "",
+        "director": "",
+        "cinematographer": "",
+        "source": "",
+        "format": "",
+        "camera": "",
+        "lens": "",
+        "fps": "",
+        "link": "",
+        "note": ""
+      },
+      {
+        "todo": false,
+        "title": "Greenlit Productions",
+        "titleEn": "",
+        "roles": "Logoanimatsioon",
+        "year": "2024",
+        "role": "Filmistuudio logoanimatsioonid",
+        "type": "Brändigraafika, Soome",
+        "duration": "",
+        "tools": "After Effects",
+        "producer": "Greenlit Productions (Soome)",
+        "director": "",
+        "cinematographer": "",
+        "source": "",
+        "format": "",
+        "camera": "",
+        "lens": "",
+        "fps": "",
+        "link": "",
+        "note": ""
+      },
+      {
+        "todo": false,
+        "title": "KV Stuudio / Villu Veski",
+        "titleEn": "",
+        "roles": "Logoanimatsioon · tiitrid",
+        "year": "2024",
+        "role": "Animeeritud logo ja tiitrialus (Blender geometry nodes, After Effects)",
+        "type": "Brändigraafika",
+        "duration": "",
+        "tools": "Blender, After Effects",
+        "producer": "",
+        "director": "",
+        "cinematographer": "",
+        "source": "",
+        "format": "",
+        "camera": "",
+        "lens": "",
+        "fps": "",
+        "link": "",
+        "note": ""
+      },
+      {
+        "todo": false,
+        "title": "Tööriistapood: Milwaukee, Stihl, DeWalt",
+        "titleEn": "",
+        "roles": "Kampaaniavideod",
+        "year": "2024–25",
+        "role": "Kampaania- ja SALE-klipid püst-, rõht- ja ruutformaadis",
+        "type": "Reklaamkampaaniad",
+        "duration": "",
+        "tools": "After Effects, DaVinci Resolve",
         "producer": "",
         "director": "",
         "cinematographer": "",
@@ -393,6 +624,27 @@
         "lens": "",
         "fps": "",
         "link": "https://www.efis.ee/en/person/12420",
+        "note": ""
+      },
+      {
+        "todo": false,
+        "title": "Olerex · Teeline",
+        "titleEn": "",
+        "roles": "Telereklaamid",
+        "year": "2013",
+        "role": "Telereklaamid eesti ja vene keeles (15 ja 45 s)",
+        "type": "Telereklaam",
+        "duration": "",
+        "tools": "",
+        "producer": "",
+        "director": "",
+        "cinematographer": "",
+        "source": "",
+        "format": "",
+        "camera": "",
+        "lens": "",
+        "fps": "",
+        "link": "",
         "note": ""
       },
       {
@@ -748,7 +1000,7 @@
       },
       {
         "title": "Shot Log",
-        "countLabel": "Selected works 1999–2025",
+        "countLabel": "Selected works 1999–2026",
         "menuLabel": "Shot Log",
         "id": "log"
       },
@@ -832,9 +1084,64 @@
     ],
     "works": [
       {
+        "roles": "Motion design · 3D animation",
+        "role": "TV spots and social media animations: Farm Days, Garden Days (Blender 3D flowers), Autumn Fair, President's Hike, Jules Verne",
+        "type": "Event commercials, regular client"
+      },
+      {
+        "roles": "Game teaser · AI",
+        "role": "Game teaser: After Effects and generative AI",
+        "type": "Game"
+      },
+      {
+        "roles": "Logo animation",
+        "role": "Animated and self-drawing logo",
+        "type": "Music project"
+      },
+      {
+        "roles": "3D · AI renders · editing",
+        "role": "Architectural video with Blender and AI renders",
+        "type": "Architectural visualisation"
+      },
+      {
+        "roles": "Character animation",
+        "role": "Animal character animations (with Mart Andersson)",
+        "type": "Major event"
+      },
+      {
+        "roles": "Titles · poster · promo clips",
+        "role": "Titles, poster and promo clips for the production",
+        "type": "Stage production"
+      },
+      {
+        "roles": "Logo animation · title package",
+        "role": "Visual identity of the series: animated logo and a Fusion title package for DaVinci Resolve",
+        "type": "Documentary series"
+      },
+      {
+        "roles": "Motion design · logo animation",
+        "role": "Website hero animation, logo animation and wine tour video",
+        "type": "Brand video"
+      },
+      {
         "roles": "Promotional materials · animated visuals",
         "role": "Animated visuals, promotional materials (with Marko Kekishev)",
         "type": "Major event"
+      },
+      {
+        "roles": "Logo animation",
+        "role": "Logo animations for the film studio",
+        "type": "Brand graphics, Finland"
+      },
+      {
+        "roles": "Logo animation · titles",
+        "role": "Animated logo and lower thirds (Blender geometry nodes, After Effects)",
+        "type": "Brand graphics"
+      },
+      {
+        "roles": "Campaign videos",
+        "role": "Campaign and sale clips in vertical, horizontal and square formats",
+        "type": "Ad campaigns"
       },
       {
         "roles": "VFX · animation",
@@ -885,6 +1192,11 @@
         "roles": "Camera · VFX · editing",
         "role": "Camera, VFX, editing",
         "type": "Music documentary"
+      },
+      {
+        "roles": "TV commercials",
+        "role": "TV commercials in Estonian and Russian (15 and 45 s)",
+        "type": "TV commercial"
       },
       {
         "roles": "Camera · editor · ETV",
@@ -1015,7 +1327,7 @@
       },
       {
         "title": "Shot Log",
-        "countLabel": "Valitut työt 1999–2025",
+        "countLabel": "Valitut työt 1999–2026",
         "menuLabel": "Shot Log",
         "id": "log"
       },
@@ -1099,9 +1411,64 @@
     ],
     "works": [
       {
+        "roles": "Motion design · 3D-animaatio",
+        "role": "TV-mainokset ja somen animaatiot: Maatilapäivät, Puutarhapäivät (Blenderin 3D-kukat), Syysmarkkinat, Presidentin vaellus, Jules Verne",
+        "type": "Tapahtumamainokset, vakioasiakas"
+      },
+      {
+        "roles": "Peliteaser · AI",
+        "role": "Pelin teaser: After Effects ja generatiivinen tekoäly",
+        "type": "Peli"
+      },
+      {
+        "roles": "Logoanimaatio",
+        "role": "Animoitu ja itsestään piirtyvä logo",
+        "type": "Musiikkiprojekti"
+      },
+      {
+        "roles": "3D · AI-renderöinnit · leikkaus",
+        "role": "Arkkitehtuurivideo Blenderillä ja tekoälyrenderöinneillä",
+        "type": "Arkkitehtuurivisualisointi"
+      },
+      {
+        "roles": "Hahmoanimaatio",
+        "role": "Eläinhahmojen animaatiot (yhdessä Mart Anderssonin kanssa)",
+        "type": "Suurtapahtuma"
+      },
+      {
+        "roles": "Tekstit · juliste · promoklipit",
+        "role": "Esityksen tekstit, juliste ja promoklipit",
+        "type": "Näyttämöesitys"
+      },
+      {
+        "roles": "Logoanimaatio · tekstipaketti",
+        "role": "Sarjan visuaalinen ilme: animoitu logo ja Fusion-tekstipaketti DaVinci Resolveen",
+        "type": "Dokumenttisarja"
+      },
+      {
+        "roles": "Motion design · logoanimaatio",
+        "role": "Kotisivun hero-animaatio, logoanimaatio ja viinikierroksen video",
+        "type": "Brändivideo"
+      },
+      {
         "roles": "Mainosmateriaalit · animoidut visuaalit",
         "role": "Animoidut visuaalit, mainosmateriaalit (yhdessä Marko Kekishevin kanssa)",
         "type": "Suurtapahtuma"
+      },
+      {
+        "roles": "Logoanimaatio",
+        "role": "Elokuvayhtiön logoanimaatiot",
+        "type": "Brändigrafiikka, Suomi"
+      },
+      {
+        "roles": "Logoanimaatio · tekstit",
+        "role": "Animoitu logo ja tekstipohjat (Blender geometry nodes, After Effects)",
+        "type": "Brändigrafiikka"
+      },
+      {
+        "roles": "Kampanjavideot",
+        "role": "Kampanja- ja alennusklipit pysty-, vaaka- ja neliöformaatissa",
+        "type": "Mainoskampanjat"
       },
       {
         "roles": "VFX · animaatio",
@@ -1152,6 +1519,11 @@
         "roles": "Kuvaus · VFX · leikkaus",
         "role": "Kuvaus, VFX, leikkaus",
         "type": "Musiikkidokumentti"
+      },
+      {
+        "roles": "TV-mainokset",
+        "role": "TV-mainokset viroksi ja venäjäksi (15 ja 45 s)",
+        "type": "TV-mainos"
       },
       {
         "roles": "Kuvaus · leikkaaja · ETV",
