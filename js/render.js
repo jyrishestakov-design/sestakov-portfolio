@@ -214,6 +214,44 @@
       return sec;
     },
 
+    // Tootevideote rida (9:16 demod). Hiir peale = klipp mängib; puutetundlikul ekraanil mängib nähtav klipp.
+    demos: function (section) {
+      var s = shell(section, 'demos');
+      if (section.title) s.wrap.appendChild(secHead(section));
+      var row = el('div', 'demo-row'), vids = [];
+      var canHover = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      (section.items || []).forEach(function (it) {
+        if (!it || !it.video) return;
+        var fig = el('figure', 'demo');
+        var v = document.createElement('video');
+        v.src = it.video; if (it.poster) v.poster = it.poster;
+        v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata';
+        v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+        if (it.title) v.setAttribute('aria-label', it.title);
+        fig.appendChild(v);
+        if (it.title) fig.appendChild(el('figcaption', null, it.title));
+        var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); fig.classList.add('on'); };
+        var stop = function () { v.pause(); fig.classList.remove('on'); };
+        if (canHover) {
+          fig.addEventListener('mouseenter', play);
+          fig.addEventListener('mouseleave', stop);
+        }
+        fig.addEventListener('click', function () { if (v.paused) play(); else stop(); });
+        fig._play = play; fig._stop = stop;
+        vids.push(fig); row.appendChild(fig);
+      });
+      s.wrap.appendChild(row);
+      // Puutetundlik: mängib see klipp, mis on kõige rohkem nähtaval
+      if (!canHover && !reduce && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.intersectionRatio >= 0.7) e.target._play(); else e.target._stop(); });
+        }, { threshold: [0, 0.7, 1] });
+        vids.forEach(function (f) { io.observe(f); });
+      }
+      return s.sec;
+    },
+
     hero: function (section, data) {
       var settings = data.settings || {};
       var sec = html(

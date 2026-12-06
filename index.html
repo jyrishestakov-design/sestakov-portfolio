@@ -233,6 +233,18 @@
   }
 
   /* ============ REEL ============ */
+  /* Tootevideod (9:16 demod kõrvuti) */
+  .demos { padding-top: clamp(1rem, 3vw, 2rem) !important; padding-bottom: clamp(1rem, 3vw, 2rem) !important; }
+  .demo-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.5rem, 1.4vw, 1rem); }
+  .demo { margin: 0; position: relative; cursor: pointer; }
+  .demo video { display: block; width: 100%; aspect-ratio: 9/16; object-fit: cover; background: var(--surface); border: 1px solid var(--line); transition: transform .25s ease, border-color .25s ease; }
+  .demo.on video { border-color: var(--accent); transform: translateY(-3px); }
+  .demo figcaption { font-family: var(--font-mono, monospace); font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-dim); margin-top: .45rem; }
+  .demo.on figcaption { color: var(--ink); }
+  @media (max-width: 900px) {
+    .demo-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 44vw; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .4rem; }
+    .demo { scroll-snap-align: center; }
+  }
   .reel { display: grid; grid-template-columns: minmax(0,1fr) minmax(0, 22rem); gap: clamp(1.4rem, 4vw, 3rem); align-items: end; }
   .reel .frame { aspect-ratio: 16/9; }
   .reel h3 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.8rem, 5vw, 3.2rem); margin: 0 0 .6rem; line-height: 1; letter-spacing: -.02em; }

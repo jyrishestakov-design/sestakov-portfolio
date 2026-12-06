@@ -37,6 +37,48 @@
     },
     "sections": [
       {
+        "type": "demos",
+        "id": "demos",
+        "enabled": true,
+        "title": "Tootevideod",
+        "countLabel": "Blender · 9:16 · TikTok/Reels",
+        "menuLabel": "Demod",
+        "inMenu": false,
+        "notice": "",
+        "items": [
+          {
+            "id": "kohvitass",
+            "title": "Kohvitass",
+            "video": "/content/uploads/demos/kohvitass-et.mp4",
+            "poster": "/content/uploads/demos/kohvitass-et.jpg"
+          },
+          {
+            "id": "alupurk",
+            "title": "Alumiiniumpurk",
+            "video": "/content/uploads/demos/alupurk-et.mp4",
+            "poster": "/content/uploads/demos/alupurk-et.jpg"
+          },
+          {
+            "id": "telefon",
+            "title": "Telefon / TikTok",
+            "video": "/content/uploads/demos/telefon-et.mp4",
+            "poster": "/content/uploads/demos/telefon-et.jpg"
+          },
+          {
+            "id": "pudel",
+            "title": "Klaaspudel",
+            "video": "/content/uploads/demos/pudel-et.mp4",
+            "poster": "/content/uploads/demos/pudel-et.jpg"
+          },
+          {
+            "id": "konserv",
+            "title": "Konserv: vabasta oma mõtted",
+            "video": "/content/uploads/demos/konserv-et.mp4",
+            "poster": "/content/uploads/demos/konserv-et.jpg"
+          }
+        ]
+      },
+      {
         "type": "hero",
         "id": "top",
         "enabled": true,
@@ -1055,6 +1097,44 @@
     },
     "sections": [
       {
+        "id": "demos",
+        "title": "Product clips",
+        "countLabel": "Blender · 9:16 · TikTok/Reels",
+        "menuLabel": "Demos",
+        "items": [
+          {
+            "id": "kohvitass",
+            "title": "Coffee cup",
+            "video": "/content/uploads/demos/kohvitass-en.mp4",
+            "poster": "/content/uploads/demos/kohvitass-en.jpg"
+          },
+          {
+            "id": "alupurk",
+            "title": "Aluminium can",
+            "video": "/content/uploads/demos/alupurk-en.mp4",
+            "poster": "/content/uploads/demos/alupurk-en.jpg"
+          },
+          {
+            "id": "telefon",
+            "title": "Phone / TikTok",
+            "video": "/content/uploads/demos/telefon-en.mp4",
+            "poster": "/content/uploads/demos/telefon-en.jpg"
+          },
+          {
+            "id": "pudel",
+            "title": "Glass bottle",
+            "video": "/content/uploads/demos/pudel-en.mp4",
+            "poster": "/content/uploads/demos/pudel-en.jpg"
+          },
+          {
+            "id": "konserv",
+            "title": "Tin can: free your mind",
+            "video": "/content/uploads/demos/konserv-en.mp4",
+            "poster": "/content/uploads/demos/konserv-en.jpg"
+          }
+        ]
+      },
+      {
         "id": "top"
       },
       {
@@ -1417,6 +1497,44 @@
       "availability": "Avoin uusille projekteille · freelance tai osa-aikainen · etätyö Virossa ja ulkomailla"
     },
     "sections": [
+      {
+        "id": "demos",
+        "title": "Tuotevideot",
+        "countLabel": "Blender · 9:16 · TikTok/Reels",
+        "menuLabel": "Demot",
+        "items": [
+          {
+            "id": "kohvitass",
+            "title": "Kahvikuppi",
+            "video": "/content/uploads/demos/kohvitass-en.mp4",
+            "poster": "/content/uploads/demos/kohvitass-en.jpg"
+          },
+          {
+            "id": "alupurk",
+            "title": "Alumiinitölkki",
+            "video": "/content/uploads/demos/alupurk-en.mp4",
+            "poster": "/content/uploads/demos/alupurk-en.jpg"
+          },
+          {
+            "id": "telefon",
+            "title": "Puhelin / TikTok",
+            "video": "/content/uploads/demos/telefon-en.mp4",
+            "poster": "/content/uploads/demos/telefon-en.jpg"
+          },
+          {
+            "id": "pudel",
+            "title": "Lasipullo",
+            "video": "/content/uploads/demos/pudel-en.mp4",
+            "poster": "/content/uploads/demos/pudel-en.jpg"
+          },
+          {
+            "id": "konserv",
+            "title": "Säilyke: free your mind",
+            "video": "/content/uploads/demos/konserv-en.mp4",
+            "poster": "/content/uploads/demos/konserv-en.jpg"
+          }
+        ]
+      },
       {
         "id": "top"
       },

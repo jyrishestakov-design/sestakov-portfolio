@@ -43,6 +43,7 @@ RENDER_KEYS = {
     'text': {'body'}, 'textImage': {'body', 'image', 'imageSide'},
     'gallery': {'images'}, 'video': {'embedUrl', 'caption'},
     'games': {'viking', 'ufo'},
+    'demos': {'items'},
 }
 types = {t['name']: t for t in top['sections'].get('types', [])}
 check(set(types) == set(RENDER_KEYS), f'sektsioonitüübid erinevad: {sorted(set(types) ^ set(RENDER_KEYS))}')

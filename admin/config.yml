@@ -115,6 +115,29 @@ collections:
                   - { label: "Mustandi märkus (kollane kast)", name: "notice", widget: "text", required: false, i18n: true }
                   - { label: "Viking Rider", name: "viking", widget: "boolean", default: true, i18n: duplicate }
                   - { label: "UFO", name: "ufo", widget: "boolean", default: true, i18n: duplicate, hint: "Kui mõlemad on sees, jooksevad demod kõrvuti ja külastaja valib, kumba mängida." }
+              - label: "Tootevideod (9:16 demod kõrvuti)"
+                name: "demos"
+                widget: "object"
+                fields:
+                  - { label: "Sees", name: "enabled", widget: "boolean", default: true, i18n: duplicate }
+                  - { label: "Ankur (aadressi #osa, ladina tähed)", name: "id", widget: "string", i18n: duplicate, pattern: ['^[a-z0-9-]+$', "Ainult väikesed ladina tähed, numbrid ja sidekriips"] }
+                  - { label: "Pealkiri", name: "title", widget: "string", required: false, i18n: true }
+                  - { label: "Väike tekst pealkirja kõrval", name: "countLabel", widget: "string", required: false, i18n: true }
+                  - { label: "Menüü tekst", name: "menuLabel", widget: "string", required: false, i18n: true }
+                  - { label: "Näita menüüs", name: "inMenu", widget: "boolean", default: false, i18n: duplicate }
+                  - { label: "Mustandi märkus (kollane kast)", name: "notice", widget: "text", required: false, i18n: true }
+                  - label: "Klipid"
+                    name: "items"
+                    widget: "list"
+                    i18n: true
+                    required: false
+                    summary: "{{fields.title}}"
+                    hint: "Igas keeles saab panna oma keele video (nt ingliskeelsel lehel ingliskeelne klipp). Hiirega peale minnes klipp mängib."
+                    fields:
+                      - { label: "Id", name: "id", widget: "string", i18n: duplicate }
+                      - { label: "Pealkiri", name: "title", widget: "string", required: false, i18n: true }
+                      - { label: "Video (mp4, 9:16)", name: "video", widget: "file", required: false, i18n: true }
+                      - { label: "Kaanepilt", name: "poster", widget: "image", required: false, i18n: true }
               - label: "Avaplokk (nimi ja rollid)"
                 name: "hero"
                 widget: "object"
