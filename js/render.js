@@ -221,7 +221,9 @@
         '<span class="br bl"></span><span class="br brr"></span><span class="cross"></span>' +
         '<span class="hud-corner tl">A-CAM · 01</span><span class="hud-corner tr">● REC</span>' +
         '<span class="hud-corner bl">3200K · f/2.0</span><span class="hud-corner brc">24 FPS</span>' +
-        '<div class="eyebrow"></div><h1></h1><div class="hero-foot"><p></p><span class="scrollcue"></span></div>' +
+        '<div class="eyebrow"></div><h1></h1><p class="hero-role"></p><p class="hero-avail"></p>' +
+        '<div class="hero-cta"></div><div class="hero-foot"><p></p><span class="scrollcue"></span></div>' +
+        '<div class="hero-clients"></div>' +
         '</div></div></section>');
       sec.id = section.id || 'top';
       var parts = (settings.name || '').split(' ');
@@ -235,6 +237,31 @@
       var eyebrow = sec.querySelector('.eyebrow');
       (settings.roles || []).forEach(function (r) { eyebrow.appendChild(el('span', 'on', r)); });
       if (settings.location) eyebrow.appendChild(el('span', null, settings.location));
+      var role = sec.querySelector('.hero-role');
+      if (settings.headline) role.textContent = settings.headline; else role.remove();
+      var avail = sec.querySelector('.hero-avail');
+      if (settings.availability) { avail.appendChild(el('span', 'dot')); avail.appendChild(document.createTextNode(settings.availability)); }
+      else avail.remove();
+      var cta = sec.querySelector('.hero-cta');
+      var reelBtn = el('a', 'btn', S('ctaReel')); reelBtn.href = '#reel'; cta.appendChild(reelBtn);
+      var em = settings.contactEmail;
+      var email = (em && em.user && em.domain) ? (em.user + '@' + em.domain) : '';
+      if (email) { var mail = el('a', 'btn btn-ghost', S('ctaContact')); mail.href = 'mailto:' + email; cta.appendChild(mail); }
+      var direct = el('span', 'hero-direct');
+      if (email) { var ma = el('a', null, email); ma.href = 'mailto:' + email; direct.appendChild(ma); }
+      if (settings.contactPhone) {
+        var tel = el('a', null, settings.contactPhone); tel.href = 'tel:' + settings.contactPhone.replace(/\s+/g, '');
+        if (email) direct.appendChild(document.createTextNode(' · '));
+        direct.appendChild(tel);
+      }
+      cta.appendChild(direct);
+      var cl = sec.querySelector('.hero-clients'), clients = (settings.clients || []).filter(Boolean);
+      if (clients.length) {
+        cl.appendChild(el('span', 'k', S('clientsLabel')));
+        var ul = el('ul');
+        clients.forEach(function (c) { ul.appendChild(el('li', null, c)); });
+        cl.appendChild(ul);
+      } else cl.remove();
       sec.querySelector('.hero-foot p').textContent = settings.statement || '';
       sec.querySelector('.scrollcue').textContent = S('scrollcue', (data.works || []).length);
       return sec;
@@ -246,11 +273,30 @@
       s.wrap.appendChild(flag(section.notice));
       var list = el('div', 'log');
       var realCount = works.filter(function (w) { return !w.todo; }).length, seen = 0;
+      var cats = [];
       works.forEach(function (w) {
         var label = '— —';
         if (!w.todo) { label = String(realCount - seen).padStart(2, '0'); seen++; }
-        list.appendChild(buildEntry(w, label));
+        var entry = buildEntry(w, label);
+        if (w.category) { entry.setAttribute('data-cat', w.category); if (cats.indexOf(w.category) < 0) cats.push(w.category); }
+        list.appendChild(entry);
       });
+      if (cats.length > 1) {
+        var bar = el('div', 'log-filter'); bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', S('filterLabel'));
+        var pick = function (cat, btn) {
+          Array.prototype.forEach.call(bar.children, function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+          Array.prototype.forEach.call(list.children, function (e) {
+            e.hidden = !!cat && e.getAttribute('data-cat') !== cat;
+          });
+        };
+        [''].concat(cats).forEach(function (c, i) {
+          var b = el('button', null, c || S('filterAll')); b.type = 'button';
+          b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+          b.addEventListener('click', function () { pick(c, b); });
+          bar.appendChild(b);
+        });
+        s.wrap.appendChild(bar);
+      }
       s.wrap.appendChild(list);
       return s.sec;
     },

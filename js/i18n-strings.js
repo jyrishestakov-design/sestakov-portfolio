@@ -3,6 +3,7 @@
 (function (root) {
   var api = {
     et: {
+      ctaReel: '▶ Vaata töid', ctaContact: 'Kirjuta mulle', clientsLabel: 'Koostöös', filterAll: 'Kõik', filterLabel: 'Filtreeri töid',
       fill: '— täida —',
       scrollcue: '↓ Keri — {n} logitud tööd',
       f_role: 'Roll', f_type: 'Tüüp', f_year: 'Aasta', f_duration: 'Kestus', f_tools: 'Tööriistad',
@@ -33,6 +34,7 @@
       gamesLabel: 'Minimängud: Viking Rider ja UFO'
     },
     en: {
+      ctaReel: '▶ Watch work', ctaContact: 'Get in touch', clientsLabel: 'Worked with', filterAll: 'All', filterLabel: 'Filter works',
       fill: '— to be added —',
       scrollcue: '↓ Scroll — {n} logged works',
       f_role: 'Role', f_type: 'Type', f_year: 'Year', f_duration: 'Duration', f_tools: 'Tools',
@@ -63,6 +65,7 @@
       gamesLabel: 'Mini games: Viking Rider and UFO'
     },
     fi: {
+      ctaReel: '▶ Katso töitä', ctaContact: 'Ota yhteyttä', clientsLabel: 'Yhteistyössä', filterAll: 'Kaikki', filterLabel: 'Suodata töitä',
       fill: '— lisätään —',
       scrollcue: '↓ Vieritä — {n} kirjattua työtä',
       f_role: 'Rooli', f_type: 'Tyyppi', f_year: 'Vuosi', f_duration: 'Kesto', f_tools: 'Työkalut',

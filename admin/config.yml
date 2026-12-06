@@ -44,6 +44,14 @@ collections:
                 i18n: true
                 field: { label: "Roll", name: "role", widget: "string", required: false, i18n: true }
               - { label: "Asukoht", name: "location", widget: "string", required: false, i18n: true }
+              - { label: "Ametinimetus (suur rida nime all)", name: "headline", widget: "string", required: false, i18n: true }
+              - { label: "Saadavus (roheline täpp)", name: "availability", widget: "string", required: false, i18n: true, hint: "Nt: Avatud uutele projektidele · vabakutseline · kaugtöö" }
+              - label: "Koostööpartnerid (avalehel)"
+                name: "clients"
+                widget: "list"
+                required: false
+                i18n: duplicate
+                field: { label: "Nimi", name: "client", widget: "string", i18n: duplicate }
               - { label: "Avalause (hero all)", name: "statement", widget: "text", required: false, i18n: true }
               - label: "Kontakt — e-post"
                 name: "contactEmail"
@@ -361,6 +369,7 @@ collections:
               - { label: "Aasta", name: "year", widget: "string", i18n: duplicate }
               - { label: "Roll", name: "role", widget: "string", required: false, i18n: true }
               - { label: "Tüüp", name: "type", widget: "string", required: false, i18n: true }
+              - { label: "Kategooria (filtri nupp)", name: "category", widget: "string", required: false, i18n: true, hint: "Sama nimega tööd lähevad ühe filtri alla, nt Reklaam ja bränd" }
               - { label: "Kestus", name: "duration", widget: "string", required: false, i18n: true }
               - { label: "Tööriistad", name: "tools", widget: "string", required: false, i18n: duplicate }
               - { label: "Tootja / klient", name: "producer", widget: "string", required: false, i18n: duplicate }

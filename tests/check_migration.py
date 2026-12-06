@@ -3,8 +3,8 @@ import json, sys
 d = json.load(open(sys.argv[1] if len(sys.argv) > 1 else 'content/site.json'))
 et = d['et']
 types = [s['type'] for s in et['sections']]
-assert types[0] in ('game', 'games') and types[1:] == ['hero','log','reel','web','caps','files','index'], 'sections'
-assert [s['id'] for s in et['sections']] == ['ride','top','log','reel','web','caps','files','index'], 'ids'
+assert types == ['hero','reel','log','web','caps','games','files','index'], 'sections'
+assert [s['id'] for s in et['sections']] == ['top','reel','log','web','caps','ride','files','index'], 'ids'
 assert len(et['works']) == 34, 'works'
 assert len(et['websites']['items']) == 9, 'websites'
 caps = next(s for s in et['sections'] if s['type'] == 'caps')

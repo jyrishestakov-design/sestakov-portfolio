@@ -19,21 +19,23 @@
         "en",
         "fi"
       ],
-      "defaultTheme": "auto"
+      "defaultTheme": "auto",
+      "headline": "Motion design, 3D-animatsioon ja montaaž",
+      "availability": "Avatud uutele projektidele · vabakutseline või osalise koormusega · kaugtöö Eestis ja välismaal",
+      "clients": [
+        "ERR",
+        "Discovery",
+        "Allfilm",
+        "Olerex",
+        "Laulu- ja tantsupidu",
+        "Eesti Kultuurkapital",
+        "Greenlit Productions",
+        "Von Krahli Teater",
+        "Jäneda mõis",
+        "Muhu Veinitalu"
+      ]
     },
     "sections": [
-      {
-        "type": "games",
-        "id": "ride",
-        "enabled": true,
-        "title": "",
-        "countLabel": "",
-        "menuLabel": "",
-        "inMenu": false,
-        "notice": "",
-        "viking": true,
-        "ufo": true
-      },
       {
         "type": "hero",
         "id": "top",
@@ -42,16 +44,6 @@
         "countLabel": "",
         "menuLabel": "",
         "inMenu": false,
-        "notice": ""
-      },
-      {
-        "type": "log",
-        "id": "log",
-        "enabled": true,
-        "title": "Shot Log",
-        "countLabel": "Valitud tööd 1999–2026",
-        "menuLabel": "Shot Log",
-        "inMenu": true,
         "notice": ""
       },
       {
@@ -67,6 +59,16 @@
         "note": "Valik minu videotest ja animatsioonidest. Kõik videod: youtube.com/@jurishestakov7458",
         "embedUrl": "https://www.youtube.com/embed/videoseries?list=UUSHyq0Yfizgu6Lxw5eTFu7g",
         "image": ""
+      },
+      {
+        "type": "log",
+        "id": "log",
+        "enabled": true,
+        "title": "Shot Log",
+        "countLabel": "Valitud tööd 1999–2026",
+        "menuLabel": "Shot Log",
+        "inMenu": true,
+        "notice": ""
       },
       {
         "type": "web",
@@ -119,6 +121,18 @@
             ]
           }
         ]
+      },
+      {
+        "type": "games",
+        "id": "ride",
+        "enabled": true,
+        "title": "",
+        "countLabel": "",
+        "menuLabel": "",
+        "inMenu": false,
+        "notice": "",
+        "viking": true,
+        "ufo": true
       },
       {
         "type": "files",
@@ -184,7 +198,8 @@
         "fps": "",
         "link": "",
         "note": "",
-        "image": "/content/uploads/work-janeda.jpg"
+        "image": "/content/uploads/work-janeda.jpg",
+        "category": "Reklaam ja bränd"
       },
       {
         "todo": false,
@@ -206,7 +221,8 @@
         "fps": "",
         "link": "",
         "note": "",
-        "image": "/content/uploads/work-chicken.jpg"
+        "image": "/content/uploads/work-chicken.jpg",
+        "category": "Mängud, 3D, AI"
       },
       {
         "todo": false,
@@ -228,7 +244,8 @@
         "fps": "",
         "link": "",
         "note": "",
-        "image": "/content/uploads/work-aapo.jpg"
+        "image": "/content/uploads/work-aapo.jpg",
+        "category": "Reklaam ja bränd"
       },
       {
         "todo": false,
@@ -250,7 +267,8 @@
         "fps": "",
         "link": "",
         "note": "",
-        "image": "/content/uploads/work-nyambu.jpg"
+        "image": "/content/uploads/work-nyambu.jpg",
+        "category": "Mängud, 3D, AI"
       },
       {
         "todo": false,
@@ -272,7 +290,8 @@
         "fps": "",
         "link": "",
         "note": "",
-        "image": "/content/uploads/work-voimlemispidu.jpg"
+        "image": "/content/uploads/work-voimlemispidu.jpg",
+        "category": "Sündmused ja lava"
       },
       {
         "todo": false,
@@ -294,7 +313,8 @@
         "fps": "",
         "link": "",
         "note": "",
-        "image": "/content/uploads/work-ood.jpg"
+        "image": "/content/uploads/work-ood.jpg",
+        "category": "Sündmused ja lava"
       },
       {
         "todo": false,
@@ -316,7 +336,8 @@
         "fps": "",
         "link": "",
         "note": "",
-        "image": "/content/uploads/work-valjasoit.jpg"
+        "image": "/content/uploads/work-valjasoit.jpg",
+        "category": "Dokk ja TV"
       },
       {
         "todo": false,
@@ -338,7 +359,8 @@
         "fps": "",
         "link": "",
         "note": "",
-        "image": "/content/uploads/work-veinitalu.jpg"
+        "image": "/content/uploads/work-veinitalu.jpg",
+        "category": "Reklaam ja bränd"
       },
       {
         "todo": false,
@@ -359,7 +381,8 @@
         "lens": "",
         "fps": "",
         "link": "",
-        "note": ""
+        "note": "",
+        "category": "Sündmused ja lava"
       },
       {
         "todo": false,
@@ -381,7 +404,8 @@
         "fps": "",
         "link": "",
         "note": "",
-        "image": "/content/uploads/work-greenlit.jpg"
+        "image": "/content/uploads/work-greenlit.jpg",
+        "category": "Reklaam ja bränd"
       },
       {
         "todo": false,
@@ -403,7 +427,8 @@
         "fps": "",
         "link": "",
         "note": "",
-        "image": "/content/uploads/work-kvstuudio.jpg"
+        "image": "/content/uploads/work-kvstuudio.jpg",
+        "category": "Reklaam ja bränd"
       },
       {
         "todo": false,
@@ -425,7 +450,8 @@
         "fps": "",
         "link": "",
         "note": "",
-        "image": "/content/uploads/work-tooriistapood.jpg"
+        "image": "/content/uploads/work-tooriistapood.jpg",
+        "category": "Reklaam ja bränd"
       },
       {
         "todo": false,
@@ -446,7 +472,8 @@
         "lens": "",
         "fps": "",
         "link": "",
-        "note": ""
+        "note": "",
+        "category": "Sündmused ja lava"
       },
       {
         "todo": false,
@@ -467,7 +494,8 @@
         "lens": "",
         "fps": "",
         "link": "",
-        "note": ""
+        "note": "",
+        "category": "Sündmused ja lava"
       },
       {
         "todo": false,
@@ -488,7 +516,8 @@
         "lens": "",
         "fps": "",
         "link": "",
-        "note": ""
+        "note": "",
+        "category": "Film ja VFX"
       },
       {
         "todo": false,
@@ -509,7 +538,8 @@
         "lens": "",
         "fps": "",
         "link": "",
-        "note": ""
+        "note": "",
+        "category": "Film ja VFX"
       },
       {
         "todo": false,
@@ -530,7 +560,8 @@
         "lens": "",
         "fps": "",
         "link": "",
-        "note": ""
+        "note": "",
+        "category": "Reklaam ja bränd"
       },
       {
         "todo": false,
@@ -551,7 +582,8 @@
         "lens": "",
         "fps": "",
         "link": "",
-        "note": ""
+        "note": "",
+        "category": "Sündmused ja lava"
       },
       {
         "todo": false,
@@ -572,7 +604,8 @@
         "lens": "",
         "fps": "",
         "link": "",
-        "note": ""
+        "note": "",
+        "category": "Mängud, 3D, AI"
       },
       {
         "todo": false,
@@ -593,7 +626,8 @@
         "lens": "",
         "fps": "",
         "link": "https://www.imdb.com/name/nm1848794/",
-        "note": ""
+        "note": "",
+        "category": "Dokk ja TV"
       },
       {
         "todo": false,
@@ -614,7 +648,8 @@
         "lens": "",
         "fps": "",
         "link": "",
-        "note": ""
+        "note": "",
+        "category": "Sündmused ja lava"
       },
       {
         "todo": false,
@@ -635,7 +670,8 @@
         "lens": "",
         "fps": "",
         "link": "https://www.efis.ee/en/person/12420",
-        "note": ""
+        "note": "",
+        "category": "Dokk ja TV"
       },
       {
         "todo": false,
@@ -657,7 +693,8 @@
         "fps": "",
         "link": "",
         "note": "",
-        "image": "/content/uploads/work-olerex.jpg"
+        "image": "/content/uploads/work-olerex.jpg",
+        "category": "Reklaam ja bränd"
       },
       {
         "todo": false,
@@ -678,7 +715,8 @@
         "lens": "",
         "fps": "",
         "link": "",
-        "note": ""
+        "note": "",
+        "category": "Dokk ja TV"
       },
       {
         "todo": false,
@@ -699,7 +737,8 @@
         "lens": "",
         "fps": "",
         "link": "",
-        "note": ""
+        "note": "",
+        "category": "Film ja VFX"
       },
       {
         "todo": false,
@@ -720,7 +759,8 @@
         "lens": "",
         "fps": "",
         "link": "",
-        "note": ""
+        "note": "",
+        "category": "Film ja VFX"
       },
       {
         "todo": false,
@@ -741,7 +781,8 @@
         "lens": "",
         "fps": "",
         "link": "",
-        "note": ""
+        "note": "",
+        "category": "Film ja VFX"
       },
       {
         "todo": false,
@@ -762,7 +803,8 @@
         "lens": "",
         "fps": "",
         "link": "https://www.imdb.com/title/tt0445554/",
-        "note": ""
+        "note": "",
+        "category": "Film ja VFX"
       },
       {
         "todo": false,
@@ -783,7 +825,8 @@
         "lens": "",
         "fps": "",
         "link": "",
-        "note": ""
+        "note": "",
+        "category": "Dokk ja TV"
       },
       {
         "todo": false,
@@ -804,7 +847,8 @@
         "lens": "",
         "fps": "",
         "link": "",
-        "note": ""
+        "note": "",
+        "category": "Sündmused ja lava"
       },
       {
         "todo": false,
@@ -825,7 +869,8 @@
         "lens": "",
         "fps": "",
         "link": "",
-        "note": ""
+        "note": "",
+        "category": "Dokk ja TV"
       },
       {
         "todo": false,
@@ -846,7 +891,8 @@
         "lens": "",
         "fps": "",
         "link": "",
-        "note": ""
+        "note": "",
+        "category": "Dokk ja TV"
       },
       {
         "todo": false,
@@ -867,7 +913,8 @@
         "lens": "",
         "fps": "",
         "link": "",
-        "note": ""
+        "note": "",
+        "category": "Sündmused ja lava"
       },
       {
         "todo": false,
@@ -888,7 +935,8 @@
         "lens": "",
         "fps": "",
         "link": "",
-        "note": ""
+        "note": "",
+        "category": "Dokk ja TV"
       }
     ],
     "websites": {
@@ -1001,20 +1049,13 @@
         "Editing · camera"
       ],
       "location": "Saaremaa, Estonia",
-      "statement": "Over 30 years in television, film and advertising: from news graphics at ERR and animation for commercial TV to VFX, editing and song festival visuals for feature films and major events."
+      "statement": "Over 30 years in television, film and advertising: from news graphics at ERR and animation for commercial TV to VFX, editing and song festival visuals for feature films and major events.",
+      "headline": "Motion design, 3D animation and editing",
+      "availability": "Open to new projects · freelance or part-time · remote, in Estonia and abroad"
     },
     "sections": [
       {
-        "id": "ride"
-      },
-      {
         "id": "top"
-      },
-      {
-        "title": "Shot Log",
-        "countLabel": "Selected works 1999–2026",
-        "menuLabel": "Shot Log",
-        "id": "log"
       },
       {
         "title": "Reel",
@@ -1023,6 +1064,12 @@
         "heading": "Work on YouTube",
         "note": "A selection of my videos and animations. All videos: youtube.com/@jurishestakov7458",
         "id": "reel"
+      },
+      {
+        "title": "Shot Log",
+        "countLabel": "Selected works 1999–2026",
+        "menuLabel": "Shot Log",
+        "id": "log"
       },
       {
         "title": "Websites",
@@ -1068,6 +1115,9 @@
         "id": "caps"
       },
       {
+        "id": "ride"
+      },
+      {
         "title": "Files",
         "countLabel": "Downloads",
         "menuLabel": "Files",
@@ -1098,172 +1148,206 @@
       {
         "roles": "Motion design · 3D animation",
         "role": "TV spots and social media animations: Farm Days, Garden Days (Blender 3D flowers), Autumn Fair, President's Hike, Jules Verne",
-        "type": "Event commercials, regular client"
+        "type": "Event commercials, regular client",
+        "category": "Ads & brand"
       },
       {
         "roles": "Game teaser · AI",
         "role": "Game teaser: After Effects and generative AI",
-        "type": "Game"
+        "type": "Game",
+        "category": "Games, 3D, AI"
       },
       {
         "roles": "Logo animation",
         "role": "Animated and self-drawing logo",
-        "type": "Music project"
+        "type": "Music project",
+        "category": "Ads & brand"
       },
       {
         "roles": "3D · AI renders · editing",
         "role": "Architectural video with Blender and AI renders",
-        "type": "Architectural visualisation"
+        "type": "Architectural visualisation",
+        "category": "Games, 3D, AI"
       },
       {
         "roles": "Character animation",
         "role": "Animal character animations (with Mart Andersson)",
-        "type": "Major event"
+        "type": "Major event",
+        "category": "Events & stage"
       },
       {
         "roles": "Titles · poster · promo clips",
         "role": "Titles, poster and promo clips for the production",
-        "type": "Stage production"
+        "type": "Stage production",
+        "category": "Events & stage"
       },
       {
         "roles": "Logo animation · title package",
         "role": "Visual identity of the series: animated logo and a Fusion title package for DaVinci Resolve",
-        "type": "Documentary series"
+        "type": "Documentary series",
+        "category": "Docs & TV"
       },
       {
         "roles": "Motion design · logo animation",
         "role": "Website hero animation, logo animation and wine tour video",
-        "type": "Brand video"
+        "type": "Brand video",
+        "category": "Ads & brand"
       },
       {
         "roles": "Promotional materials · animated visuals",
         "role": "Animated visuals, promotional materials (with Marko Kekishev)",
-        "type": "Major event"
+        "type": "Major event",
+        "category": "Events & stage"
       },
       {
         "roles": "Logo animation",
         "role": "Logo animations for the film studio",
-        "type": "Brand graphics, Finland"
+        "type": "Brand graphics, Finland",
+        "category": "Ads & brand"
       },
       {
         "roles": "Logo animation · titles",
         "role": "Animated logo and lower thirds (Blender geometry nodes, After Effects)",
-        "type": "Brand graphics"
+        "type": "Brand graphics",
+        "category": "Ads & brand"
       },
       {
         "roles": "Campaign videos",
         "role": "Campaign and sale clips in vertical, horizontal and square formats",
-        "type": "Ad campaigns"
+        "type": "Ad campaigns",
+        "category": "Ads & brand"
       },
       {
         "roles": "VFX · animation",
         "role": "Promotional materials, VFX and animation (with Mart Andersson)",
-        "type": "Major event"
+        "type": "Major event",
+        "category": "Events & stage"
       },
       {
         "roles": "VFX · music videos",
         "role": "VFX, music videos",
-        "type": "AI-created theatre performance"
+        "type": "AI-created theatre performance",
+        "category": "Events & stage"
       },
       {
         "roles": "Title animation · VFX",
         "role": "Title animation, VFX",
-        "type": "Feature film"
+        "type": "Feature film",
+        "category": "Film & VFX"
       },
       {
         "roles": "VFX",
         "role": "VFX",
-        "type": "Film"
+        "type": "Film",
+        "category": "Film & VFX"
       },
       {
         "roles": "VFX · animation",
         "role": "VFX, animation",
-        "type": "Short clips"
+        "type": "Short clips",
+        "category": "Ads & brand"
       },
       {
         "roles": "VFX · multimedia",
         "role": "VFX",
-        "type": "Multimedia performance"
+        "type": "Multimedia performance",
+        "category": "Events & stage"
       },
       {
         "roles": "Graphics · UI/UX",
         "role": "Graphics, UI/UX",
-        "type": "Point-and-click adventure game"
+        "type": "Point-and-click adventure game",
+        "category": "Games, 3D, AI"
       },
       {
         "roles": "VFX · lead editor",
         "role": "VFX, lead editor",
-        "type": "Feature-length documentary"
+        "type": "Feature-length documentary",
+        "category": "Docs & TV"
       },
       {
         "roles": "VFX · editing",
         "role": "VFX, editing",
-        "type": "Concert performance, St Nicholas Church"
+        "type": "Concert performance, St Nicholas Church",
+        "category": "Events & stage"
       },
       {
         "roles": "Camera · VFX · editing",
         "role": "Camera, VFX, editing",
-        "type": "Music documentary"
+        "type": "Music documentary",
+        "category": "Docs & TV"
       },
       {
         "roles": "TV commercials",
         "role": "TV commercials in Estonian and Russian (15 and 45 s)",
-        "type": "TV commercial"
+        "type": "TV commercial",
+        "category": "Ads & brand"
       },
       {
         "roles": "Camera · editor · ETV",
         "role": "Camera, editor",
-        "type": "TV documentary, 28 min (ETV)"
+        "type": "TV documentary, 28 min (ETV)",
+        "category": "Docs & TV"
       },
       {
         "roles": "Editing · VFX",
         "role": "Editing, VFX",
-        "type": "Film"
+        "type": "Film",
+        "category": "Film & VFX"
       },
       {
         "roles": "Editing · VFX · feature film",
         "role": "Editing, VFX",
-        "type": "Feature film"
+        "type": "Feature film",
+        "category": "Film & VFX"
       },
       {
         "roles": "Directing · editing · VFX",
         "role": "Director, editor, VFX",
-        "type": "Short film, premiered at Sõprus cinema"
+        "type": "Short film, premiered at Sõprus cinema",
+        "category": "Film & VFX"
       },
       {
         "roles": "VFX · animation · editing",
         "role": "VFX, animation, editing",
-        "type": "Feature film"
+        "type": "Feature film",
+        "category": "Film & VFX"
       },
       {
         "roles": "Editing · directing · graphics",
         "role": "Editing, directing, graphics",
-        "type": "TV series (8 + 7 episodes)"
+        "type": "TV series (8 + 7 episodes)",
+        "category": "Docs & TV"
       },
       {
         "roles": "Animated backgrounds",
         "role": "Animated stage backgrounds",
-        "type": "TV broadcast, Tallinn"
+        "type": "TV broadcast, Tallinn",
+        "category": "Events & stage"
       },
       {
         "roles": "Graphics · print ads",
         "role": "Graphics, print advertising",
-        "type": "TV series, 64 episodes"
+        "type": "TV series, 64 episodes",
+        "category": "Docs & TV"
       },
       {
         "roles": "Graphics · Discovery",
         "role": "Graphics",
-        "type": "Discovery series"
+        "type": "Discovery series",
+        "category": "Docs & TV"
       },
       {
         "roles": "Animation · VFX",
         "role": "Animation, VFX",
-        "type": "Multimedia performance, Von Krahl Theatre"
+        "type": "Multimedia performance, Von Krahl Theatre",
+        "category": "Events & stage"
       },
       {
         "roles": "VFX",
         "role": "VFX",
-        "type": "Sci-fi series, 8 episodes"
+        "type": "Sci-fi series, 8 episodes",
+        "category": "Docs & TV"
       }
     ],
     "websites": {
@@ -1328,20 +1412,13 @@
         "Leikkaus · kuvaus"
       ],
       "location": "Saarenmaa, Viro",
-      "statement": "Yli 30 vuotta televisio-, elokuva- ja mainostyötä: ERR:n uutisgrafiikasta ja kaupallisen television animaatioista pitkien elokuvien VFX:ään, leikkaukseen ja laulujuhlien visuaaleihin."
+      "statement": "Yli 30 vuotta televisio-, elokuva- ja mainostyötä: ERR:n uutisgrafiikasta ja kaupallisen television animaatioista pitkien elokuvien VFX:ään, leikkaukseen ja laulujuhlien visuaaleihin.",
+      "headline": "Motion design, 3D-animaatio ja leikkaus",
+      "availability": "Avoin uusille projekteille · freelance tai osa-aikainen · etätyö Virossa ja ulkomailla"
     },
     "sections": [
       {
-        "id": "ride"
-      },
-      {
         "id": "top"
-      },
-      {
-        "title": "Shot Log",
-        "countLabel": "Valitut työt 1999–2026",
-        "menuLabel": "Shot Log",
-        "id": "log"
       },
       {
         "title": "Reel",
@@ -1350,6 +1427,12 @@
         "heading": "Töitä YouTubessa",
         "note": "Valikoima videoitani ja animaatioitani. Kaikki videot: youtube.com/@jurishestakov7458",
         "id": "reel"
+      },
+      {
+        "title": "Shot Log",
+        "countLabel": "Valitut työt 1999–2026",
+        "menuLabel": "Shot Log",
+        "id": "log"
       },
       {
         "title": "Verkkosivustot",
@@ -1395,6 +1478,9 @@
         "id": "caps"
       },
       {
+        "id": "ride"
+      },
+      {
         "title": "Tiedostot",
         "countLabel": "Lataukset",
         "menuLabel": "Tiedostot",
@@ -1425,172 +1511,206 @@
       {
         "roles": "Motion design · 3D-animaatio",
         "role": "TV-mainokset ja somen animaatiot: Maatilapäivät, Puutarhapäivät (Blenderin 3D-kukat), Syysmarkkinat, Presidentin vaellus, Jules Verne",
-        "type": "Tapahtumamainokset, vakioasiakas"
+        "type": "Tapahtumamainokset, vakioasiakas",
+        "category": "Mainos & brändi"
       },
       {
         "roles": "Peliteaser · AI",
         "role": "Pelin teaser: After Effects ja generatiivinen tekoäly",
-        "type": "Peli"
+        "type": "Peli",
+        "category": "Pelit, 3D, AI"
       },
       {
         "roles": "Logoanimaatio",
         "role": "Animoitu ja itsestään piirtyvä logo",
-        "type": "Musiikkiprojekti"
+        "type": "Musiikkiprojekti",
+        "category": "Mainos & brändi"
       },
       {
         "roles": "3D · AI-renderöinnit · leikkaus",
         "role": "Arkkitehtuurivideo Blenderillä ja tekoälyrenderöinneillä",
-        "type": "Arkkitehtuurivisualisointi"
+        "type": "Arkkitehtuurivisualisointi",
+        "category": "Pelit, 3D, AI"
       },
       {
         "roles": "Hahmoanimaatio",
         "role": "Eläinhahmojen animaatiot (yhdessä Mart Anderssonin kanssa)",
-        "type": "Suurtapahtuma"
+        "type": "Suurtapahtuma",
+        "category": "Tapahtumat & lava"
       },
       {
         "roles": "Tekstit · juliste · promoklipit",
         "role": "Esityksen tekstit, juliste ja promoklipit",
-        "type": "Näyttämöesitys"
+        "type": "Näyttämöesitys",
+        "category": "Tapahtumat & lava"
       },
       {
         "roles": "Logoanimaatio · tekstipaketti",
         "role": "Sarjan visuaalinen ilme: animoitu logo ja Fusion-tekstipaketti DaVinci Resolveen",
-        "type": "Dokumenttisarja"
+        "type": "Dokumenttisarja",
+        "category": "Dokkarit & TV"
       },
       {
         "roles": "Motion design · logoanimaatio",
         "role": "Kotisivun hero-animaatio, logoanimaatio ja viinikierroksen video",
-        "type": "Brändivideo"
+        "type": "Brändivideo",
+        "category": "Mainos & brändi"
       },
       {
         "roles": "Mainosmateriaalit · animoidut visuaalit",
         "role": "Animoidut visuaalit, mainosmateriaalit (yhdessä Marko Kekishevin kanssa)",
-        "type": "Suurtapahtuma"
+        "type": "Suurtapahtuma",
+        "category": "Tapahtumat & lava"
       },
       {
         "roles": "Logoanimaatio",
         "role": "Elokuvayhtiön logoanimaatiot",
-        "type": "Brändigrafiikka, Suomi"
+        "type": "Brändigrafiikka, Suomi",
+        "category": "Mainos & brändi"
       },
       {
         "roles": "Logoanimaatio · tekstit",
         "role": "Animoitu logo ja tekstipohjat (Blender geometry nodes, After Effects)",
-        "type": "Brändigrafiikka"
+        "type": "Brändigrafiikka",
+        "category": "Mainos & brändi"
       },
       {
         "roles": "Kampanjavideot",
         "role": "Kampanja- ja alennusklipit pysty-, vaaka- ja neliöformaatissa",
-        "type": "Mainoskampanjat"
+        "type": "Mainoskampanjat",
+        "category": "Mainos & brändi"
       },
       {
         "roles": "VFX · animaatio",
         "role": "Mainosmateriaalit, VFX ja animaatio (yhdessä Mart Anderssonin kanssa)",
-        "type": "Suurtapahtuma"
+        "type": "Suurtapahtuma",
+        "category": "Tapahtumat & lava"
       },
       {
         "roles": "VFX · musiikkivideot",
         "role": "VFX, musiikkivideot",
-        "type": "Tekoälyn luoma teatteriesitys"
+        "type": "Tekoälyn luoma teatteriesitys",
+        "category": "Tapahtumat & lava"
       },
       {
         "roles": "Alkutekstien animaatio · VFX",
         "role": "Alkutekstien animaatio, VFX",
-        "type": "Pitkä elokuva"
+        "type": "Pitkä elokuva",
+        "category": "Elokuva & VFX"
       },
       {
         "roles": "VFX",
         "role": "VFX",
-        "type": "Elokuva"
+        "type": "Elokuva",
+        "category": "Elokuva & VFX"
       },
       {
         "roles": "VFX · animaatio",
         "role": "VFX, animaatio",
-        "type": "Lyhyet klipit"
+        "type": "Lyhyet klipit",
+        "category": "Mainos & brändi"
       },
       {
         "roles": "VFX · multimedia",
         "role": "VFX",
-        "type": "Multimediaesitys"
+        "type": "Multimediaesitys",
+        "category": "Tapahtumat & lava"
       },
       {
         "roles": "Grafiikka · UI/UX",
         "role": "Grafiikka, UI/UX",
-        "type": "Point-and-click-seikkailupeli"
+        "type": "Point-and-click-seikkailupeli",
+        "category": "Pelit, 3D, AI"
       },
       {
         "roles": "VFX · vastaava leikkaaja",
         "role": "VFX, vastaava leikkaaja",
-        "type": "Pitkä dokumenttielokuva"
+        "type": "Pitkä dokumenttielokuva",
+        "category": "Dokkarit & TV"
       },
       {
         "roles": "VFX · leikkaus",
         "role": "VFX, leikkaus",
-        "type": "Konserttiesitys, Nigulisten kirkko"
+        "type": "Konserttiesitys, Nigulisten kirkko",
+        "category": "Tapahtumat & lava"
       },
       {
         "roles": "Kuvaus · VFX · leikkaus",
         "role": "Kuvaus, VFX, leikkaus",
-        "type": "Musiikkidokumentti"
+        "type": "Musiikkidokumentti",
+        "category": "Dokkarit & TV"
       },
       {
         "roles": "TV-mainokset",
         "role": "TV-mainokset viroksi ja venäjäksi (15 ja 45 s)",
-        "type": "TV-mainos"
+        "type": "TV-mainos",
+        "category": "Mainos & brändi"
       },
       {
         "roles": "Kuvaus · leikkaaja · ETV",
         "role": "Kuvaaja, leikkaaja",
-        "type": "TV-dokumentti, 28 min (ETV)"
+        "type": "TV-dokumentti, 28 min (ETV)",
+        "category": "Dokkarit & TV"
       },
       {
         "roles": "Leikkaus · VFX",
         "role": "Leikkaus, VFX",
-        "type": "Elokuva"
+        "type": "Elokuva",
+        "category": "Elokuva & VFX"
       },
       {
         "roles": "Leikkaus · VFX · pitkä elokuva",
         "role": "Leikkaus, VFX",
-        "type": "Pitkä elokuva"
+        "type": "Pitkä elokuva",
+        "category": "Elokuva & VFX"
       },
       {
         "roles": "Ohjaus · leikkaus · VFX",
         "role": "Ohjaaja, leikkaaja, VFX",
-        "type": "Lyhytelokuva, ensi-ilta Sõprus-elokuvateatterissa"
+        "type": "Lyhytelokuva, ensi-ilta Sõprus-elokuvateatterissa",
+        "category": "Elokuva & VFX"
       },
       {
         "roles": "VFX · animaatio · leikkaus",
         "role": "VFX, animaatio, leikkaus",
-        "type": "Pitkä elokuva"
+        "type": "Pitkä elokuva",
+        "category": "Elokuva & VFX"
       },
       {
         "roles": "Leikkaus · ohjaus · grafiikka",
         "role": "Leikkaus, ohjaus, grafiikka",
-        "type": "TV-sarjat (8 + 7 jaksoa)"
+        "type": "TV-sarjat (8 + 7 jaksoa)",
+        "category": "Dokkarit & TV"
       },
       {
         "roles": "Animoidut taustat",
         "role": "Animoidut lavataustat",
-        "type": "TV-lähetys, Tallinna"
+        "type": "TV-lähetys, Tallinna",
+        "category": "Tapahtumat & lava"
       },
       {
         "roles": "Grafiikka · printtimainokset",
         "role": "Grafiikka, printtimainokset",
-        "type": "TV-sarja, 64 jaksoa"
+        "type": "TV-sarja, 64 jaksoa",
+        "category": "Dokkarit & TV"
       },
       {
         "roles": "Grafiikka · Discovery",
         "role": "Grafiikka",
-        "type": "Discovery-sarjat"
+        "type": "Discovery-sarjat",
+        "category": "Dokkarit & TV"
       },
       {
         "roles": "Animaatio · VFX",
         "role": "Animaatio, VFX",
-        "type": "Multimediaesitys, Von Krahlin teatteri"
+        "type": "Multimediaesitys, Von Krahlin teatteri",
+        "category": "Tapahtumat & lava"
       },
       {
         "roles": "VFX",
         "role": "VFX",
-        "type": "Scifi-sarja, 8 jaksoa"
+        "type": "Scifi-sarja, 8 jaksoa",
+        "category": "Dokkarit & TV"
       }
     ],
     "websites": {

@@ -123,7 +123,8 @@
   @media (max-width: 720px) { nav, .hud .rec { display: none; } }
 
   /* ============ HERO ============ */
-  .hero { padding: clamp(3rem, 9vw, 7rem) 0 clamp(2.5rem, 6vw, 4.5rem); position: relative; }
+  .hero { padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(2.5rem, 6vw, 4.5rem); position: relative; }
+  .hero .cross { display: none; }
   .viewfinder { position: relative; padding: clamp(1.6rem, 5vw, 3.4rem) clamp(1rem, 4vw, 3rem); }
   .viewfinder::before, .viewfinder::after,
   .viewfinder > .br { position: absolute; width: 26px; height: 26px; border: 2px solid var(--ink-dim); }
@@ -146,7 +147,7 @@
   .eyebrow span { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-dim); }
   .eyebrow span.on { color: var(--accent); }
 
-  h1 { margin: 0; font-family: var(--font-display); font-weight: 800; line-height: .92; letter-spacing: -.02em; font-size: clamp(2.6rem, 10.5vw, 8rem); text-wrap: balance; }
+  h1 { margin: 0; font-family: var(--font-display); font-weight: 800; line-height: .92; letter-spacing: -.02em; font-size: clamp(2.4rem, 7.4vw, 6rem); text-wrap: balance; }
   h1 .line { display: block; overflow: hidden; }
   h1 .line > span { display: block; }
   @media (prefers-reduced-motion: no-preference) {
@@ -155,6 +156,22 @@
   }
   @keyframes rise { from { transform: translateY(105%); } to { transform: translateY(0); } }
 
+  .hero-role { margin: clamp(.9rem, 2.5vw, 1.4rem) 0 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.35rem, 3.4vw, 2.3rem); line-height: 1.1; letter-spacing: -.01em; color: var(--accent); max-width: 26ch; text-wrap: balance; }
+  .hero-avail { display: flex; align-items: flex-start; gap: .6rem; margin: 1rem 0 0; font-family: var(--font-mono); font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+  .hero-avail .dot { width: .6rem; height: .6rem; border-radius: 50%; background: #2fb36a; box-shadow: 0 0 0 4px rgba(47,179,106,.18); flex: none; margin-top: .2em; }
+  .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1rem; margin-top: clamp(1.4rem, 4vw, 2rem); }
+  .btn.btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .hero-direct { font-family: var(--font-mono); font-size: .8rem; letter-spacing: .04em; color: var(--ink-dim); }
+  .hero-direct a { white-space: nowrap; color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
+  .hero-direct a:hover { color: var(--accent); }
+  .hero-clients { margin-top: clamp(1.8rem, 5vw, 2.6rem); padding-top: 1.1rem; border-top: 1px solid var(--line-soft); display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: baseline; }
+  .hero-clients .k { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .hero-clients ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem 1.3rem; }
+  .hero-clients li { font-family: var(--font-display); font-weight: 700; font-size: clamp(.95rem, 1.6vw, 1.1rem); color: var(--ink-dim); letter-spacing: -.005em; }
+  .log-filter { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.6rem; }
+  .log-filter button { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; background: transparent; color: var(--ink-dim); border: 1px solid var(--line); border-radius: 99px; padding: .55rem .95rem; min-height: 40px; cursor: pointer; }
+  .log-filter button:hover { color: var(--ink); border-color: var(--ink-dim); }
+  .log-filter button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .hero-foot { margin-top: clamp(1.6rem, 5vw, 2.8rem); display: flex; flex-wrap: wrap; gap: 1rem 2.4rem; align-items: baseline; }
   .hero-foot p { margin: 0; max-width: 34ch; color: var(--ink-dim); font-size: .95rem; }
   .scrollcue { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
