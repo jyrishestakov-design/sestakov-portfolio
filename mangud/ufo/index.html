@@ -27,6 +27,8 @@ kbd{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--fg);back
 .tip{margin:0;color:var(--hazard)}
 .touch{display:none;margin:0;color:var(--muted)}
 @media (pointer:coarse){.touch{display:block}.keys{display:none}}
+/* telefon rõhtasendis: mänguala täidab ekraani */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:540px){body{padding-block:6px}.wrap{gap:6px}h1,.lead,.keys,.touch,.tip{display:none!important}.mount{height:calc(100svh - 44px)}}
 </style>
 </head>
 <body>

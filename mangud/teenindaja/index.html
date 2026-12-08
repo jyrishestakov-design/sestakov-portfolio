@@ -68,6 +68,9 @@ li.done .num{background:var(--ok)}
 .pad button{padding:0;font-size:20px;background:var(--panel);color:var(--fg);border:1px solid var(--line)}
 .pad .u{grid-column:2;grid-row:1}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
 @media (pointer:coarse){.pad{display:grid}}
+.play{display:flex;flex-direction:column;gap:10px;min-width:0}
+/* telefon rõhtasendis: mänguala ekraani kõrguseks, nupud kõrvale */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:540px){body{padding-block:6px}.wrap{gap:6px}.stripe,.legend,h1{display:none}.main{grid-template-columns:minmax(0,1fr) 190px;gap:10px}.play{flex-direction:row;align-items:center;justify-content:center}.stage{flex:0 1 auto}aside{max-height:calc(100svh - 50px);overflow:auto;padding:10px}.pad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px)}canvas{width:auto;max-width:100%;max-height:calc(100svh - 50px);margin:0 auto}}
 </style>
 
 <div class="wrap">
@@ -81,23 +84,25 @@ li.done .num{background:var(--ok)}
   </header>
   <div class="stripe"></div>
   <div class="main">
+    <div class="play">
     <div class="stage">
       <canvas id="c" width="672" height="480" aria-label="Ehituspoe labürint"></canvas>
       <div class="overlay" id="ov">
         <div class="card" id="ovCard"></div>
       </div>
     </div>
+    <div class="pad" aria-label="Juhtnupud">
+      <button class="u" data-d="0,-1" aria-label="Üles">▲</button>
+      <button class="l" data-d="-1,0" aria-label="Vasakule">◀</button>
+      <button class="d" data-d="0,1" aria-label="Alla">▼</button>
+      <button class="r" data-d="1,0" aria-label="Paremale">▶</button>
+    </div>
+    </div>
     <aside>
       <h3 id="listTitle">OSTUNIMEKIRI</h3>
       <ol id="list"></ol>
       <div class="legend">
         Korja nummerdatud hinnasildid kärusse. Teenindajad jooksevad eest. Võta <b>kollane kell</b> („Juhataja tuleb!“) ja nad tarduvad: puuduta neid ning tellimus on vormistatud. Hoia eemale <b>hallidest klientidest</b>.<br>Nooled / WASD, telefonis libista.
-      </div>
-      <div class="pad" aria-label="Juhtnupud">
-        <button class="u" data-d="0,-1" aria-label="Üles">▲</button>
-        <button class="l" data-d="-1,0" aria-label="Vasakule">◀</button>
-        <button class="d" data-d="0,1" aria-label="Alla">▼</button>
-        <button class="r" data-d="1,0" aria-label="Paremale">▶</button>
       </div>
     </aside>
   </div>

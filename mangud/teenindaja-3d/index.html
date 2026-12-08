@@ -73,6 +73,9 @@ li.done .num{background:var(--ok)}
 @media (pointer:coarse){.pad{display:grid}}
 .err{padding:24px;color:var(--fg)}
 [hidden]{display:none!important}
+.play{display:flex;flex-direction:column;gap:10px;min-width:0}
+/* telefon rõhtasendis: mänguala ekraani kõrguseks, nupud kõrvale */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:540px){body{padding-block:6px}.wrap{gap:6px}.stripe,.legend,h1{display:none}.main{grid-template-columns:minmax(0,1fr) 190px;gap:10px}.play{flex-direction:row;align-items:center}.stage{flex:1}aside{max-height:calc(100svh - 50px);overflow:auto;padding:10px}.pad{grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px)}}
 </style>
 
 <div class="wrap">
@@ -87,22 +90,24 @@ li.done .num{background:var(--ok)}
   </header>
   <div class="stripe"></div>
   <div class="main">
+    <div class="play">
     <div class="stage" id="stage">
       <canvas id="c" aria-label="Ehituspoe labürint 3D-s"></canvas>
       <div class="bubbles" id="bub"></div>
       <div class="overlay" id="ov"><div class="card" id="ovCard"></div></div>
+    </div>
+    <div class="pad" aria-label="Juhtnupud">
+      <button class="u" data-d="0,-1" aria-label="Üles">▲</button>
+      <button class="l" data-d="-1,0" aria-label="Vasakule">◀</button>
+      <button class="d" data-d="0,1" aria-label="Alla">▼</button>
+      <button class="r" data-d="1,0" aria-label="Paremale">▶</button>
+    </div>
     </div>
     <aside>
       <h3 id="listTitle">OSTUNIMEKIRI</h3>
       <ol id="list"></ol>
       <div class="legend">
         Korja nummerdatud hinnasildid kärusse. Teenindajad jooksevad eest. Võta <b>kuldne kell</b> („Juhataja tuleb!“) ja nad tarduvad: puuduta neid ning tellimus on vormistatud. Hoia eemale <b>hallijuukselistest klientidest</b>.<br>Nooled / WASD, <b>C</b> vahetab kaamerat, <b>P</b> paus. Telefonis libista.
-      </div>
-      <div class="pad" aria-label="Juhtnupud">
-        <button class="u" data-d="0,-1" aria-label="Üles">▲</button>
-        <button class="l" data-d="-1,0" aria-label="Vasakule">◀</button>
-        <button class="d" data-d="0,1" aria-label="Alla">▼</button>
-        <button class="r" data-d="1,0" aria-label="Paremale">▶</button>
       </div>
     </aside>
   </div>
@@ -351,9 +356,10 @@ function render(dt,t){
   let X=(v3.x+1)/2*cw-bw/2,Y=(1-v3.y)/2*ch-bh-6;X=Math.max(4,Math.min(cw-bw-4,X));Y=Math.max(4,Math.min(ch-bh-4,Y));
   b.el.style.transform=`translate(${X}px,${Y}px)`}
 }
-function resize(){const w=stage.clientWidth;const h=Math.round(w<600?w*.95:Math.min(w*.62,640));
+const LAND=matchMedia("(pointer:coarse) and (orientation:landscape) and (max-height:540px)");
+function resize(){const w=stage.clientWidth;let h=Math.round(w<600?w*.95:Math.min(w*.62,640));if(LAND.matches)h=Math.max(160,innerHeight-stage.offsetTop-10);
  renderer.setSize(w,h,false);cv.style.height=h+"px";camera.aspect=w/h;camera.updateProjectionMatrix()}
-new ResizeObserver(resize).observe(stage);resize();
+new ResizeObserver(resize).observe(stage);addEventListener("resize",resize);resize();
 
 // ---------- HUD / list ----------
 function fmt(){const m=Math.floor((L.time-clock)/L.time*60);return"19:"+String(Math.min(59,m)).padStart(2,"0")}
