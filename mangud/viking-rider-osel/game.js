@@ -13,6 +13,7 @@ export function startVikingRider(mount, TXT = {}, ext = {}) {
 
   // ---------- seaded ----------
   const TOUCH = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+  const L = (et, en) => (window.GL ? window.GL.t(et, en) : et);   // keel: js/gamelang.js (oselmc.ee-l alati eesti)
   const TXT_START = TOUCH ? TXT.startTouch : TXT.start;
   const TXT_OVER  = 'G A M E   O V E R';
   const TXT_AGAIN = TOUCH ? TXT.againTouch : TXT.again;
@@ -266,7 +267,7 @@ export function startVikingRider(mount, TXT = {}, ext = {}) {
     if (bonus && mode === 'play') score += KILL_BONUS;
   }
   function smash(o) {                                // haamri või välguga purustatud
-    burst(o, 26, true, o.kind === 'pig' ? 'OINK! +' + KILL_BONUS : 'KRÕKS! +' + KILL_BONUS);
+    burst(o, 26, true, o.kind === 'pig' ? 'OINK! +' + KILL_BONUS : L('KRÕKS! +', 'CRUNCH! +') + KILL_BONUS);
     for (let i = 0; i < 8; i++) chips.push({
       x: o.x + o.w / 2, y: o.y + (o.bob || 0) + o.h / 2, vx: Math.random() * 4 - 1, vy: -Math.random() * 4,
       life: 12 + Math.random() * 10, c: i % 2 ? '#ffffff' : '#bfe0ff' });
@@ -289,7 +290,7 @@ export function startVikingRider(mount, TXT = {}, ext = {}) {
   }
 
   function loseLife(o) {
-    burst(o, 18, false, 'AU! −1');
+    burst(o, 18, false, L('AU! −1', 'OUCH! −1'));
     lives--; invuln = INVULN; flash = Math.max(flash, 0.3);
     if (lives <= 0) endGame(false);
   }
@@ -663,7 +664,7 @@ export function startVikingRider(mount, TXT = {}, ext = {}) {
     ctx.font = 'bold 5px "Courier New", monospace';
     for (const fl of floats) {
       ctx.globalAlpha = 1 - fl.t / 50;
-      ctx.fillStyle = fl.s.startsWith('AU') ? '#ff8a7a' : fl.s === TXT_LIFE ? '#9cff9c' : '#ffe9a0';
+      ctx.fillStyle = /^(AU|OUCH)/.test(fl.s) ? '#ff8a7a' : fl.s === TXT_LIFE ? '#9cff9c' : '#ffe9a0';
       ctx.fillText(fl.s, fl.x, fl.y);
     }
     ctx.globalAlpha = 1;
@@ -706,7 +707,7 @@ export function startVikingRider(mount, TXT = {}, ext = {}) {
       const bReady = bolt.cd <= 0 && !bolt.active;
       strokePts(ctx, [[66, 3], [63, 7], [67, 7], [64, 11]], 1, bReady ? '#bfe0ff' : 'rgba(184,188,200,0.4)');
       ctx.fillStyle = bolt.charging && bolt.charge >= 1 ? '#ffffff' : bReady ? '#bfe0ff' : '#6c7080';
-      ctx.fillText(bolt.charging ? (bolt.charge >= 1 ? 'LASE!' : 'LAEN…') : bReady ? 'VÄLK' : '…', 70, 6);
+      ctx.fillText(bolt.charging ? (bolt.charge >= 1 ? L('LASE!', 'FIRE!') : L('LAEN…', 'CHARGING…')) : bReady ? L('VÄLK', 'BOLT') : '…', 70, 6);
       ctx.fillStyle = 'rgba(184,188,200,0.25)'; ctx.fillRect(70, 13, 26, 1);
       ctx.fillStyle = '#bfe0ff';
       ctx.fillRect(70, 13, 26 * (bolt.charging ? bolt.charge : bolt.active ? 0 : 1 - Math.max(0, bolt.cd) / BOLT_CD), 1);

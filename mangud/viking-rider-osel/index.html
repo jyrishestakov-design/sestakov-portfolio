@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Viking Rider: Ösel MC</title>
-<meta name="description" content="Viking Rider Ösel MC klubilehe versioon: 5 levelit, igal levelil eri stiilis tsikkel, välgu püüdmine. shesta.eu">
+<meta name="title-en" content="Viking Rider: Ösel MC">
+<script src="../../js/gamelang.js" data-gamelang></script>
+<meta name="description" content="Viking Rider Ösel MC klubilehe versioon: 5 levelit, igal levelil eri stiilis tsikkel, välgu püüdmine. shesta.eu" data-en-content="Viking Rider, Ösel MC club version: 5 levels, a different style of bike on each, catch the lightning. shesta.eu">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow+Condensed:wght@500;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#17181a;--panel:#222428;--line:#34373d;--fg:#ecebe6;--muted:#9a9c9f;--hazard:#f2c230;--rack:#e8792b;
@@ -33,20 +35,20 @@ kbd{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--fg);back
 </head>
 <body>
 <div class="wrap">
-  <nav class="backlinks"><a href="../../">← shesta.eu</a><a href="../">Kõik mängud</a></nav>
+  <nav class="backlinks"><a href="../../">← shesta.eu</a><a href="../" data-en="All games">Kõik mängud</a></nav>
   <h1>Viking Rider: Ösel MC</h1>
-  <p class="lead">Ösel MC klubilehe jaoks tehtud versioon. Mängus on 5 levelit ja igal levelil eri stiilis tsikkel: standard, cruiser, sport, sport-touring ja adventure. Ratturi riietus läheb iga leveliga võimsamaks ja sead ning kadakad okkalisemaks. Edetabel on ainult oselmc.ee lehel.</p>
+  <p class="lead" data-en="The version made for the Ösel MC motorcycle club website. The game has 5 levels with a different style of bike on each: standard, cruiser, sport, sport-touring and adventure. The rider&#39;s gear gets tougher every level, and the pigs and junipers get spikier. The leaderboard is only on oselmc.ee.">Ösel MC klubilehe jaoks tehtud versioon. Mängus on 5 levelit ja igal levelil eri stiilis tsikkel: standard, cruiser, sport, sport-touring ja adventure. Ratturi riietus läheb iga leveliga võimsamaks ja sead ning kadakad okkalisemaks. Edetabel on ainult oselmc.ee lehel.</p>
   <div class="stage"><div class="mount" id="mount" tabindex="0" aria-label="Viking Rider: Ösel MC"></div></div>
-  <ul class="keys" aria-label="Klahvid"><li><kbd>Tühik</kbd> start</li><li><kbd>↑</kbd> hüpe</li><li><kbd>↓</kbd> kummarda</li><li><kbd>← →</kbd> liigu</li><li><kbd>Shift + ↑ ↓</kbd> kiirus</li><li><kbd>X</kbd> haamer</li><li><kbd>hoia Shift</kbd> välk</li></ul>
-  <p class="touch">Puuduta ülal: hüpe · all: kummarda · paremal: haamer (hoia = välk)</p>
-  <p class="tip">⚡ Kui pilv heleneb, sõida selle alla ja püüa välk. Oled siis hetkeks surematu ja sõidad kolletest läbi.</p>
+  <ul class="keys" aria-label="Klahvid" data-en-label="Keys" data-en="<li><kbd>Space</kbd> start</li><li><kbd>↑</kbd> jump</li><li><kbd>↓</kbd> duck</li><li><kbd>← →</kbd> move</li><li><kbd>Shift + ↑ ↓</kbd> speed</li><li><kbd>X</kbd> hammer</li><li><kbd>hold Shift</kbd> lightning</li>"><li><kbd>Tühik</kbd> start</li><li><kbd>↑</kbd> hüpe</li><li><kbd>↓</kbd> kummarda</li><li><kbd>← →</kbd> liigu</li><li><kbd>Shift + ↑ ↓</kbd> kiirus</li><li><kbd>X</kbd> haamer</li><li><kbd>hoia Shift</kbd> välk</li></ul>
+  <p class="touch" data-en="Tap top: jump · bottom: duck · right: hammer (hold = lightning)">Puuduta ülal: hüpe · all: kummarda · paremal: haamer (hoia = välk)</p>
+  <p class="tip" data-en="⚡ When a cloud lights up, ride under it and catch the lightning. You become immortal for a moment and ride straight through the potholes.">⚡ Kui pilv heleneb, sõida selle alla ja püüa välk. Oled siis hetkeks surematu ja sõidad kolletest läbi.</p>
 </div>
 <script type="module">
   import { startVikingRider } from "./game.js";
   startVikingRider(document.getElementById("mount"), {
-    start: "TÜHIK — MÄNGI", startTouch: "PUUDUTA — MÄNGI",
-    again: "uuesti: tühik", againTouch: "uuesti: puuduta",
-    life: "+1 ELU!", immortal: "SUREMATU", win: "V A L H A L L A !", top: "E D E T A B E L", loginHint: ""
+    start: GL.t("TÜHIK — MÄNGI", "SPACE — PLAY"), startTouch: GL.t("PUUDUTA — MÄNGI", "TAP — PLAY"),
+    again: GL.t("uuesti: tühik", "again: space"), againTouch: GL.t("uuesti: puuduta", "again: tap"),
+    life: GL.t("+1 ELU!", "+1 LIFE!"), immortal: GL.t("SUREMATU", "IMMORTAL"), win: "V A L H A L L A !", top: GL.t("E D E T A B E L", "L E A D E R B O A R D"), loginHint: ""
   }, { board: [], me: null });
 </script>
 </body>

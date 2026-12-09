@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>UFO</title>
-<meta name="description" content="Öine lendav taldrik: korja lehmi emalaevale, väldi Men in Black agente. shesta.eu">
+<meta name="title-en" content="UFO">
+<script src="../../js/gamelang.js" data-gamelang></script>
+<meta name="description" content="Öine lendav taldrik: korja lehmi emalaevale, väldi Men in Black agente. shesta.eu" data-en-content="A flying saucer at night: beam cows up to the mother ship and dodge Men in Black agents. shesta.eu">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow+Condensed:wght@500;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#17181a;--panel:#222428;--line:#34373d;--fg:#ecebe6;--muted:#9a9c9f;--hazard:#f2c230;--rack:#e8792b;
@@ -33,23 +35,24 @@ kbd{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--fg);back
 </head>
 <body>
 <div class="wrap">
-  <nav class="backlinks"><a href="../../">← shesta.eu</a><a href="../">Kõik mängud</a></nav>
+  <nav class="backlinks"><a href="../../">← shesta.eu</a><a href="../" data-en="All games">Kõik mängud</a></nav>
   <h1>UFO</h1>
-  <p class="lead">Öine lendav taldrik. Tõmba kiirega lehmi emalaevale, tulista Z-laseriga ja ära lase Men in Black agentidel end alla võtta. Tasemetega läheb ufo suuremaks.</p>
+  <p class="lead" data-en="A flying saucer at night. Beam cows up to the mother ship, fire the Z laser and don&#39;t let the Men in Black agents shoot you down. The UFO grows bigger with every level.">Öine lendav taldrik. Tõmba kiirega lehmi emalaevale, tulista Z-laseriga ja ära lase Men in Black agentidel end alla võtta. Tasemetega läheb ufo suuremaks.</p>
   <div class="stage"><div class="mount" id="mount" tabindex="0" aria-label="UFO"></div></div>
-  <ul class="keys" aria-label="Klahvid"><li><kbd>Tühik</kbd> start</li><li><kbd>↑ ↓</kbd> lenda</li><li><kbd>← →</kbd> edasi / tagasi</li><li><kbd>X</kbd> kiir alla</li><li><kbd>Z</kbd> laser</li><li><kbd>hoia Z</kbd> superjõud</li></ul>
-  <p class="touch">Vasakul: üles / alla · paremal üleval: Z (hoia: superjõud) · paremal all: kiir</p>
+  <ul class="keys" aria-label="Klahvid" data-en-label="Keys" data-en="<li><kbd>Space</kbd> start</li><li><kbd>↑ ↓</kbd> fly</li><li><kbd>← →</kbd> forward / back</li><li><kbd>X</kbd> beam down</li><li><kbd>Z</kbd> laser</li><li><kbd>hold Z</kbd> super power</li>"><li><kbd>Tühik</kbd> start</li><li><kbd>↑ ↓</kbd> lenda</li><li><kbd>← →</kbd> edasi / tagasi</li><li><kbd>X</kbd> kiir alla</li><li><kbd>Z</kbd> laser</li><li><kbd>hoia Z</kbd> superjõud</li></ul>
+  <p class="touch" data-en="Left: up / down · top right: Z (hold: super power) · bottom right: beam">Vasakul: üles / alla · paremal üleval: Z (hoia: superjõud) · paremal all: kiir</p>
   
 </div>
 <script src="../../js/ufo-logic.js"></script>
 <script src="../../js/ufo.js"></script>
 <script>
   // samad tekstid mis avalehe mänguribal (js/i18n-strings.js, eesti keel)
+  var t = GL.t;
   window.startUfo(document.getElementById("mount"), {
-    ufoStart: "TÜHIK — MÄNGI", ufoStartTouch: "PUUDUTA — MÄNGI",
-    ufoHelp: "↑ ↓ lenda · ← → edasi/tagasi · X kiir alla · Z laser · hoia Z: superjõud",
-    ufoHelpTouch: "vasakul: üles / alla · paremal üleval: Z (hoia: superjõud) · paremal all: kiir",
-    ufoAgain: "uuesti: tühik", ufoAgainTouch: "uuesti: puuduta",
+    ufoStart: t("TÜHIK — MÄNGI", "SPACE — PLAY"), ufoStartTouch: t("PUUDUTA — MÄNGI", "TAP — PLAY"),
+    ufoHelp: t("↑ ↓ lenda · ← → edasi/tagasi · X kiir alla · Z laser · hoia Z: superjõud", "↑ ↓ fly · ← → forward/back · X beam down · Z laser · hold Z: super power"),
+    ufoHelpTouch: t("vasakul: üles / alla · paremal üleval: Z (hoia: superjõud) · paremal all: kiir", "left: up / down · top right: Z (hold: super power) · bottom right: beam"),
+    ufoAgain: t("uuesti: tühik", "again: space"), ufoAgainTouch: t("uuesti: puuduta", "again: tap"),
     ufoWin: "MISSION COMPLETE", ufoOver: "G A M E   O V E R"
   });
 </script>

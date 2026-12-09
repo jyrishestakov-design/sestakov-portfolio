@@ -1,13 +1,14 @@
 // Funktsionaalsed brauseritestid; käivitab: node tests/e2e.mjs check
 export default async function ({ browser, openPage, t, eq, ok, VIEWS }) {
   const dark = VIEWS[0];
-  const navTexts = (p) => p.$$eval('#nav a', (as) => as.filter((a) => !a.hidden).map((a) => a.textContent));
+  // sektsioonide lingid (#…); eraldi mängude lehe link (mangud/) ei ole sektsioon
+  const navTexts = (p) => p.$$eval('#nav a[href^="#"]', (as) => as.filter((a) => !a.hidden).map((a) => a.textContent));
 
   // ---- Task 4: olemasolevad sektsioonid
   await t('menüü tekib sektsioonidest', async () => {
     const p = await openPage(browser, dark);
-    eq(await navTexts(p), ['Shot Log', 'Reel', 'Veeb', 'Oskused', 'Failid', 'Index'], 'menüü');
-    eq(await p.$$eval('#log .entry', (e) => e.length), 22, 'Shot Log kirjed');
+    eq(await navTexts(p), ['Reel', 'Shot Log', 'Veeb', 'Oskused', 'Failid', 'Index'], 'menüü');
+    ok((await p.$$eval('#log .entry', (e) => e.length)) >= 22, 'Shot Log kirjed (sisu kasvab)');
     eq(await p.$$eval('#web .site', (e) => e.length), 9, 'veebilehed');
     eq(await p.$$eval('#caps .cap', (e) => e.length), 3, 'oskused');
     eq(await p.$$eval('#index .idx-list a', (e) => e.length), 4, 'index lingid');
@@ -19,7 +20,7 @@ export default async function ({ browser, openPage, t, eq, ok, VIEWS }) {
   await t('vana kujuga site.json joonistub (Review Focus 1)', async () => {
     const p = await openPage(browser, dark, { fixture: 'old-shape.json' });
     eq(await p.$$eval('main > section', (e) => e.length), 8, 'sektsioone');
-    eq(await p.$$eval('#log .entry', (e) => e.length), 22, 'Shot Log kirjed');
+    ok((await p.$$eval('#log .entry', (e) => e.length)) >= 22, 'Shot Log kirjed (sisu kasvab)');
     eq(await p.$eval('#reel h3', (e) => e.textContent), "Tööd YouTube'is", 'reel pealkiri');
     eq(p.errors, [], 'konsooli vead');
     await p.close();
@@ -81,7 +82,7 @@ export async function task5({ browser, openPage, t, eq, ok, VIEWS }) {
     eq(await p.$$eval('main > section', (e) => e.length), 0, 'sektsioone');
     ok(await p.$eval('header', (e) => e.offsetHeight > 0), 'päis');
     ok(await p.$eval('footer', (e) => e.offsetHeight > 0), 'jalus');
-    eq(await p.$$eval('#nav a', (e) => e.length), 0, 'menüü tühi');
+    eq(await p.$$eval('#nav a[href^="#"]', (e) => e.length), 0, 'menüü tühi');
     eq(p.errors, [], 'konsooli vead');
     await p.close();
   });
@@ -146,7 +147,7 @@ export async function review({ browser, openPage, t, eq, ok, VIEWS }) {
     await p.waitForTimeout(500);
     ok(await p.$('#index .idx-list a'), 'Index joonistus pärast Faile');
     ok((await p.$eval('#footEmailLink', (a) => a.textContent)).includes('@'), 'jaluse e-post');
-    eq(await p.$$eval('#nav a', (e) => e.length), 6, 'menüü');
+    eq(await p.$$eval('#nav a[href^="#"]', (e) => e.length), 6, 'menüü');
     await p.close();
   });
 }

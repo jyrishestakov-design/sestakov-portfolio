@@ -91,7 +91,7 @@ window.startUfo = function (mount, texts) {
   // ---------- canvas ----------
   var cv = document.createElement('canvas');
   cv.style.cssText = 'width:100%;height:100%;display:block';
-  cv.setAttribute('aria-label', 'UFO: nooled üles-alla lendavad, X laserkiir');
+  cv.setAttribute('aria-label', window.GL ? GL.t('UFO: nooled üles-alla lendavad, X laserkiir', 'UFO: up-down arrows fly, X fires the beam') : 'UFO: nooled üles-alla lendavad, X laserkiir');
   mount.appendChild(cv);
   var ctx = cv.getContext('2d');
   var scale = 2, LW = 300, dpr = 1, stars = [], clouds = [], lights = [], paraX = 0;

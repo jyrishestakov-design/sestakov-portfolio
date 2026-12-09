@@ -688,7 +688,7 @@
       nav.appendChild(a);
     });
     // eraldi mängude leht (Kanaema, Kas siin keegi töötab? …)
-    var g = el('a', null, S('gamesNav')); g.href = 'mangud/';
+    var g = el('a', null, S('gamesNav')); g.href = 'mangud/' + (lang === 'et' ? '' : '?lang=' + lang);
     nav.appendChild(g);
   }
 

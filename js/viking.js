@@ -4,11 +4,17 @@ window.startViking = function (mount) {
 
   // ---------- seaded ----------
   const TOUCH = window.matchMedia && matchMedia('(pointer: coarse)').matches;
-  const TXT_START = TOUCH ? 'PUUDUTA — MÄNGI' : 'TÜHIK — MÄNGI';
-  const TXT_HELP  = TOUCH ? 'ülal: hüpe · all: kummarda · paremal: haamer (hoia = välk)'
-                          : '↑ hüpe · ↓ kummarda · ← → liigu · shift+↑↓ kiirus · X haamer · hoia shift: välk';
+  // keel: js/gamelang.js (avalehel loetakse iga kord <html lang>-ist, et keelevahetus mõjuks kohe)
+  const L = (et, en) => (window.GL ? window.GL.t(et, en) : et);
+  const TXT = {
+    get start() { return TOUCH ? L('PUUDUTA — MÄNGI', 'TAP — PLAY') : L('TÜHIK — MÄNGI', 'SPACE — PLAY'); },
+    get help() {
+      return TOUCH ? L('ülal: hüpe · all: kummarda · paremal: haamer (hoia = välk)', 'top: jump · bottom: duck · right: hammer (hold = lightning)')
+                   : L('↑ hüpe · ↓ kummarda · ← → liigu · shift+↑↓ kiirus · X haamer · hoia shift: välk', '↑ jump · ↓ duck · ← → move · shift+↑↓ speed · X hammer · hold shift: lightning');
+    },
+    get again() { return TOUCH ? L('uuesti: puuduta', 'again: tap') : L('uuesti: tühik', 'again: space'); }
+  };
   const TXT_OVER  = 'G A M E   O V E R';
-  const TXT_AGAIN = TOUCH ? 'uuesti: puuduta' : 'uuesti: tühik';
   const IDLE_TO_DEMO = 12000;        // ms pärast kaotust tagasi "screensaveri" režiimi
   const LOGICAL_H = 104, GROUND = 94;
   const RES = 2;                     // sprite'id on 2× detailsusega (16-bit / Amiga tunne)
@@ -84,7 +90,7 @@ window.startViking = function (mount) {
   // ---------- canvas'id ----------
   const cv = document.createElement('canvas');
   cv.style.cssText = 'width:100%;height:100%;display:block';
-  cv.setAttribute('aria-label', 'Viking Rider: nool üles hüppab, alla kummardab, vasak-parem liigutab, shift+nooled muudavad kiirust, X lööb haamriga, shifti hoidmine laeb välgu');
+  cv.setAttribute('aria-label', L('Viking Rider: nool üles hüppab, alla kummardab, vasak-parem liigutab, shift+nooled muudavad kiirust, X lööb haamriga, shifti hoidmine laeb välgu', 'Viking Rider: up arrow jumps, down ducks, left-right moves, shift+arrows change speed, X swings the hammer, holding shift charges lightning'));
   mount.appendChild(cv);
   const ctx = cv.getContext('2d');
   const lit = document.createElement('canvas'), lctx = lit.getContext('2d');
@@ -242,7 +248,7 @@ window.startViking = function (mount) {
     if (bonus && mode === 'play') score += KILL_BONUS;
   }
   function smash(o) {                                // haamri või välguga purustatud
-    burst(o, 26, true, o.kind === 'pig' ? 'OINK! +' + KILL_BONUS : 'KRÕKS! +' + KILL_BONUS);
+    burst(o, 26, true, o.kind === 'pig' ? 'OINK! +' + KILL_BONUS : L('KRÕKS! +', 'CRUNCH! +') + KILL_BONUS);
     for (let i = 0; i < 8; i++) chips.push({
       x: o.x + o.w / 2, y: o.y + (o.bob || 0) + o.h / 2, vx: Math.random() * 4 - 1, vy: -Math.random() * 4,
       life: 12 + Math.random() * 10, c: i % 2 ? '#ffffff' : '#bfe0ff' });
@@ -265,7 +271,7 @@ window.startViking = function (mount) {
   }
 
   function loseLife(o) {
-    burst(o, 18, false, 'AU! −1');
+    burst(o, 18, false, L('AU! −1', 'OUCH! −1'));
     lives--; invuln = INVULN; flash = Math.max(flash, 0.3);
     if (lives <= 0) {
       mode = 'over'; overAt = performance.now(); wantDuck = false; cancelCharge();
@@ -573,7 +579,7 @@ window.startViking = function (mount) {
     ctx.font = 'bold 5px "Courier New", monospace';
     for (const fl of floats) {
       ctx.globalAlpha = 1 - fl.t / 50;
-      ctx.fillStyle = fl.s.startsWith('AU') ? '#ff8a7a' : fl.s.startsWith('+1') ? '#9cff9c' : '#ffe9a0';
+      ctx.fillStyle = /^(AU|OUCH)/.test(fl.s) ? '#ff8a7a' : fl.s.startsWith('+1') ? '#9cff9c' : '#ffe9a0';
       ctx.fillText(fl.s, fl.x, fl.y);
     }
     ctx.globalAlpha = 1;
@@ -605,7 +611,7 @@ window.startViking = function (mount) {
       const bReady = bolt.cd <= 0 && !bolt.active;
       strokePts(ctx, [[66, 3], [63, 7], [67, 7], [64, 11]], 1, bReady ? '#bfe0ff' : 'rgba(184,188,200,0.4)');
       ctx.fillStyle = bolt.charging && bolt.charge >= 1 ? '#ffffff' : bReady ? '#bfe0ff' : '#6c7080';
-      ctx.fillText(bolt.charging ? (bolt.charge >= 1 ? 'LASE!' : 'LAEN…') : bReady ? 'VÄLK' : '…', 70, 6);
+      ctx.fillText(bolt.charging ? (bolt.charge >= 1 ? L('LASE!', 'FIRE!') : L('LAEN…', 'CHARGING…')) : bReady ? L('VÄLK', 'BOLT') : '…', 70, 6);
       ctx.fillStyle = 'rgba(184,188,200,0.25)'; ctx.fillRect(70, 13, 26, 1);
       ctx.fillStyle = '#bfe0ff';
       ctx.fillRect(70, 13, 26 * (bolt.charging ? bolt.charge : bolt.active ? 0 : 1 - Math.max(0, bolt.cd) / BOLT_CD), 1);
@@ -621,15 +627,15 @@ window.startViking = function (mount) {
     ctx.textAlign = 'center';
     if (mode === 'demo') {
       ctx.font = 'bold 7px "Courier New", monospace';
-      if ((now / 650 | 0) % 2 === 0) ctx.fillText(TXT_START, LW / 2, 22);
+      if ((now / 650 | 0) % 2 === 0) ctx.fillText(TXT.start, LW / 2, 22);
       ctx.font = '5px "Courier New", monospace';
-      ctx.fillText(TXT_HELP, LW / 2, 33);
+      ctx.fillText(TXT.help, LW / 2, 33);
     }
     if (mode === 'over') {
       ctx.font = 'bold 7px "Courier New", monospace';
       ctx.fillText(TXT_OVER, LW / 2, 22);
       ctx.font = '5px "Courier New", monospace';
-      ctx.fillText(TXT_AGAIN, LW / 2, 33);
+      ctx.fillText(TXT.again, LW / 2, 33);
     }
   }
 

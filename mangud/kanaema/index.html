@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kanaema</title>
-<meta name="description" content="Kanaema — kana haub taluõuel munadest tibusid ja hüppab üle rebaste. Jüri-Illimar Reinberg-Šestakov, shesta.eu">
+<meta name="title-en" content="Mother Hen">
+<script src="../../js/gamelang.js" data-gamelang></script>
+<meta name="description" content="Kanaema — kana haub taluõuel munadest tibusid ja hüppab üle rebaste. Jüri-Illimar Reinberg-Šestakov, shesta.eu" data-en-content="Mother Hen: a hen hatches chicks from eggs in the farmyard and jumps over foxes. Jüri-Illimar Reinberg-Šestakov, shesta.eu">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Silkscreen:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
@@ -116,33 +118,33 @@
 
 </head>
 <body>
-<nav class="backlinks"><a href="../../">← shesta.eu</a><a href="../">Kõik mängud</a></nav>
+<nav class="backlinks"><a href="../../">← shesta.eu</a><a href="../" data-en="All games">Kõik mängud</a></nav>
 <div class="wrap">
   <header>
-    <h1>Kanaema</h1>
-    <p>Kana jookseb mööda taluõue. Hüppa munadele ja haudu tibud välja, suurt muna tuleb kauem hautada. Rebastest hüppa üle. Kui munast tuleb kukk, kõlab kikerikii ja elud saavad täis.</p>
+    <h1 data-en="Mother Hen">Kanaema</h1>
+    <p data-en="The hen runs around the farmyard. Jump onto eggs and hatch the chicks; a big egg takes longer to hatch. Jump over the foxes. When a rooster hatches, you hear a cock-a-doodle-doo and your lives are restored.">Kana jookseb mööda taluõue. Hüppa munadele ja haudu tibud välja, suurt muna tuleb kauem hautada. Rebastest hüppa üle. Kui munast tuleb kukk, kõlab kikerikii ja elud saavad täis.</p>
   </header>
 
-  <div class="stage" id="stage" tabindex="0" aria-label="Kanaema mäng: tühik või nool üles hüppab, nooled vasakule ja paremale liigutavad kana">
+  <div class="stage" id="stage" tabindex="0" aria-label="Kanaema mäng: tühik või nool üles hüppab, nooled vasakule ja paremale liigutavad kana" data-en-label="Mother Hen game: space or up arrow jumps, left and right arrows move the hen">
     <canvas id="cv"></canvas>
-    <button class="mute" id="mute" type="button">HELI: SEES</button>
+    <button class="mute" id="mute" type="button" data-en="SOUND: ON">HELI: SEES</button>
   </div>
 
-  <div class="keys" aria-label="Juhtimine">
-    <ul class="key-only">
+  <div class="keys" aria-label="Juhtimine" data-en-label="Controls">
+    <ul class="key-only" data-en="<li><kbd>Space</kbd> start</li><li><kbd>↑</kbd> jump</li><li><kbd>← →</kbd> move</li><li><kbd>↓</kbd> faster landing</li><li><kbd>M</kbd> sound</li>">
       <li><kbd>Tühik</kbd> start</li>
       <li><kbd>↑</kbd> hüpe</li>
       <li><kbd>← →</kbd> liigu</li>
       <li><kbd>↓</kbd> kiirem maandumine</li>
       <li><kbd>M</kbd> heli</li>
     </ul>
-    <p class="touch-only">Puuduta mänguala keskel: hüpe · vasakus servas: kana liigub tagasi · paremas servas: edasi</p>
-    <p class="tip">Muna kohal kasvab ring, ja kui see saab täis, koorub tibu. Kui rebane tuleb, hüppa otse üles ja maandu tagasi samale munale, siis haudumine jätkub.</p>
+    <p class="touch-only" data-en="Tap the middle of the game area: jump · left edge: the hen moves back · right edge: forward">Puuduta mänguala keskel: hüpe · vasakus servas: kana liigub tagasi · paremas servas: edasi</p>
+    <p class="tip" data-en="A ring grows above the egg, and when it is full, the chick hatches. If a fox comes, jump straight up and land back on the same egg to keep hatching.">Muna kohal kasvab ring, ja kui see saab täis, koorub tibu. Kui rebane tuleb, hüppa otse üles ja maandu tagasi samale munale, siis haudumine jätkub.</p>
   </div>
 
   <section class="coll" aria-labelledby="coll-h">
-    <h2 id="coll-h">Tibukogu</h2>
-    <p>Mängu edenedes tulevad uued tõud. Siin on kirjas, mitu tibu igast tõust oled välja haudunud: selles mängus ja kokku.</p>
+    <h2 id="coll-h" data-en="Chick collection">Tibukogu</h2>
+    <p data-en="New breeds appear as the game goes on. Here you can see how many chicks of each breed you have hatched: in this game and in total.">Mängu edenedes tulevad uued tõud. Siin on kirjas, mitu tibu igast tõust oled välja haudunud: selles mängus ja kokku.</p>
     <div class="breeds" id="breeds"></div>
   </section>
 </div>
@@ -172,13 +174,13 @@
 
   // ---- tõud: muna ja tibu ----
   const BREEDS = [
-    { id: 'maa', name: 'Eesti maatõug', egg: { w: 8, h: 10, c: '#f3ead8', s: '#d6c7aa' }, chick: ['#f7d94c', '#d9b52c'], hatch: 100 },
+    { id: 'maa', name: GL.t('Eesti maatõug', 'Estonian Native'), egg: { w: 8, h: 10, c: '#f3ead8', s: '#d6c7aa' }, chick: ['#f7d94c', '#d9b52c'], hatch: 100 },
     { id: 'rir', name: 'Rhode Island', egg: { w: 9, h: 11, c: '#c98a52', s: '#a46a38' }, chick: ['#c98a52', '#9b5f30'], hatch: 130 },
     { id: 'ara', name: 'Araucana', egg: { w: 9, h: 11, c: '#9fd2c3', s: '#78ad9e' }, chick: ['#9aa0a8', '#6b7079'], stripe: true, hatch: 150 },
     { id: 'mar', name: 'Marans', egg: { w: 10, h: 12, c: '#7c4b2e', s: '#5a321e', dots: '#3c1f10' }, chick: ['#3d3633', '#221d1b'], hatch: 175 },
-    { id: 'sii', name: 'Siidikana', egg: { w: 7, h: 9, c: '#f8f0e3', s: '#ddd0bb' }, chick: ['#fdfcf8', '#d9d4ca'], fluffy: true, hatch: 85 },
+    { id: 'sii', name: GL.t('Siidikana', 'Silkie'), egg: { w: 7, h: 9, c: '#f8f0e3', s: '#ddd0bb' }, chick: ['#fdfcf8', '#d9d4ca'], fluffy: true, hatch: 85 },
     { id: 'bra', name: 'Brahma', egg: { w: 12, h: 15, c: '#e4c69c', s: '#c4a273', dots: '#b08a5a' }, chick: ['#eab94c', '#c4902a'], hatch: 240 },
-    { id: 'kul', name: 'Kuldmuna', egg: { w: 11, h: 14, c: '#f2c94c', s: '#c99a1e', shine: true }, chick: ['#ffd84a', '#e0a81c'], gold: true, hatch: 210 },
+    { id: 'kul', name: GL.t('Kuldmuna', 'Golden Egg'), egg: { w: 11, h: 14, c: '#f2c94c', s: '#c99a1e', shine: true }, chick: ['#ffd84a', '#e0a81c'], gold: true, hatch: 210 },
   ];
   const HATCH_PER_LEVEL = 4;
 
@@ -363,7 +365,7 @@
   // ---- heli (WebAudio, alles pärast esimest puudutust) ----
   let actx = null, muted = store.get('muted', false);
   const muteBtn = document.getElementById('mute');
-  const setMuteLabel = () => { muteBtn.textContent = muted ? 'HELI: VÄLJAS' : 'HELI: SEES'; };
+  const setMuteLabel = () => { muteBtn.textContent = muted ? GL.t('HELI: VÄLJAS', 'SOUND: OFF') : GL.t('HELI: SEES', 'SOUND: ON'); };
   setMuteLabel();
   function audio() {
     if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch { actx = null; } }
@@ -478,18 +480,18 @@
     hen.y = GROUND - 16; hen.ground = true; hen.vy = 0;
     if (rooster) {
       lives = LIVES_MAX;
-      banner = { s: 'KIKERIKII!', sub: 'Kukk! Elud on täis.', t: 0, col: '#ffde59' };
+      banner = { s: GL.t('KIKERIKII!', 'COCK-A-DOODLE!'), sub: GL.t('Kukk! Elud on täis.', 'A rooster! Lives restored.'), t: 0, col: '#ffde59' };
       SFX.rooster();
     } else {
       SFX.peep();
     }
-    addFloat(e.x, e.y - 6, (rooster ? 'KUKK +' : '+') + pts, rooster ? '#ffde59' : '#fffbe8');
+    addFloat(e.x, e.y - 6, (rooster ? GL.t('KUKK +', 'ROOSTER +') : '+') + pts, rooster ? '#ffde59' : '#fffbe8');
     // level: iga paari tibu järel uus tõug
     const lv = Math.min(BREEDS.length, 1 + Math.floor(hatched / HATCH_PER_LEVEL));
     if (lv > level) {
       level = lv;
       speedBase = 1.1 + (level - 1) * 0.12;
-      if (!rooster) banner = { s: 'UUS TÕUG', sub: BREEDS[level - 1].name, t: 0, col: '#f1c75b', egg: BREEDS[level - 1].egg };
+      if (!rooster) banner = { s: GL.t('UUS TÕUG', 'NEW BREED'), sub: BREEDS[level - 1].name, t: 0, col: '#f1c75b', egg: BREEDS[level - 1].egg };
       if (level > seen) { seen = level; store.set('seen', seen); }
       SFX.level();
     }
@@ -500,7 +502,7 @@
     if (invuln > 0) return;
     lives--; invuln = INVULN;
     SFX.hurt();
-    addFloat(hen.x, hen.y - 4, 'KAAK!', '#ff8a7a');
+    addFloat(hen.x, hen.y - 4, GL.t('KAAK!', 'SQUAWK!'), '#ff8a7a');
     for (let i = 0; i < 10; i++) particles.push({ x: hen.x + 9, y: hen.y + 6, vx: (Math.random() - 0.5) * 2.4, vy: -Math.random() * 2, t: 0, c: Math.random() < 0.5 ? '#e39d58' : '#b5622a' });
     if (hen.egg) { hen.nest = hen.egg; hen.egg = null; hen.vy = -2; }
     if (lives <= 0) {
@@ -713,11 +715,11 @@
     ctx.fillStyle = '#1f3a19';
     for (let i = 0; i < LIVES_MAX; i++) heart(5 + i * 9, 5, i < lives);
     ctx.fillStyle = '#1f3a19';
-    ctx.fillText('TIBUD ' + chicks.length, 5, 15);
+    ctx.fillText(GL.t('TIBUD ', 'CHICKS ') + chicks.length, 5, 15);
     ctx.textAlign = 'right';
     ctx.fillText(String(score).padStart(5, '0'), LW - 5, 5);
     ctx.fillStyle = 'rgba(31,58,25,0.7)';
-    ctx.fillText('REKORD ' + String(hi).padStart(5, '0'), LW - 5, 14);
+    ctx.fillText(GL.t('REKORD ', 'BEST ') + String(hi).padStart(5, '0'), LW - 5, 14);
     if (mode !== 'title') { ctx.fillText(BREEDS[level - 1].name.toUpperCase(), LW - 5, 23); }
 
     for (const f of floats) {
@@ -740,8 +742,8 @@
       if (banner.egg) drawEgg(ctx, LW / 2 + 58 - banner.egg.w, 44 - banner.egg.h / 2, banner.egg);
       ctx.globalAlpha = 1;
     }
-    if (mode === 'title') panel('KANAEMA', ['Hüppa munale ja haudu tibu välja', 'Rebasest hüppa üle', '', (frame / 40 | 0) % 2 ? 'TÜHIK / PUUDUTA — ALUSTA' : '']);
-    if (mode === 'over') panel('MÄNG LÄBI', ['Punkte ' + score + (score >= hi && score > 0 ? '  · UUS REKORD!' : ''), 'Tibusid ' + chicks.length + ' · ' + BREEDS[level - 1].name, '', (frame / 40 | 0) % 2 ? 'TÜHIK / PUUDUTA — UUESTI' : '']);
+    if (mode === 'title') panel(GL.t('KANAEMA', 'MOTHER HEN'), [GL.t('Hüppa munale ja haudu tibu välja', 'Jump on an egg and hatch a chick'), GL.t('Rebasest hüppa üle', 'Jump over the fox'), '', (frame / 40 | 0) % 2 ? GL.t('TÜHIK / PUUDUTA — ALUSTA', 'SPACE / TAP — START') : '']);
+    if (mode === 'over') panel(GL.t('MÄNG LÄBI', 'GAME OVER'), [GL.t('Punkte ', 'Points ') + score + (score >= hi && score > 0 ? GL.t('  · UUS REKORD!', '  · NEW BEST!') : ''), GL.t('Tibusid ', 'Chicks ') + chicks.length + ' · ' + BREEDS[level - 1].name, '', (frame / 40 | 0) % 2 ? GL.t('TÜHIK / PUUDUTA — UUESTI', 'SPACE / TAP — AGAIN') : '']);
   }
   function panel(title, lines) {
     const w = Math.min(LW - 20, 190), x = LW / 2 - w / 2;
@@ -769,9 +771,9 @@
       const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
       if (open) { drawEgg(g, 2, 21 - b.egg.h, b.egg); g.drawImage(b.spr.chick[0], 12, 12); }
       else { g.fillStyle = '#3a5a32'; g.font = 'bold 14px sans-serif'; g.textAlign = 'center'; g.fillText('?', 11, 17); }
-      const name = document.createElement('b'); name.textContent = open ? b.name : 'Veel avastamata';
-      const now = document.createElement('span'); now.textContent = 'Selles mängus: ' + (runCount[b.id] || 0);
-      const all = document.createElement('span'); all.textContent = 'Kokku: ' + (total[b.id] || 0);
+      const name = document.createElement('b'); name.textContent = open ? b.name : GL.t('Veel avastamata', 'Not discovered yet');
+      const now = document.createElement('span'); now.textContent = GL.t('Selles mängus: ', 'This game: ') + (runCount[b.id] || 0);
+      const all = document.createElement('span'); all.textContent = GL.t('Kokku: ', 'Total: ') + (total[b.id] || 0);
       d.append(c, name, now, all);
       breedsEl.append(d);
     });
