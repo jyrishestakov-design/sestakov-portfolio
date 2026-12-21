@@ -7,9 +7,10 @@
 <meta name="description" content="Portfolio draft for Jüri-Illimar Reinberg-Šestakov — operaator, 3D/2D animaator, videograaf." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
 
 <style>
+  html { font-synthesis-weight: none; }
   /* ============ TOKENS — dark-first (grading suite / viewfinder) ============ */
   :root {
     --bg:        #0C0D11;
@@ -25,9 +26,10 @@
     --cool:      #7DACA4;    /* desaturated cinema teal — secondary only */
     --rec:       #E4572E;
 
-    --font-display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
-    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    /* Archivo Black on ühe paksusega: font-synthesis väldib võltspaksust */
+    --font-display: "Archivo Black", "Arial Black", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
 
     --maxw: 1180px;
     --pad: clamp(1.15rem, 4vw, 3.25rem);
@@ -126,6 +128,8 @@
   .hero { padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(2.5rem, 6vw, 4.5rem); position: relative; }
   .hero .cross { display: none; }
   .viewfinder { position: relative; padding: clamp(1.6rem, 5vw, 3.4rem) clamp(1rem, 4vw, 3rem); }
+  /* kitsal ekraanil ei tohi A-CAM silt ja ametirida kokku minna */
+  @media (max-width: 720px) { .viewfinder { padding-top: 2.6rem; } }
   .viewfinder::before, .viewfinder::after,
   .viewfinder > .br { position: absolute; width: 26px; height: 26px; border: 2px solid var(--ink-dim); }
   .viewfinder::before { content: ""; left: 0; top: 0; border-right: 0; border-bottom: 0; }

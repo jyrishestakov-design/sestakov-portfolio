@@ -483,7 +483,7 @@ window.startUfo = function (mount, texts) {
   }
 
   function neon(text, x, y, color) {
-    ctx.font = 'bold 5px "IBM Plex Mono", ui-monospace, monospace';
+    ctx.font = 'bold 5px "JetBrains Mono", ui-monospace, monospace';
     ctx.textBaseline = 'top';
     ctx.shadowColor = color; ctx.shadowBlur = 4;
     ctx.fillStyle = color; ctx.fillText(text, x, y);
@@ -496,7 +496,7 @@ window.startUfo = function (mount, texts) {
     neon('COWS IN MOTHER SHIP: ' + state.cows, 4, 3, '#ff6ec7');
     neon('MEN IN BLACK IN MOTHER SHIP: ' + state.men, 4, 9, '#5ef2ff');
     // paremal üleval: HI ja skoor, all elud ja tase
-    ctx.font = '5px "IBM Plex Mono", ui-monospace, monospace';
+    ctx.font = '5px "JetBrains Mono", ui-monospace, monospace';
     ctx.textBaseline = 'top'; ctx.textAlign = 'right'; ctx.fillStyle = '#ECE7DD';
     ctx.fillText(mode === 'demo' ? (hi ? 'HI ' + pad(hi) : '') : (hi ? 'HI ' + pad(hi) + '  ' : '') + pad(state.score), LW - 4, 3);
     if (mode !== 'demo') {
@@ -520,7 +520,7 @@ window.startUfo = function (mount, texts) {
   }
 
   function center(text, y, size, color) {
-    ctx.font = (size >= 7 ? 'bold ' : '') + size + 'px "IBM Plex Mono", ui-monospace, monospace';
+    ctx.font = (size >= 7 ? 'bold ' : '') + size + 'px "JetBrains Mono", ui-monospace, monospace';
     ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
     ctx.fillStyle = color; ctx.fillText(text, LW / 2, y);
     ctx.textAlign = 'left';
@@ -531,7 +531,7 @@ window.startUfo = function (mount, texts) {
 
   // Abitekst: font väheneb, kuni rida mahub laiusesse (kitsas pool / telefon)
   function centerFit(text, y, size, color) {
-    var font = function (s) { return s + 'px "IBM Plex Mono", ui-monospace, monospace'; };
+    var font = function (s) { return s + 'px "JetBrains Mono", ui-monospace, monospace'; };
     ctx.font = font(size);
     var w = ctx.measureText(text).width, max = LW - 8;
     if (w > max) { size = Math.max(1.5, size * max / w); ctx.font = font(size); w = ctx.measureText(text).width; }

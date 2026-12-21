@@ -322,6 +322,7 @@ collections:
                     required: false
                     i18n: duplicate
                     options: &fonts
+                      - "Archivo Black"
                       - "Bricolage Grotesque"
                       - "IBM Plex Sans"
                       - "Inter"

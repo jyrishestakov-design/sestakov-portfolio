@@ -76,7 +76,7 @@ test('designToCss: veerud, laius, font', () => {
 
 test('fontsUrl: ainult laadimata fondid', () => {
   assert.equal(C.fontsUrl({}), null);
-  assert.equal(C.fontsUrl({ fonts: { heading: 'Bricolage Grotesque' } }), null);
+  assert.equal(C.fontsUrl({ fonts: { heading: 'Archivo Black' } }), null);
   assert.match(C.fontsUrl({ fonts: { heading: 'Syne' } }), /family=Syne/);
 });
 

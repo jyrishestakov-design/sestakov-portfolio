@@ -4,10 +4,10 @@
   var LANGS = ['et', 'en', 'fi'];
 
   // Fondid, mis on index.html-is juba laaditud
-  var LOADED_FONTS = ['Bricolage Grotesque', 'IBM Plex Sans', 'IBM Plex Mono'];
+  var LOADED_FONTS = ['Archivo Black', 'Archivo', 'JetBrains Mono'];
 
   var FONT_CHOICES = [
-    'Bricolage Grotesque', 'IBM Plex Sans', 'Inter', 'Manrope', 'Space Grotesk', 'DM Sans',
+    'Archivo Black', 'Bricolage Grotesque', 'IBM Plex Sans', 'Inter', 'Manrope', 'Space Grotesk', 'DM Sans',
     'Work Sans', 'Archivo', 'Syne', 'Fraunces', 'Playfair Display', 'Cormorant Garamond',
     'Libre Baskerville', 'Source Serif 4'
   ];
