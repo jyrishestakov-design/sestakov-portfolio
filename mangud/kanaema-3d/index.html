@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kanaema 3D</title>
+<meta name="title-en" content="Mother Hen 3D">
+<script src="../../js/gamelang.js" data-gamelang></script>
+<meta name="description" content="Kanaema kuubikute maailmas: kana haub tibusid ja hüppab üle rebaste. Jüri-Illimar Reinberg-Šestakov, shesta.eu" data-en-content="Mother Hen in a world of blocks: a hen hatches chicks and jumps over foxes. Jüri-Illimar Reinberg-Šestakov, shesta.eu">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Silkscreen&display=swap">
+<style>
+/* Layout: kuubikute maailm — mullaploki-taust, hall plokk-paneel, mänguala, tööriistariba, tibukogu.
+   Üks visuaalne maailm (mõlemas teemas sama), seepärast värvid otse. */
+:root{
+  color-scheme: dark;
+  --dirt:#3b2a1d;
+  --dirt-deep:#2a1d14;
+  --stone:#c6c6c6;      /* paneelid */
+  --stone-hi:#ffffff;
+  --stone-lo:#555555;
+  --ink:#1e1e1e;        /* tekst paneelil */
+  --cream:#f3eddc;      /* tekst mullal */
+  --muted:#b8a98f;
+  --grass:#7cbd3f;      /* aktsent */
+  --gold:#ffd84a;
+  --pixel:"Pixelify Sans","Silkscreen",ui-monospace,monospace;
+  --tiny:"Silkscreen",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--dirt);color:var(--cream);font-family:var(--pixel);font-size:17px;line-height:1.4;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 32px}
+[hidden]{display:none!important}
+.backlinks{max-width:1100px;margin:0 auto 10px;display:flex;gap:16px;flex-wrap:wrap;font-weight:600;font-size:16px}
+.backlinks a{color:var(--muted);text-decoration:none}
+.backlinks a:hover,.backlinks a:focus-visible{color:var(--gold)}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+h1{margin:0;font-weight:700;font-size:clamp(30px,5.5vw,48px);line-height:1;color:var(--gold);
+  text-shadow:3px 3px 0 #3f3000;letter-spacing:.02em}
+h1 small{font-size:.5em;color:var(--grass);text-shadow:2px 2px 0 #1d3a0a;margin-left:6px}
+header p{margin:0;color:var(--muted);max-width:62ch}
+
+.stage{position:relative;height:clamp(300px,52vw,560px);background:#78a7ff;border:3px solid #000;
+  box-shadow:inset 0 0 0 3px #8b8b8b;overflow:hidden;user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;touch-action:none;outline:none}
+.stage:focus-visible{border-color:var(--gold)}
+.stage canvas{display:block;width:100%;height:100%}
+.hud{position:absolute;inset:0;pointer-events:none;font-family:var(--pixel);color:#fff;text-shadow:2px 2px 0 #3f3f3f}
+.hearts{position:absolute;left:12px;top:10px;display:flex;gap:3px}
+.heart{width:22px;height:20px;image-rendering:pixelated}
+.score{position:absolute;right:12px;top:8px;text-align:right;font-size:20px;line-height:1.15;font-variant-numeric:tabular-nums}
+.score small{display:block;font-size:14px;color:#e8e8e8}
+.breed{position:absolute;left:12px;top:36px;font-size:15px}
+.breed b{color:var(--gold);font-weight:600}
+.immortal{position:absolute;left:12px;top:58px;font-size:15px;color:#bfe0ff}
+.banner{position:absolute;left:50%;top:22%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.banner b{display:block;font-size:clamp(26px,5vw,44px);font-weight:700;color:var(--gold);text-shadow:3px 3px 0 #3f3000}
+.banner span{font-size:clamp(15px,2.4vw,20px)}
+.float{position:absolute;font-size:18px;font-weight:600;transform:translate(-50%,-50%);white-space:nowrap}
+/* tööriistariba (hotbar): tõugude munad, number = selles mängus koorunud */
+.hotbar{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;background:rgba(0,0,0,.45);
+  border:2px solid #000;box-shadow:inset 0 0 0 2px #8b8b8b}
+.slot{width:clamp(30px,5.4vw,44px);aspect-ratio:1;position:relative;border:2px solid #373737;display:grid;place-items:center}
+.slot canvas{width:68%;height:68%;image-rendering:pixelated}
+.slot.lock canvas{opacity:.18}
+.slot.on{outline:3px solid #fff;outline-offset:-1px;z-index:1}
+.slot i{position:absolute;right:2px;bottom:0;font-style:normal;font-size:13px;font-family:var(--tiny)}
+/* plokk-paneelid (algus, mäng läbi) */
+.overlay{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.42);pointer-events:auto;padding:12px}
+.panel{background:var(--stone);color:var(--ink);border:3px solid #000;box-shadow:inset 3px 3px 0 var(--stone-hi),inset -3px -3px 0 var(--stone-lo);
+  padding:18px 22px;max-width:440px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.panel h2{margin:0;font-size:clamp(24px,4.5vw,32px);font-weight:700;color:#3f3f3f;text-shadow:none}
+.panel p{margin:0;line-height:1.35;text-shadow:none}
+.panel .small{color:#4a4a4a;font-size:15px}
+.btn{font-family:var(--pixel);font-size:19px;font-weight:600;color:#fff;text-shadow:2px 2px 0 #3f3f3f;background:#727272;border:2px solid #000;
+  box-shadow:inset 2px 2px 0 #aaa,inset -2px -2px 0 #555;padding:8px 26px;cursor:pointer;min-width:180px}
+.btn:hover{background:#7e8cc6;box-shadow:inset 2px 2px 0 #b6c1ef,inset -2px -2px 0 #4c588f}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mute{position:absolute;right:10px;bottom:10px;pointer-events:auto;font-family:var(--tiny);font-size:12px;color:#fff;background:rgba(0,0,0,.5);
+  border:2px solid #000;padding:3px 8px;cursor:pointer}
+.mute:focus-visible{outline:2px solid #fff}
+
+.keys{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;color:var(--muted);margin:0;padding:0;list-style:none}
+.keys li{display:flex;gap:6px;align-items:center}
+kbd{font-family:var(--tiny);font-size:12px;color:#fff;background:#6b6b6b;border:2px solid #000;box-shadow:inset 2px 2px 0 #9a9a9a,inset -2px -2px 0 #444;padding:1px 7px}
+.tip{margin:0;color:var(--gold)}
+.pad{display:none;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center}
+.pad button{height:56px;font-size:22px;color:#fff;background:#6b6b6b;border:2px solid #000;box-shadow:inset 2px 2px 0 #9a9a9a,inset -2px -2px 0 #444;touch-action:none}
+.pad button:active{background:#7e8cc6}
+@media (pointer:coarse){.pad{display:grid}.keys{display:none}}
+
+.coll{display:grid;gap:10px}
+.coll h2{margin:0;font-weight:700;font-size:24px;color:var(--cream)}
+.coll>p{margin:0;color:var(--muted)}
+.breeds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.bcard{background:var(--dirt-deep);border:2px solid #000;box-shadow:inset 2px 2px 0 #5a4330;padding:8px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;min-width:0}
+.bcard canvas{grid-row:span 2;width:36px;height:36px;image-rendering:pixelated}
+.bcard b{font-weight:600;font-size:16px;line-height:1.15;min-width:0}
+.bcard span{font-family:var(--tiny);font-size:12px;color:var(--muted)}
+.bcard.lock b{color:var(--muted)}
+.err{padding:24px;color:#fff}
+/* telefon rõhtasendis: mänguala ekraani kõrguseks, nupud kõrvale */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:540px){
+  body{padding-block:6px}.wrap{gap:8px}header,.coll{display:none}
+  .play{display:flex;gap:10px;align-items:center}.stage{flex:1;height:calc(100svh - 52px)}
+  .pad{grid-template-columns:repeat(1,60px)}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="backlinks"><a href="../../">← shesta.eu</a><a href="../" data-en="All games">Kõik mängud</a><a href="../kanaema/" data-en="Play in 2D →">Mängi 2D-s →</a></nav>
+
+<div class="wrap">
+  <header>
+    <h1 data-en="Mother Hen<small>3D</small>">Kanaema<small>3D</small></h1>
+    <p data-en="A hen runs along a farm path made of blocks. Jump onto the eggs and sit until the chicks hatch. Jump over the foxes. When a rooster hatches, he crows and your hearts fill up.">Kana jookseb mööda kuubikutest taluteed. Hüppa munadele ja haudu tibud välja. Rebastest hüppa üle. Kui munast tuleb kukk, kõlab kikerikii ja südamed saavad täis.</p>
+  </header>
+
+  <div class="play">
+    <div class="stage" id="stage" tabindex="0" aria-label="Kanaema 3D mäng" data-en-label="Mother Hen 3D game">
+      <canvas id="c"></canvas>
+      <div class="hud">
+        <div class="hearts" id="hearts"></div>
+        <div class="breed" id="breed"></div>
+        <div class="immortal" id="nest"></div>
+        <div class="score"><span id="score">0</span><small id="best"></small></div>
+        <div class="banner" id="banner" hidden><b id="bannerT"></b><span id="bannerS"></span></div>
+        <div id="floats"></div>
+        <div class="hotbar" id="hotbar" aria-label="Tõud" data-en-label="Breeds"></div>
+        <button class="mute" id="mute" type="button"></button>
+        <div class="overlay" id="ov"><div class="panel" id="ovPanel"></div></div>
+      </div>
+    </div>
+    <div class="pad" aria-label="Juhtnupud" data-en-label="Controls">
+      <button type="button" data-b="left" aria-label="Vasakule" data-en-label="Left">◀</button>
+      <button type="button" data-b="jump" aria-label="Hüpe" data-en-label="Jump">▲</button>
+      <button type="button" data-b="right" aria-label="Paremale" data-en-label="Right">▶</button>
+    </div>
+  </div>
+
+  <ul class="keys" aria-label="Klahvid" data-en-label="Keys">
+    <li><kbd data-en="Space">Tühik</kbd> <span data-en="start / jump">start / hüpe</span></li>
+    <li><kbd>↑</kbd> <span data-en="jump">hüpe</span></li>
+    <li><kbd>← →</kbd> <span data-en="change lane">vaheta rada</span></li>
+    <li><kbd>↓</kbd> <span data-en="land faster">kiirem maandumine</span></li>
+    <li><kbd>P</kbd> <span data-en="pause">paus</span></li>
+    <li><kbd>M</kbd> <span data-en="sound">heli</span></li>
+  </ul>
+  <p class="tip" data-en="While the hen sits on an egg, the green bar fills up and the chick hatches when it's full. If a fox comes along your lane, jump straight up and you'll land back on the same egg.">Kui kana istub munal, täitub roheline riba ja tibu koorub, kui riba on täis. Kui rebane tuleb samal rajal, hüppa otse üles. Siis maandud tagasi samale munale.</p>
+
+  <section class="coll" aria-labelledby="collH">
+    <h2 id="collH" data-en="Chick collection">Tibukogu</h2>
+    <p data-en="Shared with the 2D game: how many chicks of each breed you have hatched in total.">Ühine 2D-mänguga: mitu tibu igast tõust oled kokku välja haudunud.</p>
+    <div class="breeds" id="breeds"></div>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+'use strict';
+if (!window.THREE) { document.getElementById('stage').innerHTML = GL.t('<p class="err">3D-mootor ei laadinud. Värskenda lehte.</p>', '<p class="err">The 3D engine did not load. Refresh the page.</p>'); return; }
+
+// ---------------------------------------------------------------------------
+// Seaded
+// ---------------------------------------------------------------------------
+const LANES = [-1, 0, 1];          // rajaread (plokkide keskmed)
+const SPEED0 = 4.6, SPEED_LV = 0.45;     // plokki sekundis
+const JUMP_V = 7.6, GRAV = 22;
+const LIVES_START = 3, LIVES_MAX = 5, INVULN = 1.6;
+const HATCH_PER_LEVEL = 4, ROOSTER_CHANCE = 0.14, ROOSTER_PITY = 8;
+const CHUNK = 16, HALF_W = 14, VIEW_AHEAD = 72, KEEP_BEHIND = 18;
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+// Tibukogu on ühine 2D Kanaemaga (sama võti), rekord eraldi
+const BREEDS = [
+  { id: 'maa', name: GL.t('Eesti maatõug', 'Estonian Native'), size: 1.0, egg: '#f3ead8', chick: '#f7d94c', hatch: 2.0 },
+  { id: 'rir', name: 'Rhode Island', size: 1.08, egg: '#c98a52', chick: '#c98a52', hatch: 2.5 },
+  { id: 'ara', name: 'Araucana', size: 1.08, egg: '#9fd2c3', chick: '#9aa0a8', stripe: true, hatch: 2.9 },
+  { id: 'mar', name: 'Marans', size: 1.18, egg: '#7c4b2e', chick: '#3d3633', dots: '#3c1f10', hatch: 3.3 },
+  { id: 'sii', name: GL.t('Siidikana', 'Silkie'), size: 0.85, egg: '#f8f0e3', chick: '#fdfcf8', hatch: 1.6 },
+  { id: 'bra', name: 'Brahma', size: 1.42, egg: '#e4c69c', chick: '#eab94c', dots: '#b08a5a', hatch: 4.4 },
+  { id: 'kul', name: GL.t('Kuldmuna', 'Golden Egg'), size: 1.3, egg: '#f2c94c', chick: '#ffd84a', gold: true, hatch: 3.9 },
+];
+const total = store.get('kanaema:total', {});
+let seen = store.get('kanaema:seen', 1);
+let hi = store.get('kanaema3d:hi', 0);
+let muted = store.get('kanaema:muted', false);
+
+// ---------------------------------------------------------------------------
+// Pikslitekstuurid (16×16, nagu kuubikute mängudes)
+// ---------------------------------------------------------------------------
+function rng(seed) { let s = seed >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+function hexRgb(h) { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function shade([r, g, b], f) { return `rgb(${Math.max(0, Math.min(255, r * f)) | 0},${Math.max(0, Math.min(255, g * f)) | 0},${Math.max(0, Math.min(255, b * f)) | 0})`; }
+function tex(draw, seed = 1, size = 16) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const g = c.getContext('2d'); draw(g, rng(seed), size);
+  const t = new THREE.CanvasTexture(c);
+  t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.generateMipmaps = false;
+  return t;
+}
+function noise(g, r, base, lo, hi, size = 16) {
+  const rgb = hexRgb(base);
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) { g.fillStyle = shade(rgb, lo + r() * (hi - lo)); g.fillRect(x, y, 1, 1); }
+}
+const T = {
+  grassTop: tex((g, r) => noise(g, r, '#6aa83a', 0.78, 1.12), 11),
+  grassSide: tex((g, r) => {
+    noise(g, r, '#866043', 0.75, 1.1, 16);
+    const gr = hexRgb('#6aa83a');
+    for (let x = 0; x < 16; x++) { const d = 2 + (r() * 3 | 0); for (let y = 0; y < d; y++) { g.fillStyle = shade(gr, 0.8 + r() * 0.3); g.fillRect(x, y, 1, 1); } }
+  }, 12),
+  dirt: tex((g, r) => noise(g, r, '#866043', 0.72, 1.12), 13),
+  pathTop: tex((g, r) => { noise(g, r, '#9c7a4d', 0.8, 1.1); for (let i = 0; i < 10; i++) { g.fillStyle = 'rgba(70,50,30,.35)'; g.fillRect(r() * 16 | 0, r() * 16 | 0, 2, 1); } }, 14),
+  pathSide: tex((g, r) => { noise(g, r, '#866043', 0.72, 1.08); g.fillStyle = '#9c7a4d'; g.fillRect(0, 0, 16, 2); }, 15),
+  logSide: tex((g, r) => { noise(g, r, '#6b5131', 0.7, 1.05); for (let x = 0; x < 16; x += 3) { g.fillStyle = 'rgba(40,28,14,.45)'; g.fillRect(x + (r() * 2 | 0), 0, 1, 16); } }, 16),
+  logTop: tex((g, r) => { noise(g, r, '#b8945a', 0.85, 1.05); g.strokeStyle = 'rgba(110,80,40,.7)'; for (let k = 2; k < 8; k += 2) g.strokeRect(8 - k + .5, 8 - k + .5, k * 2 - 1, k * 2 - 1); g.strokeStyle = '#6b5131'; g.strokeRect(.5, .5, 15, 15); }, 17),
+  leaves: tex((g, r) => { for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { if (r() < 0.16) continue; g.fillStyle = shade(hexRgb('#3f7f26'), 0.65 + r() * 0.5); g.fillRect(x, y, 1, 1); } }, 18),
+  planks: tex((g, r) => { noise(g, r, '#a8864f', 0.85, 1.05); g.fillStyle = 'rgba(70,50,25,.6)'; for (let y = 3; y < 16; y += 4) g.fillRect(0, y, 16, 1); for (let y = 0; y < 16; y += 4) g.fillRect((y * 5 + 3) % 16, y, 1, 3); }, 19),
+  hayTop: tex((g, r) => { noise(g, r, '#c9a43a', 0.85, 1.08); g.fillStyle = '#7a4a1e'; g.fillRect(0, 3, 16, 1); g.fillRect(0, 12, 16, 1); }, 20),
+  haySide: tex((g, r) => { for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { g.fillStyle = shade(hexRgb('#c9a43a'), 0.75 + ((x + (y % 2)) % 3) * 0.12 + r() * 0.1); g.fillRect(x, y, 1, 1); } g.fillStyle = '#7a4a1e'; g.fillRect(0, 3, 16, 1); g.fillRect(0, 12, 16, 1); }, 21),
+  cobble: tex((g, r) => { noise(g, r, '#7f7f7f', 0.7, 1.15); g.fillStyle = 'rgba(40,40,40,.55)'; for (let i = 0; i < 9; i++) g.fillRect(r() * 16 | 0, r() * 16 | 0, 3, 1); }, 22),
+  poppy: tex((g) => { g.fillStyle = '#3d7a23'; g.fillRect(7, 7, 2, 9); g.fillRect(9, 11, 2, 1); g.fillStyle = '#c42a1f'; g.fillRect(5, 3, 6, 4); g.fillRect(6, 2, 4, 6); g.fillStyle = '#e8473a'; g.fillRect(6, 3, 2, 2); g.fillStyle = '#2b1a10'; g.fillRect(7, 4, 2, 2); }, 23),
+  dandelion: tex((g) => { g.fillStyle = '#3d7a23'; g.fillRect(7, 8, 2, 8); g.fillStyle = '#f2d230'; g.fillRect(5, 4, 6, 4); g.fillRect(6, 3, 4, 6); g.fillStyle = '#fff17a'; g.fillRect(6, 4, 2, 2); }, 24),
+  tallGrass: tex((g, r) => { for (let i = 0; i < 11; i++) { const x = 1 + r() * 14 | 0, h = 6 + r() * 9 | 0; g.fillStyle = shade(hexRgb('#5c9a33'), 0.75 + r() * 0.4); g.fillRect(x, 16 - h, 1, h); } }, 25),
+};
+
+// materjalid: kasti küljed järjekorras +x −x +y −y +z −z
+const lam = (map, o = {}) => new THREE.MeshLambertMaterial(Object.assign({ map }, o));
+const MAT = {
+  grass: [lam(T.grassSide), lam(T.grassSide), lam(T.grassTop), lam(T.dirt), lam(T.grassSide), lam(T.grassSide)],
+  dirt: lam(T.dirt),
+  path: [lam(T.pathSide), lam(T.pathSide), lam(T.pathTop), lam(T.dirt), lam(T.pathSide), lam(T.pathSide)],
+  log: [lam(T.logSide), lam(T.logSide), lam(T.logTop), lam(T.logTop), lam(T.logSide), lam(T.logSide)],
+  leaves: lam(T.leaves, { transparent: false, alphaTest: 0.5 }),
+  planks: lam(T.planks),
+  hay: [lam(T.haySide), lam(T.haySide), lam(T.hayTop), lam(T.hayTop), lam(T.haySide), lam(T.haySide)],
+  cobble: lam(T.cobble),
+  poppy: lam(T.poppy, { alphaTest: 0.5, side: THREE.DoubleSide }),
+  dandelion: lam(T.dandelion, { alphaTest: 0.5, side: THREE.DoubleSide }),
+  tallGrass: lam(T.tallGrass, { alphaTest: 0.5, side: THREE.DoubleSide }),
+};
+const BOX = new THREE.BoxGeometry(1, 1, 1);
+// rist-taim (kaks risti asetsevat tasandit)
+const CROSS = (() => {
+  const a = new THREE.PlaneGeometry(0.9, 0.9); a.rotateY(Math.PI / 4);
+  const b = new THREE.PlaneGeometry(0.9, 0.9); b.rotateY(-Math.PI / 4);
+  const g = new THREE.BufferGeometry();
+  const pos = [...a.attributes.position.array, ...b.attributes.position.array];
+  const uv = [...a.attributes.uv.array, ...b.attributes.uv.array];
+  const nrm = [...a.attributes.normal.array, ...b.attributes.normal.array];
+  const idx = [...a.index.array, ...Array.from(b.index.array, i => i + 4)];
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nrm.map((v, i) => i % 3 === 1 ? 1 : 0), 3)); // ühtlane valgus
+  g.setIndex(idx); g.translate(0, 0.45, 0);
+  return g;
+})();
+
+// ---------------------------------------------------------------------------
+// Stseen
+// ---------------------------------------------------------------------------
+const stage = document.getElementById('stage');
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+const scene = new THREE.Scene();
+const SKY = new THREE.Color('#78a7ff');
+scene.background = SKY.clone();
+scene.fog = new THREE.Fog(SKY.clone(), 34, 70);
+const camera = new THREE.PerspectiveCamera(62, 1, 0.1, 200);
+scene.add(new THREE.HemisphereLight(0xeaf4ff, 0x6b5a40, 0.78));
+const sun = new THREE.DirectionalLight(0xffffff, 0.62); sun.position.set(-6, 14, 4); scene.add(sun);
+// ruudukujuline päike ja plokkpilved
+const sunQuad = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.MeshBasicMaterial({ color: 0xfff7c2, fog: false }));
+scene.add(sunQuad);
+const clouds = new THREE.Group(); scene.add(clouds);
+{
+  const cm = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.9, emissive: 0x777777 });
+  const r = rng(77);
+  for (let i = 0; i < 26; i++) {
+    const m = new THREE.Mesh(BOX, cm);
+    m.scale.set(4 + r() * 10, 1, 3 + r() * 7);
+    m.position.set((r() - 0.5) * 90, 24 + r() * 2, -r() * 120);
+    clouds.add(m);
+  }
+}
+
+function resize() {
+  const r = stage.getBoundingClientRect();
+  renderer.setSize(r.width, r.height, false);
+  camera.aspect = r.width / Math.max(1, r.height);
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);
+
+// ---------------------------------------------------------------------------
+// Maailm plokitükkidena (chunk): instantseeritud kastid → vähe joonistuskutseid
+// ---------------------------------------------------------------------------
+const chunks = new Map();   // indeks → Group
+function vnoise(x, z) { const s = Math.sin(x * 12.9898 + z * 78.233) * 43758.5453; return s - Math.floor(s); }
+function hillH(x, z) {
+  const ax = Math.abs(x);
+  if (ax < 5) return 0;
+  const n = (Math.sin(x * 0.35 + z * 0.12) + Math.sin(z * 0.21 - x * 0.17) + 2) / 4;
+  return Math.min(3, Math.floor(n * (ax < 8 ? 2.2 : 4)));
+}
+function buildChunk(ci) {
+  const z0 = -ci * CHUNK;            // edasi = −z suunas
+  const L = { grass: [], dirt: [], path: [], log: [], leaves: [], planks: [], hay: [], cobble: [], poppy: [], dandelion: [], tallGrass: [] };
+  const M = new THREE.Matrix4(), S = new THREE.Vector3(1, 1, 1), Q = new THREE.Quaternion();
+  const put = (k, x, y, z, sx = 1, sy = 1, sz = 1) => { M.compose(new THREE.Vector3(x, y, z), Q, S.set(sx, sy, sz)); L[k].push(M.clone()); };
+  const r = rng(1000 + ci * 7919);
+  const used = new Set();
+  for (let dz = 0; dz < CHUNK; dz++) {
+    const z = z0 - dz;
+    for (let x = -HALF_W; x <= HALF_W; x++) {
+      const ax = Math.abs(x);
+      if (ax <= 1) { put('path', x, -0.53, z, 1, 0.94, 1); put('dirt', x, -1.5, z); continue; }
+      const h = hillH(x, z);
+      put('grass', x, h - 0.5, z);
+      for (let y = h - 1; y >= -1; y--) if (y >= 0 || ax <= 2 || x === -HALF_W || x === HALF_W) put('dirt', x, y - 0.5, z);
+      // aiad mõlemal pool rada
+      if (ax === 2 && (vnoise(x, z) > 0.12)) {
+        put('planks', x, 0.4, z, 0.25, 0.8, 0.25);
+        put('planks', x, 0.6, z, 0.12, 0.12, 1);
+        put('planks', x, 0.25, z, 0.12, 0.12, 1);
+        continue;
+      }
+      if (ax < 3) continue;
+      const v = vnoise(x * 3.1, z * 1.7);
+      if (v < 0.07) put('poppy', x, h, z);
+      else if (v < 0.13) put('dandelion', x, h, z);
+      else if (v < 0.32 && ax < 9) put('tallGrass', x, h, z);
+    }
+  }
+  // puud (tammed)
+  for (let k = 0; k < 7; k++) {
+    const side = r() < 0.5 ? -1 : 1, x = side * (4 + (r() * 9 | 0)), z = z0 - (r() * CHUNK | 0);
+    const key = x + ',' + z; if (used.has(key)) continue; used.add(key);
+    const h = hillH(x, z), th = 4 + (r() * 2 | 0);
+    for (let y = 0; y < th; y++) put('log', x, h + y + 0.5, z);
+    for (let y = th - 2; y <= th + 1; y++) {
+      const rad = y >= th ? 1 : 2;
+      for (let lx = -rad; lx <= rad; lx++) for (let lz = -rad; lz <= rad; lz++) {
+        if (lx === 0 && lz === 0 && y < th) continue;
+        if (Math.abs(lx) === rad && Math.abs(lz) === rad && r() < 0.6) continue;
+        put('leaves', x + lx, h + y + 0.5, z + lz);
+      }
+    }
+  }
+  // heinapallid
+  for (let k = 0; k < 2; k++) {
+    const side = r() < 0.5 ? -1 : 1, x = side * (3 + (r() * 3 | 0)), z = z0 - (r() * CHUNK | 0);
+    put('hay', x, hillH(x, z) + 0.5, z);
+    if (r() < 0.4) put('hay', x, hillH(x, z) + 1.5, z);
+  }
+  // kanakuut (laudadest, palkpostidega) igas teises tükis
+  if (ci % 2 === 1) {
+    const side = r() < 0.5 ? -1 : 1, cx = side * 7, cz = z0 - 6;
+    for (let dx = -2; dx <= 2; dx++) for (let dz = -2; dz <= 2; dz++) for (let y = 0; y < 3; y++) {
+      const edge = Math.abs(dx) === 2 || Math.abs(dz) === 2;
+      if (!edge) continue;
+      const corner = Math.abs(dx) === 2 && Math.abs(dz) === 2;
+      if (!corner && y === 1 && dz === 0 && dx === -2 * side) continue;   // uks raja poole
+      put(corner ? 'log' : 'planks', cx + dx, y + 0.5, cz + dz);
+    }
+    for (let dx = -3; dx <= 3; dx++) for (let dz = -3; dz <= 3; dz++) {
+      const y = 3 + (3 - Math.max(Math.abs(dx), Math.abs(dz))) * 0 + (Math.abs(dz) <= 1 ? 1 : 0) + (dz === 0 ? 1 : 0);
+      put('cobble', cx + dx, y + 0.5 - (Math.abs(dz) === 3 ? 1 : 0), cz + dz);
+    }
+  }
+  const grp = new THREE.Group();
+  for (const k in L) {
+    if (!L[k].length) continue;
+    const geo = (k === 'poppy' || k === 'dandelion' || k === 'tallGrass') ? CROSS : BOX;
+    const im = new THREE.InstancedMesh(geo, MAT[k], L[k].length);
+    L[k].forEach((m, i) => im.setMatrixAt(i, m));
+    im.instanceMatrix.needsUpdate = true;
+    grp.add(im);
+  }
+  scene.add(grp);
+  return grp;
+}
+function updateChunks(z) {
+  const first = Math.floor((-(z) - KEEP_BEHIND) / CHUNK), last = Math.floor((-(z) + VIEW_AHEAD) / CHUNK);
+  for (let ci = Math.max(-2, first); ci <= last; ci++) if (!chunks.has(ci)) chunks.set(ci, buildChunk(ci));
+  for (const [ci, g] of chunks) if (ci < first - 1 || ci > last + 1) {
+    scene.remove(g); g.children.forEach(m => m.dispose && m.dispose()); chunks.delete(ci);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Tegelased (kastidest, nagu kuubikute mängus)
+// ---------------------------------------------------------------------------
+const P = 1 / 16;   // "piksel" plokis
+function pixMat(hex, seed, lo = 0.88, hi = 1.06) { return lam(tex((g, r) => noise(g, r, hex, lo, hi, 8), seed, 8)); }
+function part(w, h, d, mat, x = 0, y = 0, z = 0) { const m = new THREE.Mesh(BOX, mat); m.scale.set(w, h, d); m.position.set(x, y, z); return m; }
+
+function makeHen() {
+  const s = P * 1.6;   // natuke suurem, et oleks hästi näha
+  const white = pixMat('#f4f1ea', 31), red = pixMat('#d6302c', 32), yel = pixMat('#f2b33d', 33), blk = lam(null, { color: 0x1b1410 });
+  const g = new THREE.Group();
+  const body = new THREE.Group(); g.add(body);
+  body.add(part(6 * s, 6 * s, 8 * s, white, 0, 8 * s, 0));
+  const head = new THREE.Group(); head.position.set(0, 12 * s, -4 * s); body.add(head);
+  head.add(part(4 * s, 6 * s, 3 * s, white, 0, 0, 0));
+  head.add(part(4 * s, 2 * s, 2 * s, yel, 0, 0.5 * s, -2.5 * s));
+  head.add(part(2 * s, 2 * s, 2 * s, red, 0, -1.5 * s, -2 * s));
+  head.add(part(1 * s, 2 * s, 1 * s, red, 0, 3.6 * s, -0.5 * s));          // väike hari
+  head.add(part(4.2 * s, 1 * s, 1 * s, blk, 0, 1.6 * s, -1 * s));           // silmad mõlemal küljel
+  const wingL = part(1 * s, 4 * s, 6 * s, white, -3.5 * s, 9 * s, 0), wingR = part(1 * s, 4 * s, 6 * s, white, 3.5 * s, 9 * s, 0);
+  body.add(wingL, wingR);
+  const legL = new THREE.Group(), legR = new THREE.Group();
+  legL.position.set(-1.5 * s, 5 * s, 0); legR.position.set(1.5 * s, 5 * s, 0);
+  legL.add(part(1 * s, 5 * s, 1 * s, yel, 0, -2.5 * s, 0), part(3 * s, 0.6 * s, 3 * s, yel, 0, -4.7 * s, -0.8 * s));
+  legR.add(part(1 * s, 5 * s, 1 * s, yel, 0, -2.5 * s, 0), part(3 * s, 0.6 * s, 3 * s, yel, 0, -4.7 * s, -0.8 * s));
+  g.add(legL, legR);
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.75), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.25, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.02; g.add(shadow);
+  g.userData = { body, head, wingL, wingR, legL, legR, shadow, s };
+  return g;
+}
+function makeFox() {
+  const s = P * 1.5;
+  const org = pixMat('#e37c2d', 41), wht = pixMat('#f1ece4', 42), blk = pixMat('#2b2420', 43);
+  const g = new THREE.Group();
+  g.add(part(6 * s, 6 * s, 11 * s, org, 0, 7 * s, 0));
+  g.add(part(5 * s, 2 * s, 9 * s, wht, 0, 4.2 * s, 0));
+  const head = new THREE.Group(); head.position.set(0, 10 * s, 7 * s); g.add(head);
+  head.add(part(8 * s, 6 * s, 6 * s, org, 0, 0, 0));
+  head.add(part(4 * s, 2 * s, 3 * s, wht, 0, -1.5 * s, 4 * s));
+  head.add(part(1.5 * s, 1.5 * s, 1 * s, blk, 0, -1 * s, 5.6 * s));
+  head.add(part(2 * s, 3 * s, 1 * s, org, -2.5 * s, 4 * s, -1 * s), part(2 * s, 3 * s, 1 * s, org, 2.5 * s, 4 * s, -1 * s));
+  head.add(part(2 * s, 1 * s, 1.1 * s, blk, -2.5 * s, 5.3 * s, -1 * s), part(2 * s, 1 * s, 1.1 * s, blk, 2.5 * s, 5.3 * s, -1 * s));
+  head.add(part(8.2 * s, 1 * s, 1 * s, blk, 0, 0.8 * s, 2.4 * s));
+  const tail = new THREE.Group(); tail.position.set(0, 8 * s, -5.5 * s); tail.rotation.x = 0.5; g.add(tail);
+  tail.add(part(4 * s, 4 * s, 8 * s, org, 0, 0, -4 * s), part(4.2 * s, 4.2 * s, 2 * s, wht, 0, 0, -8.5 * s));
+  const legs = [];
+  [[-2, 4], [2, 4], [-2, -4], [2, -4]].forEach(([x, z]) => {
+    const l = new THREE.Group(); l.position.set(x * s, 4 * s, z * s);
+    l.add(part(2 * s, 4 * s, 2 * s, blk, 0, -2 * s, 0)); g.add(l); legs.push(l);
+  });
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 1.3), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.25, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.02; g.add(shadow);
+  g.userData = { legs, head, tail };
+  return g;
+}
+// muna kuubikutest: kihid alt üles
+const EGG_LAYERS = [[0.36, 0.10], [0.46, 0.14], [0.48, 0.16], [0.42, 0.12], [0.32, 0.10], [0.18, 0.06]];
+function eggMat(b, seed) {
+  return lam(tex((g, r) => {
+    noise(g, r, b.egg, 0.9, 1.06, 8);
+    if (b.dots) { g.fillStyle = b.dots; for (let i = 0; i < 7; i++) g.fillRect(r() * 8 | 0, r() * 8 | 0, 1, 1); }
+  }, seed, 8), b.gold ? { emissive: 0x6b4a00 } : {});
+}
+function makeEgg(b) {
+  const g = new THREE.Group(); const m = eggMat(b, 50 + b.id.charCodeAt(0));
+  let y = 0;
+  for (const [w, h] of EGG_LAYERS) { g.add(part(w * b.size, h * b.size, w * b.size, m, 0, y + h * b.size / 2, 0)); y += h * b.size; }
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(0.6 * b.size, 0.6 * b.size), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.22, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.015; g.add(shadow);
+  g.userData.top = y;
+  return g;
+}
+function makeChick(b, rooster) {
+  const s = P * (rooster ? 1.5 : 1.25);
+  const body = pixMat(b.chick, 60 + b.id.charCodeAt(1)), yel = pixMat('#f29a2e', 61), red = pixMat('#d6302c', 62), blk = lam(null, { color: 0x1b1410 });
+  const g = new THREE.Group();
+  g.add(part(4 * s, 4 * s, 4 * s, body, 0, 4 * s, 0));
+  if (b.stripe) g.add(part(4.1 * s, 1 * s, 4.1 * s, pixMat('#6b7079', 63), 0, 4.5 * s, 0));
+  g.add(part(3 * s, 3 * s, 3 * s, body, 0, 7 * s, -1.5 * s));
+  g.add(part(2 * s, 1 * s, 1 * s, yel, 0, 7 * s, -3.4 * s));
+  g.add(part(3.2 * s, 0.8 * s, 0.8 * s, blk, 0, 7.6 * s, -2.4 * s));
+  g.add(part(0.8 * s, 2 * s, 0.8 * s, yel, -1 * s, 1 * s, 0), part(0.8 * s, 2 * s, 0.8 * s, yel, 1 * s, 1 * s, 0));
+  if (rooster) {
+    g.add(part(1 * s, 2 * s, 2.5 * s, red, 0, 9.4 * s, -1.5 * s));
+    g.add(part(1 * s, 1.5 * s, 1 * s, red, 0, 5.6 * s, -3.4 * s));
+    const tail = part(1.4 * s, 4 * s, 2 * s, pixMat('#2f6b3a', 64), 0, 7 * s, 2.6 * s); tail.rotation.x = -0.5; g.add(tail);
+  }
+  return g;
+}
+// väike muna tööriistaribal / tibukogus (2D)
+function eggIcon(b, px = 16) {
+  const c = document.createElement('canvas'); c.width = c.height = px;
+  const g = c.getContext('2d'); const rgb = hexRgb(b.egg), r = rng(9 + b.id.charCodeAt(0));
+  const rows = [[6, 2], [8, 3], [10, 4], [10, 5], [10, 6], [10, 7], [10, 8], [10, 9], [10, 10], [8, 11], [6, 12]].map(([w, y]) => [w, y + 1]);
+  const prof = [4, 6, 8, 8, 10, 10, 10, 10, 8, 8, 6, 4];
+  prof.forEach((w, i) => { for (let x = 0; x < w; x++) { g.fillStyle = shade(rgb, (x < w / 3 && i < 5 ? 1.12 : 0.92) + r() * 0.08); g.fillRect(8 - w / 2 + x, 2 + i, 1, 1); } });
+  if (b.dots) { g.fillStyle = b.dots; for (let i = 0; i < 5; i++) g.fillRect(5 + r() * 6 | 0, 4 + r() * 8 | 0, 1, 1); }
+  g.fillStyle = 'rgba(0,0,0,.35)'; prof.forEach((w, i) => { g.fillRect(8 + w / 2 - 1, 2 + i, 1, 1); });
+  return c;
+}
+
+// ---------------------------------------------------------------------------
+// Heli (WebAudio, pärast esimest vajutust) — samad häälitsused nagu 2D-s
+// ---------------------------------------------------------------------------
+let actx = null;
+function audio() {
+  if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch { actx = null; } }
+  if (actx && actx.state === 'suspended') actx.resume().catch(() => {});
+  return actx;
+}
+function tone(f0, f1, dur, type = 'square', vol = 0.06, when = 0) {
+  if (muted) return; const a = audio(); if (!a) return;
+  const t = a.currentTime + when, o = a.createOscillator(), gn = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t + dur);
+  gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(vol, t + 0.012); gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(gn).connect(a.destination); o.start(t); o.stop(t + dur + 0.02);
+}
+const SFX = {
+  jump: () => tone(420, 760, 0.12, 'square', 0.045),
+  land: () => tone(220, 160, 0.07, 'triangle', 0.05),
+  cluck: () => { tone(330, 260, 0.06, 'square', 0.03); tone(360, 300, 0.05, 'square', 0.025, 0.09); },
+  peep: () => { tone(1700, 2300, 0.07, 'sine', 0.05); tone(1900, 2600, 0.07, 'sine', 0.05, 0.11); },
+  hurt: () => tone(500, 120, 0.3, 'sawtooth', 0.06),
+  roll: () => tone(300, 140, 0.2, 'triangle', 0.04),
+  level: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, f, 0.12, 'square', 0.04, i * 0.09)),
+  rooster: () => { tone(620, 900, 0.12, 'sawtooth', 0.05); tone(700, 980, 0.12, 'sawtooth', 0.05, 0.16); tone(760, 1080, 0.14, 'sawtooth', 0.05, 0.32); tone(900, 1350, 0.25, 'sawtooth', 0.055, 0.5); tone(1350, 700, 0.55, 'sawtooth', 0.05, 0.75); },
+};
+
+// ---------------------------------------------------------------------------
+// Olek
+// ---------------------------------------------------------------------------
+const hen = makeHen(); scene.add(hen);
+const H = { z: 0, x: 0, lane: 1, y: 0, vy: 0, ground: true, egg: null, nest: null, anim: 0, trail: [] };
+let state = 'title', eggs = [], foxes = [], chicks = [], bits = [], floats = [];
+let score, lives, invuln, level, hatched, roosterDue, runCount, nextEggZ, foxTimer, bannerT = 0, clock = 0;
+const keys = { down: false };
+
+function clearWorld() {
+  for (const e of eggs) scene.remove(e.mesh);
+  for (const f of foxes) scene.remove(f.mesh);
+  for (const c of chicks) scene.remove(c.mesh);
+  for (const b of bits) scene.remove(b.mesh);
+  eggs = []; foxes = []; chicks = []; bits = [];
+}
+function reset() {
+  clearWorld();
+  Object.assign(H, { z: 0, x: 0, lane: 1, y: 0, vy: 0, ground: true, egg: null, nest: null, anim: 0, trail: [] });
+  score = 0; lives = LIVES_START; invuln = 0; level = 1; hatched = 0; roosterDue = 0; runCount = {};
+  nextEggZ = -14; foxTimer = 4;
+  updateHud(); renderHotbar(); renderColl();
+}
+const speed = () => SPEED0 + (level - 1) * SPEED_LV;
+const nesting = () => H.egg || (H.nest && !H.nest.done && Math.abs(H.z - H.nest.z) < 0.9 && Math.abs(H.x - H.nest.x) < 0.5);
+
+function breedFor() {
+  const n = Math.min(level, BREEDS.length), pool = [];
+  for (let i = 0; i < n; i++) pool.push([i, BREEDS[i].gold ? 0.35 : (i === n - 1 ? 3 : 1)]);
+  let r = Math.random() * pool.reduce((s, p) => s + p[1], 0);
+  for (const [i, w] of pool) if ((r -= w) <= 0) return BREEDS[i];
+  return BREEDS[0];
+}
+function spawnEgg() {
+  const b = breedFor(), lane = Math.random() * 3 | 0, mesh = makeEgg(b);
+  const e = { b, lane, x: LANES[lane], z: nextEggZ, prog: 0, done: false, mesh, roll: 0, bar: null };
+  mesh.position.set(e.x, 0, e.z); scene.add(mesh); eggs.push(e);
+  nextEggZ -= 9 + Math.random() * 9 + b.size * 3;
+}
+function spawnFox() {
+  const lane = Math.random() * 3 | 0, mesh = makeFox();
+  const f = { lane, x: LANES[lane], z: H.z - 46, run: 3.2 + Math.random() * 1.6 + level * 0.3, mesh, anim: 0, passed: false };
+  mesh.position.set(f.x, 0, f.z); scene.add(mesh); foxes.push(f);
+  foxTimer = Math.max(1.6, 4.6 - level * 0.35) + Math.random() * 2.6;
+}
+function progressBar() {
+  const g = new THREE.Group();
+  g.add(part(0.9, 0.11, 0.02, new THREE.MeshBasicMaterial({ color: 0x1b1b1b }), 0, 0, 0));
+  const fill = part(0.84, 0.06, 0.03, new THREE.MeshBasicMaterial({ color: 0x80ff20 }), 0, 0, 0.01);
+  g.add(fill); g.userData.fill = fill;
+  return g;
+}
+
+// ---------------------------------------------------------------------------
+// Sisend
+// ---------------------------------------------------------------------------
+function jump() {
+  if (state !== 'play') return;
+  if (H.ground || H.egg) {
+    if (H.egg) { H.nest = H.egg; H.egg = null; }
+    H.vy = JUMP_V; H.ground = false; SFX.jump();
+  }
+}
+function lane(d) {
+  if (state !== 'play') return;
+  const nl = Math.max(0, Math.min(2, H.lane + d));
+  if (nl === H.lane) return;
+  H.lane = nl;
+  if (H.egg) { H.egg.bar && (H.egg.bar.visible = false); H.egg = null; H.nest = null; H.vy = 3.5; H.ground = false; }  // kana lahkub munalt
+  else H.nest = null;
+}
+function primary() { audio(); if (state === 'play') jump(); else if (state === 'paused') setState('play'); else startGame(); }
+function setPaused() { if (state === 'play') setState('paused'); else if (state === 'paused') setState('play'); }
+window.addEventListener('keydown', e => {
+  if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  const k = e.key;
+  if (k === ' ' || k === 'ArrowUp' || k === 'w' || k === 'W') { if (e.target.tagName === 'BUTTON' && k === ' ') return; e.preventDefault(); if (!e.repeat) primary(); }
+  else if (k === 'ArrowLeft' || k === 'a' || k === 'A') { e.preventDefault(); if (!e.repeat) lane(-1); }
+  else if (k === 'ArrowRight' || k === 'd' || k === 'D') { e.preventDefault(); if (!e.repeat) lane(1); }
+  else if (k === 'ArrowDown' || k === 's' || k === 'S') { e.preventDefault(); keys.down = true; }
+  else if (k === 'p' || k === 'P' || k === 'Escape') setPaused();
+  else if (k === 'm' || k === 'M') toggleMute();
+});
+window.addEventListener('keyup', e => { if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') keys.down = false; });
+// puude: libistus vasakule/paremale vahetab rada, puudutus hüppab
+let touch0 = null;
+stage.addEventListener('pointerdown', e => {
+  if (e.target.closest('button')) return;
+  stage.focus({ preventScroll: true });
+  touch0 = { x: e.clientX, y: e.clientY, t: performance.now() };
+});
+stage.addEventListener('pointerup', e => {
+  if (!touch0 || e.target.closest('button')) { touch0 = null; return; }
+  const dx = e.clientX - touch0.x, dy = e.clientY - touch0.y;
+  if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)) lane(dx > 0 ? 1 : -1);
+  else if (state === 'play' || state === 'paused') primary();
+  touch0 = null;
+});
+document.querySelectorAll('.pad button').forEach(b => b.addEventListener('pointerdown', e => {
+  e.preventDefault(); audio();
+  const a = b.dataset.b;
+  if (a === 'jump') primary(); else if (state === 'play') lane(a === 'left' ? -1 : 1);
+}));
+const muteBtn = document.getElementById('mute');
+function setMuteLabel() { muteBtn.textContent = muted ? GL.t('HELI: VÄLJAS', 'SOUND: OFF') : GL.t('HELI: SEES', 'SOUND: ON'); }
+function toggleMute() { muted = !muted; store.set('kanaema:muted', muted); setMuteLabel(); }
+muteBtn.addEventListener('click', e => { e.stopPropagation(); toggleMute(); });
+setMuteLabel();
+document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play') setState('paused'); });
+
+// ---------------------------------------------------------------------------
+// HUD (HTML kihina)
+// ---------------------------------------------------------------------------
+const $ = id => document.getElementById(id);
+function heartSvg(full) {
+  const c = full ? '#e3261f' : '#3b3b3b', h = full ? '#ff8a80' : '#5a5a5a';
+  return `<svg class="heart" viewBox="0 0 9 8" shape-rendering="crispEdges"><path fill="#000" d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z"/><path fill="${c}" d="M1 1h2v1h1v1h1V2h1V1h2v3H7v1H6v1H5v1H4V6H3V5H2V4H1z"/><path fill="${h}" d="M2 2h1v1H2z"/></svg>`;
+}
+function updateHud() {
+  let h = ''; for (let i = 0; i < LIVES_MAX; i++) h += heartSvg(i < lives); $('hearts').innerHTML = h;
+  $('score').textContent = String(score).padStart(5, '0');
+  $('best').textContent = GL.t('REKORD ', 'BEST ') + String(hi).padStart(5, '0');
+  $('breed').innerHTML = `<b>${BREEDS[level - 1].name}</b> · ${GL.t('tibusid', 'chicks')} ${chicks.length}`;
+}
+function banner(t, s, dur = 2.6) { $('bannerT').textContent = t; $('bannerS').textContent = s; $('banner').hidden = false; bannerT = dur; }
+function addFloat(pos, text, color = '#fff') { floats.push({ pos: pos.clone(), text, color, t: 0, el: null }); }
+const hotbar = $('hotbar');
+function renderHotbar() {
+  hotbar.textContent = '';
+  BREEDS.forEach((b, i) => {
+    const d = document.createElement('div');
+    d.className = 'slot' + (i >= Math.max(level, 1) ? ' lock' : '') + (i === level - 1 ? ' on' : '');
+    d.title = b.name;
+    d.append(eggIcon(b));
+    const n = runCount && runCount[b.id]; if (n) { const c = document.createElement('i'); c.textContent = n; d.append(c); }
+    hotbar.append(d);
+  });
+}
+function renderColl() {
+  const box = $('breeds'); box.textContent = '';
+  BREEDS.forEach((b, i) => {
+    const open = i < Math.max(seen, level);
+    const d = document.createElement('div'); d.className = 'bcard' + (open ? '' : ' lock');
+    const ic = eggIcon(open ? b : { egg: '#4a3a2c', id: 'xx' });
+    const nm = document.createElement('b'); nm.textContent = open ? b.name : GL.t('Veel avastamata', 'Not found yet');
+    const ct = document.createElement('span'); ct.textContent = GL.t('Kokku: ', 'Total: ') + (total[b.id] || 0);
+    d.append(ic, nm, ct); box.append(d);
+  });
+}
+const ov = $('ov'), ovPanel = $('ovPanel');
+function showPanel(title, lines, btn, small) {
+  ovPanel.innerHTML = '';
+  const h = document.createElement('h2'); h.textContent = title; ovPanel.append(h);
+  lines.forEach(l => { const p = document.createElement('p'); p.textContent = l; ovPanel.append(p); });
+  const b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.textContent = btn;
+  b.addEventListener('click', e => { e.stopPropagation(); audio(); state === 'paused' ? setState('play') : startGame(); });
+  ovPanel.append(b);
+  if (small) { const p = document.createElement('p'); p.className = 'small'; p.textContent = small; ovPanel.append(p); }
+  ov.hidden = false;
+}
+function setState(s) {
+  state = s;
+  if (s === 'play') { ov.hidden = true; stage.focus({ preventScroll: true }); }
+  if (s === 'paused') showPanel(GL.t('Paus', 'Paused'), [GL.t('Kana ootab.', 'The hen is waiting.')], GL.t('Jätka', 'Resume'));
+}
+function startGame() { reset(); setState('play'); }
+
+// ---------------------------------------------------------------------------
+// Mängu loogika
+// ---------------------------------------------------------------------------
+function hatch(e) {
+  e.done = true; hatched++;
+  const rooster = roosterDue >= ROOSTER_PITY - 1 || Math.random() < ROOSTER_CHANCE;
+  roosterDue = rooster ? 0 : roosterDue + 1;
+  const b = e.b, pts = Math.round(b.hatch * 10) * (b.gold ? 5 : 1) + (rooster ? 50 : 0);
+  score += pts;
+  runCount[b.id] = (runCount[b.id] || 0) + 1;
+  total[b.id] = (total[b.id] || 0) + 1; store.set('kanaema:total', total);
+  // koorepuru
+  const em = e.mesh.children[1].material;
+  for (let i = 0; i < 12; i++) {
+    const m = part(0.08, 0.08, 0.08, em, e.x, 0.3 * b.size, e.z);
+    scene.add(m);
+    bits.push({ mesh: m, vx: (Math.random() - 0.5) * 3, vy: 2 + Math.random() * 2.5, vz: (Math.random() - 0.5) * 3, t: 0 });
+  }
+  scene.remove(e.mesh);
+  const c = { b, rooster, mesh: makeChick(b, rooster), hop: Math.random() * 6, y: 0, vy: 3 };
+  c.mesh.position.set(e.x, 0.2, e.z); scene.add(c.mesh); chicks.push(c);
+  H.egg = null; if (H.nest === e) H.nest = null;
+  H.y = 0; H.vy = 2.6; H.ground = false;
+  addFloat(new THREE.Vector3(e.x, 1.6, e.z), (rooster ? GL.t('KUKK +', 'ROOSTER +') : '+') + pts, rooster ? '#ffd84a' : '#ffffff');
+  if (rooster) { lives = LIVES_MAX; banner(GL.t('KIKERIKII!', 'COCK-A-DOODLE-DOO!'), GL.t('Kukk! Südamed on täis.', 'A rooster! Hearts are full.')); SFX.rooster(); }
+  else SFX.peep();
+  const lv = Math.min(BREEDS.length, 1 + Math.floor(hatched / HATCH_PER_LEVEL));
+  if (lv > level) {
+    level = lv;
+    if (!rooster) banner(GL.t('UUS TÕUG', 'NEW BREED'), BREEDS[level - 1].name);
+    if (level > seen) { seen = level; store.set('kanaema:seen', seen); }
+    SFX.level();
+  }
+  updateHud(); renderHotbar(); renderColl();
+}
+function hurt() {
+  if (invuln > 0) return;
+  lives--; invuln = INVULN; SFX.hurt();
+  addFloat(new THREE.Vector3(H.x, 1.5, H.z), GL.t('KAAK!', 'SQUAWK!'), '#ff8a7a');
+  for (let i = 0; i < 10; i++) {
+    const m = part(0.07, 0.07, 0.07, hen.userData.body.children[0].material, H.x, H.y + 0.6, H.z);
+    scene.add(m); bits.push({ mesh: m, vx: (Math.random() - 0.5) * 4, vy: 1 + Math.random() * 3, vz: (Math.random() - 0.5) * 4, t: 0 });
+  }
+  if (H.egg) { H.nest = H.egg; H.egg = null; H.vy = 4; H.ground = false; }
+  updateHud();
+  if (lives <= 0) {
+    state = 'over';
+    const rec = score > hi; if (rec) { hi = score; store.set('kanaema3d:hi', hi); }
+    updateHud();
+    showPanel(GL.t('Mäng läbi', 'Game over'), [
+      GL.t('Punkte ', 'Score ') + score + (rec ? GL.t(' · uus rekord!', ' · new best!') : ''),
+      GL.t('Tibusid ', 'Chicks ') + chicks.length + ' · ' + BREEDS[level - 1].name,
+    ], GL.t('Mängi uuesti', 'Play again'));
+  }
+}
+
+function update(dt) {
+  clock += dt;
+  if (bannerT > 0 && (bannerT -= dt) <= 0) $('banner').hidden = true;
+  const play = state === 'play';
+  if (state === 'paused') return;
+
+  // edasiliikumine; munal istudes seisab kana
+  const v = state === 'title' ? 2.2 : (nesting() ? 0 : speed());
+  H.z -= v * dt;
+  H.anim += v * dt;
+  if (play) {
+    while (nextEggZ > H.z - 44) spawnEgg();
+    if ((foxTimer -= dt) <= 0 && clock > 0) spawnFox();
+    if (invuln > 0) invuln -= dt;
+  }
+
+  // külgliikumine rajale
+  H.x += (LANES[H.lane] - H.x) * Math.min(1, dt * 12);
+
+  if (H.egg) {
+    const e = H.egg;
+    H.x = e.x; H.z = e.z; H.y = e.mesh.userData.top - 0.18;
+    e.prog += dt;
+    if (!e.bar) { e.bar = progressBar(); scene.add(e.bar); }
+    e.bar.visible = true;
+    e.bar.position.set(e.x, H.y + 1.55, e.z);
+    e.bar.userData.fill.scale.x = Math.max(0.001, Math.min(1, e.prog / e.b.hatch)) * 0.84;
+    e.bar.userData.fill.position.x = -0.42 + e.bar.userData.fill.scale.x / 2;
+    if (Math.floor(e.prog / 0.85) !== Math.floor((e.prog - dt) / 0.85)) SFX.cluck();
+    if (e.prog >= e.b.hatch) { e.bar && scene.remove(e.bar); hatch(e); }
+  } else if (!H.ground) {
+    H.vy -= (GRAV + (keys.down ? 18 : 0)) * dt;
+    const prevY = H.y;
+    H.y += H.vy * dt;
+    // maandumine munale: andestav — kana libiseb õigele munale, kui see on rajal lähedal
+    if (H.vy < 0) {
+      for (const e of eggs) {
+        if (e.done || e.roll) continue;
+        const top = e.mesh.userData.top;
+        if (Math.abs(H.x - e.x) < 0.55 && Math.abs(H.z - e.z) < 1.0 && prevY >= top - 0.25 && H.y <= top + 0.05) {
+          H.egg = e; H.nest = e; H.vy = 0; SFX.land(); break;
+        }
+        if (Math.abs(H.x - e.x) < 0.55 && H.z - e.z < 2.2 && H.z - e.z > 0 && H.y > top) H.z += (e.z - H.z) * Math.min(1, dt * 3);
+      }
+    }
+    if (!H.egg && H.y <= 0) { H.y = 0; H.vy = 0; H.ground = true; if (H.nest && Math.abs(H.z - H.nest.z) > 1.2) H.nest = null; }
+  }
+
+  // munad: kana jookseb munale otsa → muna veereb rajalt välja
+  for (const e of eggs) {
+    if (e.done) continue;
+    if (!e.roll && play && H.ground && !H.egg && Math.abs(H.x - e.x) < 0.5 && Math.abs(H.z - e.z) < 0.45) {
+      e.roll = e.x <= 0 ? -1 : 1; SFX.roll();
+      addFloat(new THREE.Vector3(e.x, 1, e.z), GL.t('Hüppa peale!', 'Jump on it!'), '#ffe9a0');
+    }
+    if (e.roll) { e.x += e.roll * 3.2 * dt; e.mesh.position.x = e.x; e.mesh.rotation.z -= e.roll * 6 * dt; }
+    if (e.prog > e.b.hatch * 0.7) e.mesh.rotation.z = Math.sin(clock * 30) * 0.12; else if (!e.roll) e.mesh.rotation.z = 0;
+    if (H.egg !== e && e.bar) e.bar.visible = e.prog > 0;
+  }
+  eggs = eggs.filter(e => {
+    const keep = !e.done && e.z < H.z + 14 && Math.abs(e.x) < 4;
+    if (!keep) { scene.remove(e.mesh); e.bar && scene.remove(e.bar); if (H.nest === e) H.nest = null; }
+    return keep;
+  });
+
+  // rebased jooksevad vastu (+z)
+  for (const f of foxes) {
+    f.z += f.run * dt; f.anim += f.run * dt * 2.4;
+    f.mesh.position.set(f.x, 0, f.z);
+    f.mesh.userData.legs.forEach((l, i) => l.rotation.x = Math.sin(f.anim + (i % 2 ? Math.PI : 0) + (i > 1 ? Math.PI / 2 : 0)) * 0.7);
+    f.mesh.userData.tail.rotation.y = Math.sin(f.anim * 0.5) * 0.25;
+    if (play && Math.abs(H.x - f.x) < 0.65 && Math.abs(H.z - f.z) < 0.75 && H.y < 0.62) hurt();
+    if (play && !f.passed && f.z > H.z + 0.8) { f.passed = true; if (Math.abs(H.x - f.x) < 0.65) { score += 5; addFloat(new THREE.Vector3(H.x, 1.3, H.z), '+5', '#d7f0b0'); updateHud(); } }
+  }
+  foxes = foxes.filter(f => { const keep = f.z < H.z + 16; if (!keep) scene.remove(f.mesh); return keep; });
+
+  // tibud jooksevad kana jälgedes
+  H.trail.unshift({ x: H.x, z: H.z });
+  if (H.trail.length > 400) H.trail.length = 400;
+  chicks.forEach((c, i) => {
+    let tgt = null, acc = 0, want = 0.9 + i * 0.62;
+    for (let k = 1; k < H.trail.length; k++) {
+      acc += Math.hypot(H.trail[k].x - H.trail[k - 1].x, H.trail[k].z - H.trail[k - 1].z);
+      if (acc >= want) { tgt = H.trail[k]; break; }
+    }
+    if (!tgt) tgt = { x: H.x + (i % 2 ? 0.3 : -0.3), z: H.z + want };
+    const m = c.mesh;
+    m.position.x += (tgt.x - m.position.x) * Math.min(1, dt * 8);
+    m.position.z += (tgt.z - m.position.z) * Math.min(1, dt * 8);
+    c.vy -= 18 * dt; c.y += c.vy * dt; if (c.y <= 0) { c.y = 0; c.vy = v > 0.1 ? 2.2 + Math.random() : (Math.random() < 0.01 ? 2 : 0); }
+    m.position.y = c.y;
+    m.rotation.y = 0;
+  });
+
+  for (const b of bits) { b.t += dt; b.vy -= 14 * dt; b.mesh.position.x += b.vx * dt; b.mesh.position.y = Math.max(0.04, b.mesh.position.y + b.vy * dt); b.mesh.position.z += b.vz * dt; }
+  bits = bits.filter(b => { const keep = b.t < 1.4; if (!keep) scene.remove(b.mesh); return keep; });
+
+  // kana animatsioon
+  const u = hen.userData;
+  hen.position.set(H.x, H.y, H.z);
+  const sit = !!H.egg;
+  u.legL.visible = u.legR.visible = !sit;
+  u.body.position.y = sit ? -0.12 : 0;
+  const walk = H.ground && v > 0 ? Math.sin(H.anim * 5) : 0;
+  u.legL.rotation.x = walk * 0.8; u.legR.rotation.x = -walk * 0.8;
+  const flap = !H.ground && !sit ? Math.sin(clock * 30) * 0.9 : (sit ? 0.15 : 0);
+  u.wingL.rotation.z = -Math.abs(flap); u.wingR.rotation.z = Math.abs(flap);
+  u.head.position.z = -4 * u.s + (H.ground && v > 0 ? Math.sin(H.anim * 10) * 0.03 : 0);
+  u.shadow.position.y = -H.y + 0.02 + (H.egg ? H.y : 0) * 0;
+  u.shadow.visible = !sit;
+  hen.visible = !(invuln > 0 && Math.floor(clock * 12) % 2);
+  $('nest').textContent = H.egg ? GL.t('Haub… ', 'Brooding… ') + Math.max(0, H.egg.b.hatch - H.egg.prog).toFixed(1) + ' s' : '';
+}
+
+// kaamera kana taga ja kõrgemal, veidi kõrval, et tibude rodu oleks näha
+const camPos = new THREE.Vector3(1.2, 3.4, 6.2), look = new THREE.Vector3();
+function render() {
+  const want = new THREE.Vector3(H.x * 0.55 + 1.1, 3.3 + H.y * 0.35, H.z + 6.2);
+  camPos.lerp(want, 0.12);
+  camera.position.copy(camPos);
+  look.set(H.x * 0.7, 0.7 + H.y * 0.3, H.z - 6);
+  camera.lookAt(look);
+  sunQuad.position.set(camera.position.x - 30, 40, camera.position.z - 80); sunQuad.lookAt(camera.position);
+  clouds.position.z = H.z * 0.9; clouds.children.forEach(c => { c.position.x += 0.01; if (c.position.x > 45) c.position.x = -45; });
+  updateChunks(H.z);
+  renderer.render(scene, camera);
+  // HUD-i hõljuvad numbrid
+  const fl = $('floats'), r = stage.getBoundingClientRect();
+  for (const f of floats) {
+    if (!f.el) { f.el = document.createElement('div'); f.el.className = 'float'; f.el.textContent = f.text; f.el.style.color = f.color; fl.append(f.el); }
+    const p = f.pos.clone(); p.y += f.t * 0.8; p.project(camera);
+    f.el.style.left = ((p.x + 1) / 2 * r.width) + 'px'; f.el.style.top = ((1 - p.y) / 2 * r.height) + 'px';
+    f.el.style.opacity = Math.max(0, 1 - f.t / 1.3);
+  }
+}
+
+let last = performance.now();
+function loop(now) {
+  requestAnimationFrame(loop);
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (document.hidden) return;
+  update(dt);
+  for (const f of floats) f.t += dt;
+  floats = floats.filter(f => { const keep = f.t < 1.3; if (!keep && f.el) f.el.remove(); return keep; });
+  render();
+}
+
+// algus
+resize(); reset();
+showPanel(GL.t('Kanaema 3D', 'Mother Hen 3D'), [
+  GL.t('Hüppa munale ja haudu tibud välja. Rebastest hüppa üle.', 'Jump onto the eggs and hatch the chicks. Jump over the foxes.'),
+], GL.t('Mängi', 'Play'), GL.t('Tühik või ↑ hüppab, ← → vahetab rada', 'Space or ↑ jumps, ← → changes lane'));
+requestAnimationFrame(loop);
+window.__k3 = { get H() { return H; }, get eggs() { return eggs; }, get foxes() { return foxes; }, get chicks() { return chicks; }, get state() { return state; }, get level() { return level; }, set lives(v) { lives = v; }, get lives() { return lives; }, jump, lane, startGame };
+})();
+</script>
+</body>
+</html>
