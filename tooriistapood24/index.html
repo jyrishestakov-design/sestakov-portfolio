@@ -26,7 +26,13 @@ input{flex:1;min-width:40px;height:44px;accent-color:#d71f27}:focus-visible{outl
 <div id="load">Laen 3D-stseeni…</div><button id="view" hidden>Algvaade</button>
 <nav><button id="play">Paus</button><button id="heli">Heliga algusest</button><input id="bar" type="range" min="0" max="13" step="0.01" value="0" aria-label="Aeg"></nav>
 <audio id="au" src="heli.mp3" preload="auto"></audio>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script>
+// Kui 3D ei käivitu (WebGL puudub vms), näita videot
+window.videoks=()=>{if(window.valmis||document.getElementById('v'))return;
+ document.body.innerHTML='<video id="v" src="video.mp4" poster="jagamispilt.jpg" controls playsinline autoplay muted style="width:100%;height:100%;object-fit:contain;display:block"></video>'};
+addEventListener('error',videoks,true);addEventListener('unhandledrejection',videoks);
+</script>
+<script type="importmap">{"imports":{"three":"./three/three.module.min.js","three/examples/jsm/":"./three/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -93,6 +99,6 @@ function pose(t){mixer.setTime(Math.min(t,g_end()));snow(t)} const g_end=()=>act
   c.updateProjectionMatrix();
   if(!free){const p=new THREE.Vector3(),q=new THREE.Quaternion();cam.getWorldPosition(p);cam.getWorldQuaternion(q);look.set(0,0,-1).applyQuaternion(q).multiplyScalar(p.z).add(p);c.position.copy(p);ctl.target.copy(look)}
   ctl.update();R.render(scene,c);requestAnimationFrame(tick)};
- load().then(()=>{document.getElementById('load').remove();lab();requestAnimationFrame(n=>{last=n;tick(n)})}).catch(e=>{document.getElementById('load').textContent='3D-vaadet ei saanud selles brauseris avada.';console.error(e)});
+ load().then(()=>{window.valmis=true;document.getElementById('load').remove();lab();requestAnimationFrame(n=>{last=n;tick(n)})}).catch(e=>{console.error(e);videoks()});
 
 </script></body></html>
