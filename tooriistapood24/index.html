@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tööriistapood24 jõulutervitus</title>
+<meta name="claude:search" content="Animeeritud 3D jõulutervitus: Tööriistapood24 logo haamer hüppab lumisesse metsa, lööb tähed lumest välja ja saab päkapikumütsi. Stseeni saab hiirega või sõrmega pöörata, peatada ja heliga uuesti mängida. Lumine hele taust, punased ja mustad 3D-tähed.">
+<meta name="robots" content="noindex">
+<meta name="description" content="Haamer lööb tähed lumest välja. Keeruta teda hiire või sõrmega!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shesta.eu/tooriistapood24/">
+<meta property="og:locale" content="et_EE">
+<meta property="og:title" content="Häid jõule ja head uut aastat!">
+<meta property="og:description" content="Haamer lööb tähed lumest välja. Keeruta teda hiire või sõrmega!">
+<meta property="og:image" content="https://shesta.eu/tooriistapood24/jagamispilt.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#dfe9f6;color:#231f20;font:600 16px/1.3 "Nunito Sans",Avenir,system-ui,sans-serif}
+canvas{display:block;width:100%;height:calc(100% - 64px);touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#load{position:fixed;inset:0 0 64px;display:grid;place-items:center;pointer-events:none}
+nav{height:64px;display:flex;gap:10px;align-items:center;padding:0 16px;background:#231f20;color:#fff}
+button{font:inherit;font-size:15px;height:44px;padding:0 16px;border:0;border-radius:6px;background:#d71f27;color:#fff;cursor:pointer;white-space:nowrap}
+#heli{background:#4a4446}#view{position:fixed;right:16px;top:16px;background:#231f20}
+input{flex:1;min-width:40px;height:44px;accent-color:#d71f27}:focus-visible{outline:3px solid #7fb2ee;outline-offset:2px}
+</style></head><body>
+<canvas id="c" aria-label="3D-stseen: haamer, Tööriistapood24 logo ja tervitus Häid jõule ja head uut aastat!"></canvas>
+<div id="load">Laen 3D-stseeni…</div><button id="view" hidden>Algvaade</button>
+<nav><button id="play">Paus</button><button id="heli">Heliga algusest</button><input id="bar" type="range" min="0" max="13" step="0.01" value="0" aria-label="Aeg"></nav>
+<audio id="au" src="heli.mp3" preload="auto"></audio>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
+const FPS=25,END=325,DUR=END/FPS;
+const film=false;
+const canvas=document.getElementById('c');
+const R=new THREE.WebGLRenderer({canvas,antialias:!film,preserveDrawingBuffer:film,powerPreference:'high-performance'});
+R.shadowMap.enabled=true; R.shadowMap.type=film?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;
+R.toneMapping=THREE.NeutralToneMapping;
+const scene=new THREE.Scene();
+const col=h=>new THREE.Color(h);
+// sky dome
+const sky=new THREE.Mesh(new THREE.SphereGeometry(60,32,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:{a:{value:col('#d3e2f3')},b:{value:col('#5f95cf')}},vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 p;uniform vec3 a,b;void main(){gl_FragColor=vec4(p.y<-.03?vec3(.78,.83,.93):mix(a,b,smoothstep(0.02,.42,p.y)),1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'}));
+scene.add(sky);
+// studio env for reflections
+{const e=new THREE.Scene();const bg=new THREE.Mesh(new THREE.SphereGeometry(20,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 p;void main(){vec3 c=mix(vec3(.72,.76,.84),vec3(.36,.52,.78),smoothstep(0.,.6,p.y));c=mix(c,vec3(.82,.68,.58),smoothstep(.25,0.,abs(p.y))*.6);gl_FragColor=vec4(c*.85,1.);}'}));e.add(bg);
+ const bx=(x,y,z,w,h,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(i,i*.95,i*.88),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};
+ bx(-7,8,9,5,4,9);bx(8,6,7,3,5,5);bx(4,7,-8,6,2,5);
+ const p=new THREE.PMREMGenerator(R);const tm=R.toneMapping;R.toneMapping=THREE.NoToneMapping;scene.environment=p.fromScene(e,.02).texture;R.toneMapping=tm;}
+const T=new THREE.Vector3(2.4,.3,0);
+const mk=(c,i,sz,ext)=>{const l=new THREE.DirectionalLight(c,i);l.castShadow=true;l.shadow.mapSize.set(sz,sz);const s=l.shadow.camera;s.left=-ext;s.right=ext;s.top=ext;s.bottom=-ext;s.near=1;s.far=40;l.shadow.bias=-.0004;l.shadow.normalBias=.012;l.target.position.copy(T);scene.add(l,l.target);return l};
+const sun=mk('#ffe0bd',2.5,film?1280:2048,film?6:4.2); const sunD=new THREE.Vector3(-6.4,5.2,6).normalize(); sun.position.copy(T).addScaledVector(sunD,16);
+let dome=null; 
+if(film){dome=mk('#cfe0ff',1.9,1024,5); scene.environmentIntensity=.42;} else {scene.environmentIntensity=.78;}
+const rim=new THREE.DirectionalLight('#bfd8ff',.9);rim.position.set(6,4,-4);scene.add(rim);
+// snow normal
+const nt=(()=>{const n=256,h=new Float32Array(n*n);let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(const [f,a] of [[16,1],[32,.7],[64,.5],[128,.35]]){const g=Array.from({length:f*f},r);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const u=x/n*f,v=y/n*f,i=u|0,j=v|0,q=u-i,w=v-j,S=t=>t*t*(3-2*t);const G=(a,b)=>g[(b%f)*f+a%f];h[y*n+x]+=a*((G(i,j)*(1-S(q))+G(i+1,j)*S(q))*(1-S(w))+(G(i,j+1)*(1-S(q))+G(i+1,j+1)*S(q))*S(w))}}
+ const d=new Uint8Array(n*n*4);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const a=h[y*n+x],b=h[y*n+(x+1)%n],c=h[((y+1)%n)*n+x];const v=new THREE.Vector3((a-b)*1.1,(a-c)*1.1,1).normalize();const k=(y*n+x)*4;d[k]=v.x*127+128;d[k+1]=v.y*127+128;d[k+2]=v.z*127+128;d[k+3]=255}
+ const t=new THREE.DataTexture(d,n,n);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;return t})();
+let mixer,cam,action;const lamps=[];
+// snowfall
+const N=film?520:420,fl=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),new THREE.MeshBasicMaterial({color:'#ffffff'}),N);fl.frustumCulled=false;scene.add(fl);
+const F=[];{let s=24;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<N;i++){const z=-7+r()*11;F.push([2.4+(r()*2-1)*(1.2+(9-z)*.4),r()*5.5,z,(.007+r()*.011)*(z>3?.6:1),.38+r()*.25,r()*6.28])}}
+const M=new THREE.Matrix4();
+function snow(t){for(let i=0;i<N;i++){const f=F[i];const y=((f[1]-t*f[4])%5.5+5.5)%5.5-1;M.makeScale(f[3],f[3],f[3]);M.setPosition(f[0]+.13*Math.sin(t*1.1+f[5]),y,f[2]);fl.setMatrixAt(i,M)}fl.instanceMatrix.needsUpdate=true}
+const load=async()=>{const r=await fetch('stseen.glb'),tot=+r.headers.get('content-length')||0,rd=r.body.getReader(),parts=[];let got=0;
+ for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;document.getElementById('load').textContent='Laen 3D-stseeni… '+(got/1e6).toFixed(1)+' MB'}
+ const buf=await new Blob(parts).arrayBuffer();
+ const g=await new GLTFLoader().parseAsync(buf,'');scene.add(g.scene);g.scene.updateMatrixWorld(true);const V=new THREE.Vector3();
+ g.scene.traverse(o=>{if(o.isCamera)cam=o;if(o.isLight)o.visible=false;if(o.isMesh){const m=o.material;o.castShadow=o.receiveShadow=true;o.frustumCulled=false;
+  if(m.name==='Tuluke'){o.castShadow=false;lamps.push(o)} if(m.name==='Helves')o.castShadow=false;
+  if(m.name==='Lumi'&&!m.normalMap&&/Lumi/.test(o.name)&&o.geometry.attributes.position.count>20000){const p=o.geometry.attributes.position,u=new Float32Array(p.count*2);for(let i=0;i<p.count;i++){V.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);u[2*i]=V.x*.9;u[2*i+1]=V.z*.9}o.geometry.setAttribute('uv',new THREE.BufferAttribute(u,2));const q=film?new THREE.MeshLambertMaterial({color:m.color,emissive:new THREE.Color(.21,.235,.285)}):m.clone();q.normalMap=nt;q.normalScale.set(.35,.35);o.material=q;o.castShadow=false}
+  if(m.name==='Tuluke')m.emissiveIntensity=3.5;if(film&&m.name==='Kuusk'||film&&m.name==='Lumi'&&o.geometry.attributes.position.count<20000)o.material=new THREE.MeshLambertMaterial({color:m.color,emissive:m.color.clone().multiply(new THREE.Color(.24,.27,.32))});if(m.name==='Teras'){m.envMapIntensity=1.5} }});
+ const ls=lamps.slice();mixer=new THREE.AnimationMixer(g.scene);action=mixer.clipAction(g.animations[0]);action.setLoop(THREE.LoopOnce);action.clampWhenFinished=true;action.play();
+ window.clipInfo=[g.animations.length,g.animations[0].duration]};
+function pose(t){mixer.setTime(Math.min(t,g_end()));snow(t)} const g_end=()=>action.getClip().duration-1e-4;
+ const c=new THREE.PerspectiveCamera(30,1,.3,100),ctl=new OrbitControls(c,canvas);ctl.enableDamping=true;ctl.enablePan=false;ctl.minDistance=3.5;ctl.maxDistance=16;ctl.maxPolarAngle=1.52;ctl.minPolarAngle=.7;ctl.minAzimuthAngle=-1.15;ctl.maxAzimuthAngle=1.15;ctl.enabled=true;
+ let t=0,play=true,free=false,last=0,wall=0;const look=new THREE.Vector3();
+ const pb=document.getElementById('play'),rb=document.getElementById('view'),bar=document.getElementById('bar');
+ ctl.addEventListener('start',()=>{if(!free){free=true;rb.hidden=false}});
+ rb.onclick=()=>{free=false;rb.hidden=true};
+ pb.onclick=()=>{if(t>=DUR){t=0;play=true}else play=!play;lab()};
+ const lab=()=>pb.textContent=t>=DUR?'Mängi uuesti':play?'Paus':'Mängi';
+ bar.oninput=()=>{t=+bar.value;play=false;lab()};bar.max=DUR;
+ const au=document.getElementById('au'),hb=document.getElementById('heli');
+ hb.onclick=()=>{if(!au.paused){au.pause();return}t=0;play=true;lab();au.currentTime=0;au.play().catch(()=>{hb.textContent='Heli ei õnnestu'})};
+ au.onplay=()=>hb.textContent='Heli kinni';au.onpause=()=>hb.textContent='Heliga algusest';
+ pb.addEventListener('click',()=>au.pause());bar.addEventListener('input',()=>au.pause());
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){t=DUR;play=false}
+ const rs=()=>{const w=innerWidth,h=innerHeight-64;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(w,h,false);c.aspect=w/h};addEventListener('resize',rs);rs();
+ const tick=n=>{const dt=Math.min(.1,(n-last)/1000);last=n;wall+=dt;if(play&&t<DUR){t=Math.min(DUR,au.paused?t+dt:au.currentTime||t);if(t>=DUR){play=false;lab()}}bar.value=t;mixer.setTime(Math.min(t,g_end()));snow(wall);scene.updateMatrixWorld();
+  const as=c.aspect,hf=2*Math.atan(18/54);c.fov=Math.min(75,(as>16/9?2*Math.atan(18/54/(16/9)):2*Math.atan(Math.tan(hf/2)/as))*180/Math.PI);
+  c.updateProjectionMatrix();
+  if(!free){const p=new THREE.Vector3(),q=new THREE.Quaternion();cam.getWorldPosition(p);cam.getWorldQuaternion(q);look.set(0,0,-1).applyQuaternion(q).multiplyScalar(p.z).add(p);c.position.copy(p);ctl.target.copy(look)}
+  ctl.update();R.render(scene,c);requestAnimationFrame(tick)};
+ load().then(()=>{document.getElementById('load').remove();lab();requestAnimationFrame(n=>{last=n;tick(n)})}).catch(e=>{document.getElementById('load').textContent='3D-vaadet ei saanud selles brauseris avada.';console.error(e)});
+
+</script></body></html>
