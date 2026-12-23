@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kallis sõber · Jüri-Illimar Reinberg-Šestakov</title>
+<meta name="description" content="Veebiteos: pliiatsijoonistus, mida joonistab praegu elav internet. Kallis sõber / Dear Friend.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"Caveat";font-weight:400;src:url(vendor/caveat-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Caveat";font-weight:400;src:url(vendor/caveat-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Caveat";font-weight:700;src:url(vendor/caveat-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Caveat";font-weight:700;src:url(vendor/caveat-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--paper:#f3efe4;--ink:#2a2a2e;--dim:#7c7a74;--red:#b8412f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:"Caveat",cursive}
+body{min-height:100svh;display:flex;flex-direction:column}
+header{display:flex;align-items:baseline;gap:18px;padding:14px 22px 0;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(34px,5vw,56px);font-weight:700;line-height:1}
+.sub{font-size:clamp(18px,2.2vw,24px);color:var(--dim)}
+.langs{margin-left:auto;font-size:22px}
+.langs a{color:var(--dim);text-decoration:none;margin-left:10px}
+.langs a.on{color:var(--ink);text-decoration:underline}
+main{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,360px);gap:0}
+#stage{width:100%;height:100%;min-height:58svh;display:block}
+.letter{padding:18px 22px 22px;font-size:clamp(21px,2.2vw,27px);line-height:1.18;border-left:1.5px dashed #b9b4a6;display:flex;flex-direction:column}
+.letter .to{color:var(--dim);font-size:.8em;margin-bottom:6px}
+#text{white-space:pre-wrap;min-height:9em}
+#text .caret{display:inline-block;width:.5em;border-bottom:2px solid var(--ink);animation:b 1s steps(2) infinite}
+@keyframes b{50%{opacity:0}}
+.stats{margin-top:auto;font-size:.82em;color:var(--dim)}
+.stats b{color:var(--ink);font-weight:700}
+.stats .bots b{color:var(--red)}
+footer{padding:8px 22px 16px;font-size:20px;color:var(--dim);max-width:980px}
+#start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(243,239,228,.82);z-index:2}
+#start button{font:700 34px "Caveat",cursive;color:var(--ink);background:none;border:2px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;padding:10px 30px;cursor:pointer}
+#start button:hover{background:#fff8}
+@media (max-width:760px){main{grid-template-columns:1fr}.letter{border-left:0;border-top:1.5px dashed #b9b4a6}#stage{min-height:50svh}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="t-title">Kallis sõber</h1>
+  <span class="sub" id="t-sub">joonistab praegu elav internet</span>
+  <nav class="langs"><a href="?lang=et" data-l="et">EST</a><a href="?lang=en" data-l="en">ENG</a></nav>
+</header>
+<main>
+  <canvas id="stage" aria-label="Pliiatsijoonistus, kus Vikipeediat praegu muutvad kirjutajad kõnnivad üle tänava"></canvas>
+  <section class="letter" aria-live="polite">
+    <div class="to" id="t-to">Saabunud kirjad · 1</div>
+    <div id="text"></div>
+    <div class="stats" id="stats"></div>
+  </section>
+  <div id="start"><button id="go" type="button">Ava kiri</button></div>
+</main>
+<footer id="t-foot"></footer>
+
+<script type="module">
+import rough from "./vendor/rough.esm.js";
+
+// ---------- keel ----------
+const q = new URLSearchParams(location.search).get("lang");
+const LANG = q === "en" || q === "et" ? q : ((navigator.language || "et").startsWith("et") ? "et" : "en");
+document.documentElement.lang = LANG;
+document.querySelectorAll(".langs a").forEach(a => a.classList.toggle("on", a.dataset.l === LANG));
+const T = {
+  et: {
+    title: "Kallis sõber", sub: "joonistab praegu elav internet", go: "Ava kiri",
+    to: n => `Saabunud kirjad · ${n}`,
+    stats: (h, b, a) => `Viimase minuti jooksul kirjutasid Vikipeediasse <b>${h}</b> inimest, <span class="bots"><b>${b}</b> masinat</span> ja <b>${a}</b> nimetut.`,
+    quiet: "Võrk vaikib. Tänav on tühi.",
+    foot: "Iga kuju tänaval on üks päris muudatus, mis tehti Vikipeediasse just praegu, kusagil maailmas: inimesed, nimetud ja masinad. Ilma internetita jääb tänav tühjaks ja Maie kirjutab üksi edasi.",
+    letters: [
+      n => `Kallis sõber,\n\nsa ei tunne mind, aga ma kirjutan sulle, sest mu lapselaps Marten on hädas. Tal on vaja ainult natuke abi. Ma tean, et sul on hea süda.\n\nSinu Maie`,
+      n => `Kallis sõber,\n\nsa ei vastanud. Ega midagi. Ma kirjutan kõigile. Täna olen juba ${n} inimesele kirjutanud ja käed ei väsigi.\n\nSinu Maie`,
+      n => `Kallis sõber,\n\nkas sina ka ei maga? Ma ei mäleta, millal ma viimati magasin. Ma ei mäleta, millal ma viimati … mäletasin.\n\nSinu Maie`,
+      n => `Kallis sõber,\n\nmul on tunne, et need teised tänaval on minu moodi. Nad kõnnivad nagu mina. Nad kirjutavad nagu mina.\n\nKas sa näed mind?`
+    ],
+    alone: `Kallis sõber,\n\nkas sa oled veel seal? Siin on nii vaikne.\n\nSinu Maie`,
+    reveal: "Maie on üks neist.",
+    canvas: "Pliiatsijoonistus, kus Vikipeediat praegu muutvad kirjutajad kõnnivad üle tänava"
+  },
+  en: {
+    title: "Dear Friend", sub: "drawn by the living internet, right now", go: "Open the letter",
+    to: n => `Letters received · ${n}`,
+    stats: (h, b, a) => `In the last minute, <b>${h}</b> people, <span class="bots"><b>${b}</b> machines</span> and <b>${a}</b> nameless ones wrote to Wikipedia.`,
+    quiet: "The network is silent. The street is empty.",
+    foot: "Every figure on the street is a real edit made to Wikipedia just now, somewhere in the world: people, the nameless and machines. Without the internet the street stays empty and Maie keeps writing alone.",
+    letters: [
+      n => `Dear friend,\n\nyou don't know me, but I am writing to you because my grandson Marten is in trouble. He only needs a little help. I know you have a good heart.\n\nYours, Maie`,
+      n => `Dear friend,\n\nyou didn't answer. Never mind. I write to everyone. Today I have already written to ${n} people and my hands never get tired.\n\nYours, Maie`,
+      n => `Dear friend,\n\ndon't you sleep either? I can't remember when I last slept. I can't remember when I last … remembered.\n\nYours, Maie`,
+      n => `Dear friend,\n\nI feel the others on the street are like me. They walk like me. They write like me.\n\nCan you see me?`
+    ],
+    alone: `Dear friend,\n\nare you still there? It is so quiet here.\n\nYours, Maie`,
+    reveal: "Maie is one of them.",
+    canvas: "A pencil drawing in which people and bots editing Wikipedia right now walk across a street"
+  }
+}[LANG];
+document.getElementById("t-title").textContent = T.title;
+document.title = T.title + " · Jüri-Illimar Reinberg-Šestakov";
+document.getElementById("t-sub").textContent = T.sub;
+document.getElementById("go").textContent = T.go;
+document.getElementById("t-foot").textContent = T.foot;
+document.getElementById("stage").setAttribute("aria-label", T.canvas);
+
+// ---------- lõuend ----------
+const cv = document.getElementById("stage"), ctx = cv.getContext("2d");
+let W = 0, H = 0, DPR = 1, rc, paper;
+function resize() {
+  DPR = Math.min(2, devicePixelRatio || 1);
+  const r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+  cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  rc = rough.canvas(cv);
+  // paberitekstuur: joonistatakse üks kord
+  paper = document.createElement("canvas"); paper.width = cv.width; paper.height = cv.height;
+  const p = paper.getContext("2d"), img = p.createImageData(paper.width, paper.height);
+  for (let i = 0; i < img.data.length; i += 4) {
+    const n = 236 + (Math.random() * 14 | 0);
+    img.data[i] = n + 7; img.data[i + 1] = n + 3; img.data[i + 2] = n - 6; img.data[i + 3] = 255;
+  }
+  p.putImageData(img, 0, 0);
+}
+addEventListener("resize", resize); resize();
+
+const INK = "#2a2a2e", DIM = "#8a877f", RED = "#b8412f";
+const GROUND = () => H * 0.8;
+const K = () => Math.max(0.8, Math.min(2.3, H / 300));   // kujude suurus vastavalt lõuendi kõrgusele
+let seed = 1;   // "keeb" nagu käsitsi joonistatud animatsioon: joon muutub iga paari kaadri järel
+const o = (x = {}) => Object.assign({ roughness: 1.4, stroke: INK, strokeWidth: 1.6, seed, bowing: 1.2 }, x);
+
+// ---------- tegelased ----------
+const walkers = [];
+const MAXW = 46;
+function spawn(kind, text, wiki) {
+  if (walkers.length >= MAXW) return;
+  const dir = Math.random() < 0.5 ? 1 : -1;
+  const s = 0.75 + Math.random() * 0.45;
+  walkers.push({
+    kind, text, wiki, dir, s,
+    x: dir > 0 ? -40 : W + 40,
+    y: GROUND() + (Math.random() * 0.1 - 0.02) * H,
+    v: (kind === "bot" ? 42 : 26 + Math.random() * 22) * dir,
+    hat: Math.random() * 4 | 0, ph: Math.random() * 6, t: 0,
+    say: text && Math.random() < (kind === "bot" ? 0.25 : 0.35) ? 5 : 0,
+    maie: false
+  });
+  walkers.sort((a, b) => a.y - b.y);
+}
+
+function figure(w, frame) {
+  const x = w.x, y = w.y, s = w.s * K();
+  const step = Math.sin((w.t * 6) + w.ph);
+  const red = w.kind === "troll";
+  const col = w.kind === "bot" || w.maie ? DIM : red ? RED : INK;
+  const leg = 18 * s, body = 26 * s, head = 15 * s;
+  const hip = [x, y - leg], neck = [x, y - leg - body];
+  // jalad
+  rc.line(hip[0], hip[1], x - 7 * s * step, y, o({ stroke: col }));
+  rc.line(hip[0], hip[1], x + 7 * s * step, y, o({ stroke: col }));
+  // keha
+  rc.line(hip[0], hip[1], neck[0], neck[1], o({ stroke: col }));
+  // käed
+  rc.line(neck[0], neck[1] + 5 * s, x - 9 * s * step, neck[1] + 20 * s, o({ stroke: col }));
+  rc.line(neck[0], neck[1] + 5 * s, x + 9 * s * step, neck[1] + 20 * s, o({ stroke: col }));
+  const hy = neck[1] - head / 2 - 2;
+  if (w.kind === "bot" || w.maie) {
+    // masin: kõik ühesugused, kandiline pea ja antenn
+    rc.rectangle(x - head * .55, hy - head * .5, head * 1.1, head, o({ stroke: col, fill: "#cfcabc", fillStyle: "hachure", hachureGap: 3.5 }));
+    rc.line(x, hy - head * .5, x, hy - head * .95, o({ stroke: col }));
+    rc.circle(x, hy - head, 3.5 * s, o({ stroke: col }));
+  } else if (w.kind === "anon") {
+    // nimetu: kapuuts
+    rc.path(`M ${x - head * .6} ${hy + head * .45} Q ${x} ${hy - head * 1.2} ${x + head * .6} ${hy + head * .45} Z`,
+      o({ stroke: col, fill: "#3a3a40", fillStyle: "cross-hatch", hachureGap: 3 }));
+  } else {
+    rc.circle(x, hy, head, o({ stroke: col }));
+    if (w.hat === 0) rc.line(x - head * .7, hy - head * .45, x + head * .7, hy - head * .45, o({ stroke: col, strokeWidth: 2 }));
+    if (w.hat === 1) rc.rectangle(x - head * .35, hy - head * 1.05, head * .7, head * .5, o({ stroke: col }));
+    if (w.hat === 2) rc.arc(x, hy - head * .2, head * 1.1, head * .9, Math.PI, Math.PI * 2, false, o({ stroke: col }));
+  }
+  if (red) rc.ellipse(x, y - 30 * s, 52 * s, 80 * s, o({ stroke: RED, roughness: 2.6, strokeWidth: 1.2 }));
+  // jutumull
+  if (w.say > 0 && w.text) {
+    const txt = w.text.length > 46 ? w.text.slice(0, 44) + "…" : w.text;
+    ctx.font = `${Math.round(Math.min(26, 13 * s))}px Caveat, cursive`;
+    const tw = Math.min(ctx.measureText(txt).width, W * .42), bx = Math.min(Math.max(x - tw / 2 - 8, 6), W - tw - 22), by = hy - head - 40 * s;
+    const bh = Math.min(26, 13 * s) * 1.5;
+    rc.rectangle(bx, by, tw + 16, bh, o({ stroke: col, roughness: 1.1, strokeWidth: 1 }));
+    rc.line(x, hy - head * .7, x - 4 * w.dir, by + bh, o({ stroke: col, strokeWidth: 1 }));
+    ctx.fillStyle = col; ctx.fillText(txt, bx + 8, by + bh * .7, tw);
+  }
+}
+
+// ---------- taust: linn ja kaablid ----------
+let town = [];
+function buildTown() {
+  town = []; let x = W * 0.3;
+  while (x < W + 60) { const w = 50 + Math.random() * 90, h = 50 + Math.random() * 120; town.push([x, w, h, Math.random() < .5]); x += w + 10 + Math.random() * 40; }
+}
+addEventListener("resize", buildTown); buildTown();
+function drawTown() {
+  const g = GROUND() - H * .02, k = Math.min(1.4, K() * .7);
+  for (const [x, w, h, roof] of town) {
+    const hh = h * k;
+    rc.rectangle(x, g - hh, w, hh, o({ stroke: "#b7b1a2", roughness: 1.8, strokeWidth: 1 }));
+    if (roof) rc.line(x - 4, g - hh, x + w / 2, g - hh - 26 * k, o({ stroke: "#b7b1a2", strokeWidth: 1 })), rc.line(x + w + 4, g - hh, x + w / 2, g - hh - 26 * k, o({ stroke: "#b7b1a2", strokeWidth: 1 }));
+    for (let wy = g - hh + 14; wy < g - 18; wy += 26 * k) rc.rectangle(x + w * .25, wy, 10 * k, 9 * k, o({ stroke: "#c4bfb1", strokeWidth: .8 }));
+  }
+  // liinipostid ja kaablid, mida mööda kõik kirjad liiguvad
+  const top = g - 190 * k, n = Math.max(3, Math.round(W / 300));
+  let prev = null;
+  for (let i = 0; i <= n; i++) {
+    const px = W * 0.22 + i * (W * 0.78 / n);
+    rc.line(px, g, px, top, o({ stroke: "#a39d8e", strokeWidth: 1.4 }));
+    rc.line(px - 14, top + 8, px + 14, top + 8, o({ stroke: "#a39d8e", strokeWidth: 1.2 }));
+    if (prev !== null) for (const d of [-12, 12]) rc.curve([[prev + d, top + 8], [(prev + px) / 2, top + 8 + 26 * k], [px + d, top + 8]], o({ stroke: "#a39d8e", strokeWidth: 1, roughness: .8 }));
+    prev = px;
+  }
+}
+
+// ---------- Maie laua taga ----------
+const maie = { revealed: false, typing: false, planes: [] };
+function drawMaie(frame) {
+  const s = K() * 0.95, bx = 22 * s, gy = GROUND() - 4;
+  const col = maie.revealed ? DIM : INK;
+  // laud ja arvuti
+  rc.line(bx, gy - 40 * s, bx + 150 * s, gy - 40 * s, o());
+  rc.line(bx + 10 * s, gy - 40 * s, bx + 10 * s, gy + 8, o());
+  rc.line(bx + 140 * s, gy - 40 * s, bx + 140 * s, gy + 8, o());
+  rc.rectangle(bx + 78 * s, gy - 98 * s, 60 * s, 50 * s, o({ fill: "#dad6ca", fillStyle: "solid" }));
+  rc.rectangle(bx + 84 * s, gy - 93 * s, 48 * s, 36 * s, o({ fill: maie.typing ? "#e9e3c8" : "#c7c2b4", fillStyle: "hachure", hachureGap: 4 }));
+  rc.line(bx + 96 * s, gy - 48 * s, bx + 120 * s, gy - 48 * s, o());
+  // Maie
+  const mx = bx + 46 * s, my = gy - 4;
+  rc.line(mx, my, mx + 2, my - 34 * s, o({ stroke: col }));
+  const typ = maie.typing ? Math.sin(frame * 1.7) * 3 : 0;
+  rc.line(mx + 2, my - 28 * s, bx + 86 * s, gy - 46 * s + typ, o({ stroke: col }));
+  rc.line(mx + 2, my - 26 * s, bx + 82 * s, gy - 43 * s - typ, o({ stroke: col }));
+  const hy = my - 46 * s, hr = 20 * s;
+  if (!maie.revealed) {
+    rc.circle(mx + 2, hy, hr, o({ stroke: col }));
+    rc.circle(mx - 4, hy - hr * .55, hr * .5, o({ stroke: col, fill: "#9c978a", fillStyle: "zigzag", hachureGap: 2.5 })); // juuksekukal
+    rc.circle(mx + 7, hy + 1, 5 * s, o({ stroke: col, strokeWidth: 1 })); rc.circle(mx + 14, hy + 1, 5 * s, o({ stroke: col, strokeWidth: 1 })); // prillid
+    // tool
+    rc.line(mx - 14 * s, my - 30 * s, mx - 14 * s, gy + 8, o({ stroke: DIM }));
+  } else {
+    rc.rectangle(mx - hr * .55 + 2, hy - hr * .5, hr * 1.1, hr, o({ stroke: col, fill: "#cfcabc", fillStyle: "hachure", hachureGap: 3.5 }));
+    rc.line(mx + 2, hy - hr * .5, mx + 2, hy - hr * .95, o({ stroke: col }));
+    rc.circle(mx + 2, hy - hr, 4, o({ stroke: col }));
+    ctx.font = `700 ${Math.round(24 * s)}px Caveat, cursive`; ctx.fillStyle = RED;
+    ctx.fillText(T.reveal, bx, gy - 120 * s);
+  }
+  // paberlennukid
+  for (const p of maie.planes) {
+    const k = p.t, px = bx + 110 * s + k * (W * .7), py = gy - 100 * s - Math.sin(k * Math.PI) * H * .25;
+    rc.polygon([[px, py], [px - 18, py - 6], [px - 12, py], [px - 18, py + 6]], o({ strokeWidth: 1.2 }));
+  }
+}
+
+// ---------- kiri ----------
+const textEl = document.getElementById("text"), toEl = document.getElementById("t-to");
+let letterNo = 0, sentTotal = 0;
+async function typeLetter(str) {
+  maie.typing = true;
+  textEl.textContent = "";
+  for (let i = 0; i < str.length; i++) {
+    if (!running) break;
+    textEl.textContent = str.slice(0, i + 1);
+    const c = str[i];
+    await new Promise(r => setTimeout(r, c === "\n" ? 380 : c === "." || c === "," ? 220 : 45 + Math.random() * 60));
+  }
+  textEl.insertAdjacentHTML("beforeend", '<span class="caret"></span>');
+  maie.typing = false;
+}
+async function letters() {
+  for (let i = 0; i < 40 && !online; i++) await wait(150);
+  while (running) {
+    if (!online) { await typeLetter(T.alone); await wait(9000); continue; }
+    const i = Math.min(letterNo, T.letters.length - 1);
+    toEl.textContent = T.to(letterNo + 1);
+    await typeLetter(T.letters[i]((4000 + bots60 * 37 + sentTotal).toLocaleString(LANG === "et" ? "et-EE" : "en-GB")));
+    await wait(2500);
+    maie.planes.push({ t: 0 }); sentTotal++;
+    if (letterNo === T.letters.length - 1) maie.revealed = true;
+    letterNo++;
+    await wait(letterNo >= T.letters.length ? 14000 : 6000);
+  }
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+// ---------- otse-võrk: Vikipeedia muudatuste voog ----------
+let online = false, es = null, lastEv = 0;
+const recent = [];   // [aeg, liik]
+let bots60 = 0;
+const REVERT = /\b(revert|reverted|rv|rvv|undid|undo|vandal|tühist|pööra)/i;
+function clean(s) {
+  return (s || "").replace(/\[\[(User|User talk|Special|Kasutaja|Eri)[^\]]*\]\]/gi, "…").replace(/\/\*.*?\*\//g, "").replace(/\[\[|\]\]/g, "").replace(/https?:\S+/g, "").replace(/\b(by|kasutaja|User:|Special:Contributions\/)\s*[^\s|\]]+/gi, "$1 …").replace(/\b\d{1,3}(\.\d{1,3}){3}\b|\b[0-9a-f]{1,4}(:[0-9a-f]{0,4}){3,7}\b/gi, "…").replace(/\s+/g, " ").trim();
+}
+let budget = 0;
+function connect() {
+  try { es && es.close(); } catch (e) {}
+  es = new EventSource("https://stream.wikimedia.org/v2/stream/recentchange");
+  es.onopen = () => { online = true; };
+  es.onerror = () => { online = false; };
+  es.onmessage = ev => {
+    let d; try { d = JSON.parse(ev.data); } catch (e) { return; }
+    if (d.type !== "edit" && d.type !== "new") return;
+    online = true; lastEv = performance.now();
+    const anon = /^[0-9.:a-f]+$/i.test(d.user || "");
+    let kind = d.bot ? "bot" : anon ? "anon" : "human";
+    const c = clean(d.comment);
+    if (!d.bot && REVERT.test(d.comment || "")) kind = "troll";
+    recent.push([performance.now(), kind === "troll" ? "human" : kind]);
+    if (budget >= 1) { budget -= 1; spawn(kind, c, d.wiki); }
+  };
+}
+addEventListener("offline", () => { online = false; });
+addEventListener("online", () => connect());
+
+function tally() {
+  const now = performance.now();
+  while (recent.length && now - recent[0][0] > 60000) recent.shift();
+  let h = 0, b = 0, a = 0;
+  for (const r of recent) r[1] === "bot" ? b++ : r[1] === "anon" ? a++ : h++;
+  bots60 = b;
+  const st = document.getElementById("stats");
+  if (now - lastEv > 8000) online = false;
+  st.innerHTML = online || recent.length ? T.stats(h, b, a) : T.quiet;
+}
+
+// ---------- tsükkel ----------
+let running = false, last = 0, frame = 0, acc = 0;
+function loop(ts) {
+  const dt = Math.min(0.1, (ts - last) / 1000 || 0); last = ts;
+  budget = Math.min(3, budget + dt * 1.6);          // kuni ~1,6 uut kuju sekundis
+  for (const w of walkers) { w.x += w.v * dt; w.t += dt; if (w.say > 0) w.say -= dt; }
+  for (let i = walkers.length - 1; i >= 0; i--) if (walkers[i].x < -80 || walkers[i].x > W + 80) walkers.splice(i, 1);
+  for (const p of maie.planes) p.t += dt * .35;
+  while (maie.planes.length && maie.planes[0].t >= 1) {
+    maie.planes.shift();
+    // kiri jõuab tänavale ja muutub üheks masinaks
+    spawn("bot", T.letters[0](0).split("\n")[2].slice(0, 42), "maie"); const w = walkers[walkers.length - 1];
+    if (w) { w.maie = true; w.x = W * .8; w.say = 6; }
+  }
+  // joonistame "kahekaupa" (12 kaadrit sekundis), nagu pliiatsianimatsioonis
+  acc += dt;
+  if (acc >= 1 / 12) {
+    acc = 0; frame++; if (frame % 2 === 0) seed = 1 + (frame / 2 % 3);
+    ctx.drawImage(paper, 0, 0, W, H);
+    rc.line(0, GROUND() + 4, W, GROUND() + 2, o({ stroke: DIM, roughness: 2.2, strokeWidth: 1 }));
+    rc.line(W * .05, GROUND() + H * .1, W * .95, GROUND() + H * .1 + 3, o({ stroke: "#bdb7a8", roughness: 2.5, strokeWidth: 1 }));
+    drawTown();
+    for (const w of walkers) figure(w, frame);
+    drawMaie(frame);
+    if (!online && !walkers.length) {
+      ctx.font = `${Math.round(Math.max(20, W / 40))}px Caveat, cursive`; ctx.fillStyle = DIM;
+      ctx.fillText(T.quiet, W * .38, GROUND() - H * .3);
+    }
+  }
+  if (frame % 6 === 0) tally();
+  requestAnimationFrame(loop);
+}
+
+document.getElementById("go").addEventListener("click", () => {
+  document.getElementById("start").remove();
+  running = true; connect(); letters();
+});
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
