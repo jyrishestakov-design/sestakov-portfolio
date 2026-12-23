@@ -307,7 +307,7 @@ function connect() {
     let d; try { d = JSON.parse(ev.data); } catch (e) { return; }
     if (d.type !== "edit" && d.type !== "new") return;
     online = true; lastEv = performance.now();
-    const anon = /^[0-9.:a-f]+$/i.test(d.user || "");
+    const anon = /^~/.test(d.user || "") || /^[0-9.:a-f]+$/i.test(d.user || "");   // ajutised kontod (~…) ja IP-d
     let kind = d.bot ? "bot" : anon ? "anon" : "human";
     const c = clean(d.comment);
     if (!d.bot && REVERT.test(d.comment || "")) kind = "troll";
