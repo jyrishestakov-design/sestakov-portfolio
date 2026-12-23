@@ -122,7 +122,16 @@
     transition: border-color .15s, color .15s;
   }
   .theme-btn:hover { color: var(--accent); border-color: var(--accent); }
-  @media (max-width: 720px) { nav, .hud .rec { display: none; } }
+  @media (max-width: 720px) {
+    .hud .rec { display: none; }
+    /* telefonis on menüü päises omaette real; ei mahu ära, siis kerib külgsuunas */
+    html { scroll-padding-top: 104px; }
+    .bar { flex-wrap: wrap; gap: .3rem .6rem; padding-bottom: 0; }
+    nav { order: 9; flex: 0 0 100%; gap: 0 1.25rem; overflow-x: auto; scrollbar-width: none; }
+    nav::-webkit-scrollbar { display: none; }
+    nav a { flex: none; padding: .75rem 0; font-size: .8rem; }
+    nav a[href^="mangud"] { order: -1; color: var(--accent); }
+  }
 
   /* ============ HERO ============ */
   .hero { padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(2.5rem, 6vw, 4.5rem); position: relative; }
