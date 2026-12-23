@@ -505,6 +505,8 @@ const RL=[
  {name:"Öine järv",sky:"#241c52",ground:"#8c9ad6",road:["#a5dcf0","#97d0e8"],sun:"#c9d2ff",hem:.55,trees:170,houses:12,
   pts:[[0,-65],[70,-60],[108,-22],[74,8],[98,46],[52,72],[16,36],[-20,32],[-46,66],[-94,50],[-76,5],[-107,-30],[-60,-65]]}
 ];
+/* Juhitavus: on/off = kui kiiresti rool mõjub ja lahti laseb, hold = pidamine (väiksem libiseb rohkem), help = õgvendamine raja suunda */
+const GRIP=matchMedia("(pointer:coarse)").matches?{on:14,off:20,hold:8.5,turn:1.65,help:.7,cam:7}:{on:12,off:16,hold:7,turn:1.7,help:.3,cam:6};
 const RN=600,RW=6,LAPS=3,GROUPS=5;
 const RIVAL=[{name:"Robot",c:"#2b9fb8",v:24.3,say:["Piiks!","Viga 404!"]},{name:"Lumememm",c:"#5a6be0",v:24.9,say:["Mu porgand!","See oli mu onu!"]},{name:"Päkapikk",c:"#16a37a",v:25.5,say:["Hei, aus mäng!","Kaeban ülemusele!"]}];
 const R={lv:0,got:0,all:GROUPS*3*LAPS,balls:3,tot:0,places:[],id:0,me:null,ai:[],gifts:[],things:[],fly:[],cd:0};
@@ -538,8 +540,8 @@ function rupdate(dt){
  /* mängija */
  m.boost-=dt;m.spin-=dt;const off=Math.abs(m.o)>RW,max=m.spin>0?9:m.boost>0?38:off?14:27.5,brake=k.b&&m.boost<=0;
  m.v+=((brake?7:max)-m.v)*Math.min(1,dt*(m.v>max?2.6:m.boost>0?4:1.15));
- const st=m.spin>0?0:(k.r?1:0)-(k.l?1:0);m.lean+=(st-m.lean)*Math.min(1,dt*9);m.a-=m.lean*dt*(1.75+(brake?.6:0))*Math.min(1,m.v/12);
- const da=Math.atan2(Math.sin(m.a-m.va),Math.cos(m.a-m.va));m.va+=da*Math.min(1,dt*(off?7:4.6));
+ const st=m.spin>0?0:(k.r?1:0)-(k.l?1:0);m.lean+=(st-m.lean)*Math.min(1,dt*(st?GRIP.on:GRIP.off));if(!st&&m.spin<=0&&!off){const h=R.tr.p[m.i].a-m.a;m.a+=Math.atan2(Math.sin(h),Math.cos(h))*Math.min(1,dt*GRIP.help)}m.a-=m.lean*dt*(GRIP.turn+(brake?.6:0))*Math.min(1,m.v/12);
+ const da=Math.atan2(Math.sin(m.a-m.va),Math.cos(m.a-m.va));m.va+=da*Math.min(1,dt*(off?8:GRIP.hold));
  m.x+=Math.sin(m.va)*m.v*dt;m.z+=Math.cos(m.va)*m.v*dt;m.ph+=m.v*dt*.55;
  let bi=m.i,bd=1e9;for(let j=-10;j<=14;j++){const i=(m.i+j+RN)%RN,q=R.tr.p[i],d=(q.x-m.x)**2+(q.z-m.z)**2;if(d<bd){bd=d;bi=i}}
  let di=bi-m.i;if(di>RN/2)di-=RN;if(di<-RN/2)di+=RN;const lap0=Math.floor(m.t/RN);m.t+=di;m.i=bi;const q=R.tr.p[bi];m.o=(m.x-q.x)*-q.tz+(m.z-q.z)*q.tx;
@@ -640,7 +642,7 @@ function initRally(){
    balls.forEach((b,i)=>{const f=R.fly[i];b.visible=!!f;if(f)b.position.set(f.x,1.1+Math.sin(f.life*4)*.15,f.z)});
    if(!calm){const a=flakes.geometry.attributes.position;for(let i=0;i<a.count;i++){let y=a.getY(i)-dt*3;if(y<0)y+=24;a.setY(i,y)}a.needsUpdate=true}flakes.position.set(Math.round((m.x+Math.sin(m.a)*14)/6)*6-30,0,Math.round((m.z+Math.cos(m.a)*14)/6)*6-30);
    sun.position.set(m.x-14,30,m.z-16);sun.target.position.set(m.x,0,m.z);
-   const tall=cam.aspect<1;if(snap)ca=m.va;ca+=Math.atan2(Math.sin(m.va-ca),Math.cos(m.va-ca))*Math.min(1,dt*5);const a=intro&&!calm?m.a+2.5+Math.sin(t*.2)*.3:ca,d=intro?10:tall?10.5:8.6,h=intro?4:tall?6.4:4.7;
+   const tall=cam.aspect<1;if(snap)ca=m.va;ca+=Math.atan2(Math.sin(m.va-ca),Math.cos(m.va-ca))*Math.min(1,dt*GRIP.cam);const a=intro&&!calm?m.a+2.5+Math.sin(t*.2)*.3:ca,d=intro?10:tall?10.5:8.6,h=intro?4:tall?6.4:4.7;
    cam.position.set(m.x-Math.sin(a)*d,h,m.z-Math.cos(a)*d);cam.lookAt(m.x+Math.sin(a)*(intro?1.5:7),intro?1.5:1,m.z+Math.cos(a)*(intro?1.5:7));
    const fv=(tall?72:60)+(m.boost>0&&!calm?12:0);cam.fov+=(fv-cam.fov)*(snap?1:Math.min(1,dt*5));cam.updateProjectionMatrix();snap=false;rn.render(sc,cam);drawMap();
   }};
