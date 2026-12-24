@@ -69,6 +69,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 {
 const $=i=>document.getElementById(i);
 if(!window.THREE){$('pp').textContent='3D-teek ei laadinud. Kontrolli internetiühendust ja laadi leht uuesti.';$('go').hidden=true}
+else if(!(()=>{try{const c=document.createElement('canvas');return c.getContext('webgl2')||c.getContext('webgl')}catch(e){}})()){$('pp').textContent='See brauser ei näita 3D-graafikat (WebGL on välja lülitatud). Ava mäng mõnes teises brauseris.';$('pk').hidden=$('go').hidden=true}
 else{
 const T=THREE,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const R=(a,b)=>a+Math.random()*(b-a),RI=(a,b)=>Math.floor(R(a,b+1)),pick=a=>a[RI(0,a.length-1)],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
