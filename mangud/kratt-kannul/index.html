@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="et"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kratt kannul · shesta.eu</title>
+<meta name="description" content="Klotsigraafikas jõulumäng: jõuluvana hüppab kingikotiga üle teede, jääpankade ja raudtee, vanakraamist kratt kannul.">
+<link rel="canonical" href="https://shesta.eu/mangud/kratt-kannul/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shesta.eu/mangud/kratt-kannul/">
+<meta property="og:site_name" content="shesta.eu">
+<meta property="og:locale" content="et_EE">
+<meta property="og:title" content="Kratt kannul">
+<meta property="og:description" content="Klotsigraafikas jõulumäng: jõuluvana hüppab kingikotiga üle teede, jääpankade ja raudtee, vanakraamist kratt kannul.">
+<meta property="og:image" content="https://shesta.eu/mangud/kratt-kannul/jagamispilt.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Klotsidest jõuluvana jookseb kingikotiga üle lumevälja, kratt kannul">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Jõuluteemaline klotsigraafikas 3D hüppemäng: jõuluvana viib kingikotti koju ja kratt ajab teda taga. Mängija hüppab nooleklahvide või viipega, korjab vanarauda ja viskab seda kratile ette ning kasvab iga tasemega. Roosa talvehommik, voxel-stiil, lane-hopping arcade game.">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#5b1a33;--snow:#f6f1ff;--red:#e2354b;--lamp:#ffc861}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--snow);font:16px/1.5 Rubik,system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+h1,h2,.big{font-family:"Pixelify Sans",Rubik,sans-serif;font-weight:700;line-height:1.05;margin:0}
+button{font:700 18px/1 "Pixelify Sans",Rubik,sans-serif;color:var(--snow);min-height:48px;padding:0 20px;border:0;background:var(--red);box-shadow:0 5px 0 #8f1a33;cursor:pointer}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #8f1a33}
+button:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;inset:0 0 auto;padding:14px 16px;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;pointer-events:none;text-shadow:0 2px 0 #3d0c20}
+#hud>div{background:#4a1028d9;padding:6px 12px}#hud .big{font:600 24px/1.1 Rubik,sans-serif}#hud span{display:block;font-size:14px}
+#snd{margin-left:auto;pointer-events:auto;background:#4a1028d9;box-shadow:none;font-size:15px;min-height:44px;padding:0 14px}
+#chase{position:fixed;left:16px;right:16px;bottom:18px;display:flex;gap:16px;align-items:flex-end;justify-content:space-between;pointer-events:none}
+#gap{flex:0 1 300px;background:#4a1028d9;padding:10px 12px;font-size:14px}
+#gap i{display:block;height:10px;margin-top:6px;background:#7d3a55}
+#gap b{display:block;height:100%;background:var(--lamp)}
+#gap.hot b{background:var(--red)}
+#drop{pointer-events:auto}#drop:disabled{background:#7d3a55;box-shadow:0 5px 0 #3d0c20;color:#cfc3ee;cursor:default}
+#panel{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:14px;padding:clamp(20px,5vw,56px);background:linear-gradient(#5b1a3300 25%,#3d0c20ee 78%)}
+#panel h1{font-size:clamp(38px,8vw,68px);max-width:11ch;text-shadow:0 4px 0 #3d0c20}
+#panel .back{position:absolute;top:14px;left:clamp(16px,5vw,56px);padding:10px 14px;background:#4a1028d9;color:var(--snow);font-weight:600;text-decoration:none}#panel .back:hover,#panel .back:focus-visible{color:var(--lamp)}
+#panel p{margin:0;max-width:52ch}
+#toast{position:fixed;left:0;right:0;top:19%;text-align:center;padding:14px 16px;background:#4a1028e6;pointer-events:none}
+#toast h2{font-size:clamp(30px,6vw,50px)}#toast p{margin:6px 0 0;font-size:18px}
+[hidden]{display:none!important}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud" hidden>
+ <div><span>Tase</span><div class="big" id="lv">1</div></div>
+ <div><span>Punktid</span><div class="big" id="pt">0</div></div>
+ <div><span>Koti kaal</span><div class="big" id="ht">20 kg</div></div>
+ <button id="snd" aria-pressed="true">Heli sees</button>
+</div>
+<div id="chase" hidden>
+ <div id="gap"><span id="gt">Kratt on kaugel</span><i><b id="gb"></b></i></div>
+ <button id="drop" disabled>Viska rauda (0)</button>
+</div>
+<div id="toast" hidden aria-live="polite"><h2 id="th"></h2><p id="tp"></p></div>
+<div id="panel">
+ <a class="back" href="../">← Kõik mängud</a>
+ <h1 id="ph">Kratt kannul</h1>
+ <p id="pp">Jõuluvana viib kingikotti lastele, aga vanakraamist kratt tahab koti endale. Hüppa üle teede, jää ja raudtee, kuni jõuad soojade akendega majani. Seal ootavad piparkoogid: iga tasemega jõuluvana kasvab ja kott läheb täiemaks.</p>
+ <p id="pk">Liigu nooltega või WASD-ga, telefonis viipa või puuduta. Korja teelt vanarauda ja viska see tühikuklahviga kratile ette: ta ei saa sellest mööda minna.</p>
+ <button id="go">Pane ajama</button>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+if(!window.THREE){$('pp').textContent='3D-teek ei laadinud. Kontrolli internetiühendust ja laadi leht uuesti.';$('go').hidden=true}
+else if(!(()=>{try{const c=document.createElement('canvas');return c.getContext('webgl2')||c.getContext('webgl')}catch(e){}})()){$('pp').textContent='See brauser ei näita 3D-graafikat (WebGL on välja lülitatud). Ava mäng mõnes teises brauseris.';$('pk').hidden=$('go').hidden=true}
+else{
+const T=THREE,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const R=(a,b)=>a+Math.random()*(b-a),RI=(a,b)=>Math.floor(R(a,b+1)),pick=a=>a[RI(0,a.length-1)],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+// ---------- stseen ----------
+const ren=new T.WebGLRenderer({canvas:$('c'),antialias:true});
+ren.setPixelRatio(Math.min(devicePixelRatio||1,2));ren.shadowMap.enabled=true;
+const scene=new T.Scene();scene.background=new T.Color('#f4b7a4');scene.fog=new T.Fog('#f4b7a4',19,34);
+const cam=new T.PerspectiveCamera(42,1,.1,80);
+scene.add(new T.HemisphereLight('#fff1ea','#8f8fc4',.74));
+const sun=new T.DirectionalLight('#ffe3b0',.5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-12,near:1,far:40});sun.shadow.bias=-.002;scene.add(sun,sun.target);
+function size(){const w=innerWidth,h=innerHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+
+// ---------- klotsid: kõik mudelid tulevad kastidest, pikslimüra annab pinna ----------
+const px=new Uint8Array(8*8*3);for(let i=0;i<64;i++){const v=205+Math.random()*50;px[i*3]=px[i*3+1]=px[i*3+2]=v}
+const tex=new T.DataTexture(px,8,8,T.RGBFormat);tex.magFilter=T.NearestFilter;tex.minFilter=T.LinearFilter;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.needsUpdate=true;
+const LIT=new T.MeshLambertMaterial({map:tex,vertexColors:true}),GLOW=new T.MeshBasicMaterial({vertexColors:true});
+const BOX=new T.BoxGeometry(1,1,1);
+// kast: [x,y(põhi),z,laius,kõrgus,sügavus,värv]
+function geo(list){
+  const p=[],n=[],u=[],c=[],ix=[],B=BOX.attributes,col=new T.Color();
+  list.forEach(([x,y,z,w,h,d,k],b)=>{col.set(k);
+    for(let i=0;i<24;i++){
+      p.push(B.position.getX(i)*w+x,B.position.getY(i)*h+y+h/2,B.position.getZ(i)*d+z);
+      const nx=B.normal.getX(i),ny=B.normal.getY(i);n.push(nx,ny,B.normal.getZ(i));
+      u.push(B.uv.getX(i)*Math.max(.25,nx?d:w),B.uv.getY(i)*Math.max(.25,ny?d:h));c.push(col.r,col.g,col.b)}
+    for(let i=0;i<36;i++)ix.push(BOX.index.getX(i)+b*24)});
+  const g=new T.BufferGeometry(),F=(a,s)=>new T.Float32BufferAttribute(a,s);
+  g.setAttribute('position',F(p,3));g.setAttribute('normal',F(n,3));g.setAttribute('uv',F(u,2));g.setAttribute('color',F(c,3));g.setIndex(ix);return g}
+function kit(lit,glow){return{l:lit.length?geo(lit):null,g:glow&&glow.length?geo(glow):null}}
+function put(k,parent,x=0,y=0,z=0){const o=new T.Group();
+  if(k.l){const m=new T.Mesh(k.l,LIT);m.castShadow=m.receiveShadow=true;o.add(m)}
+  if(k.g)o.add(new T.Mesh(k.g,GLOW));
+  o.position.set(x,y,z);parent.add(o);return o}
+
+// ---------- mudelid ----------
+const spruce=(h,a,b)=>kit([[0,0,0,.22,.3,.22,'#5b3a34'],[0,.25,0,.9,.35,.9,a],[0,.6,0,.68,.35,.68,b],[0,.95,0,.46,h,.46,a],[0,.95+h,0,.24,.2,.24,'#f6f1ff'],[.2,.6,.2,.34,.06,.34,'#f6f1ff'],[-.12,.95,-.1,.3,.05,.34,'#f6f1ff']]);
+const M={
+ tree:[spruce(.35,'#1f5a5e','#2a7070'),spruce(.6,'#245266','#2f6a7c')],
+ man:kit([[0,0,0,.72,.5,.72,'#fbf8ff'],[0,.5,0,.52,.4,.52,'#ece6fb'],[0,.9,0,.38,.34,.38,'#fbf8ff'],[0,.98,.24,.08,.08,.16,'#ff8a3c'],[0,1.24,0,.44,.06,.44,'#3a2b5e'],[0,1.3,0,.28,.2,.28,'#3a2b5e'],[.4,.62,0,.32,.06,.06,'#5b3a34'],[-.4,.68,0,.32,.06,.06,'#5b3a34'],[-.09,1.1,.2,.06,.06,.03,'#1b1233'],[.09,1.1,.2,.06,.06,.03,'#1b1233']]),
+ rock:kit([[0,0,0,.8,.4,.7,'#8f86b5'],[.1,.4,0,.5,.18,.5,'#fbf8ff']]),
+ gifts:[kit([[0,.04,0,.44,.26,.44,'#e8743b'],[0,.3,0,.5,.05,.5,'#ffb07a'],[.38,.2,0,.34,.06,.08,'#5a3a34']]),
+  kit([[0,0,0,.4,.36,.36,'#2f8fd0'],[0,.36,0,.22,.07,.22,'#f6f1ff'],[.28,.16,0,.2,.08,.08,'#2f8fd0'],[-.26,.08,0,.06,.24,.08,'#f6f1ff']]),
+  kit([[0,.05,0,.16,.12,.5,'#f2b632'],[0,.05,0,.5,.12,.16,'#f2b632'],[0,.05,0,.38,.12,.38,'#f2b632'],[0,.17,0,.14,.04,.14,'#5a3a34']])],
+ cars:['#ef6b4a','#3aa0c9','#f2c14e','#d95f8c'].map(k=>({w:1.7,k:kit([[0,.16,0,1.7,.34,.78,k],[-.1,.5,0,.95,.34,.68,k],[-.1,.84,0,.99,.07,.72,'#fbf8ff'],[-.1,.54,0,.97,.22,.6,'#2b1f4a'],[-.1,.54,0,.8,.22,.7,'#2b1f4a'],...[-.52,.52].flatMap(x=>[.36,-.36].map(z=>[x,0,z,.34,.32,.14,'#1b1233']))],[[.86,.28,.25,.04,.12,.14,'#fff0b8'],[.86,.28,-.25,.04,.12,.14,'#fff0b8'],[-.86,.28,.25,.04,.1,.12,'#ff3b4e'],[-.86,.28,-.25,.04,.1,.12,'#ff3b4e']])})),
+ plow:{w:2.7,k:kit([[-.35,.25,0,1.9,.65,.8,'#ff9d2e'],[-.75,.9,0,1,.25,.7,'#fbf8ff'],[.42,.5,0,.62,.85,.8,'#ffb547'],[.5,.85,0,.52,.34,.84,'#2b1f4a'],[1.2,.08,0,.14,.6,.98,'#6b7f99'],[1,.2,0,.4,.14,.3,'#1b1233'],...[-.95,-.3,.5].flatMap(x=>[.38,-.38].map(z=>[x,0,z,.4,.4,.14,'#1b1233']))],[[.42,1.35,0,.2,.14,.2,'#ff5a1f'],[.75,.55,.3,.04,.12,.14,'#fff0b8'],[.75,.55,-.3,.04,.12,.14,'#fff0b8']])},
+ train:kit([...[0,1,2,3].flatMap(i=>{const x=-i*3.4;return[[x,.25,0,3.1,1.25,.86,i?'#7a2b6a':'#c42744'],[x,1.5,0,3.1,.12,.9,'#fbf8ff'],[x-1.65,.35,0,.35,.15,.2,'#1b1233'],[x,.6,0,3.12,.12,.88,'#ffc861'],...[-1,1].map(q=>[x+q,0,0,.6,.3,.8,'#1b1233'])]})],[0,1,2,3].flatMap(i=>[-1,-.2,.6].map(q=>[-i*3.4+q,.95,0,.45,.32,.9,'#ffe19a']))),
+ floe:[2,3].map(w=>kit([[0,-.3,0,w,.3,.86,'#dff4ff'],[0,-.04,0,w-.3,.06,.6,'#ffffff'],[0,-.42,0,w-.25,.14,.7,'#93cbe6']])),
+ post:kit([[0,0,0,.1,1.2,.1,'#3a2b5e'],[0,1.1,0,.5,.24,.12,'#1b1233']]),
+ lampOn:kit([],[[-.13,1.15,.07,.16,.14,.03,'#ff3b4e'],[.13,1.15,.07,.16,.14,.03,'#ff3b4e']]),
+ lantern:kit([[0,0,0,.1,1.5,.1,'#3a2b5e'],[0,1.86,0,.36,.08,.36,'#3a2b5e']],[[0,1.5,0,.26,.36,.26,'#ffd98a']]),
+ barn:kit([[-2.1,0,0,2.4,1.8,2.6,'#c23b3b'],[2.1,0,0,2.4,1.8,2.6,'#c23b3b'],[0,1.4,0,1.9,.4,2.6,'#c23b3b'],[0,0,-1.2,1.9,1.5,.2,'#7d2530'],...[-3.3,-.95,.95,3.3].map(x=>[x,0,1.28,.16,1.8,.12,'#fbf8ff']),
+  ...[-2.1,2.1].flatMap(x=>[[x,.6,1.29,.9,.8,.06,'#fbf8ff']]),[0,1.8,0,7.2,.3,3.2,'#6a4a56'],[0,2.1,0,6.4,.4,2.5,'#fbf8ff'],[0,2.5,0,5.2,.4,1.7,'#efe8fd'],[0,2.9,0,3.8,.3,.9,'#fbf8ff'],[2,2.5,.2,.6,1.2,.6,'#9a4a40'],[2,3.7,.2,.72,.14,.72,'#fbf8ff'],
+  [-4.6,0,1.2,.3,.4,.3,'#5b3a34'],[-4.6,.35,1.2,1.5,.5,1.5,'#1f5a5e'],[-4.6,.85,1.2,1.15,.5,1.15,'#2a7070'],[-4.6,1.35,1.2,.8,.5,.8,'#1f5a5e'],[-4.6,1.85,1.2,.4,.4,.4,'#2a7070']],
+  [[0,.02,-.3,1.7,1.36,.1,'#ffc861'],...[-2.33,-1.87,1.87,2.33].flatMap(x=>[.66,1.02].map(y=>[x,y,1.33,.36,.3,.04,'#ffe19a'])),[-4.6,2.25,1.2,.28,.28,.28,'#ffd23f'],
+  ...[[-.6,.5,.76],[0,.6,.76],[.55,.45,.76],[-.35,1,.59],[.35,1.1,.59],[0,1.5,.42],[.76,.6,.2],[.59,1.05,-.1]].map(([x,y,z],i)=>[-4.6+x,y,1.2+z,.13,.13,.13,['#ff4d5e','#ffd23f','#5fd0f0'][i%3]])])};
+
+// kratt: tünn, ämber, luud, ühe jala asemel lauajalg; "kraam" lisandub tasemetega
+const KRATT=kit([[.15,0,-.03,.2,.14,.3,'#7a3b2e'],[.15,.12,0,.14,.18,.14,'#7a3b2e'],[-.15,0,0,.1,.3,.1,'#d9a869'],
+ [0,.28,0,.56,.46,.46,'#a8683c'],[0,.34,0,.6,.06,.5,'#5d5478'],[0,.62,0,.6,.06,.5,'#5d5478'],
+ [.06,.74,.02,.4,.07,.34,'#f0cf6a'],[-.2,.72,.08,.14,.05,.2,'#f0cf6a'],
+ [0,.8,0,.42,.4,.4,'#93a5bd'],[0,1.18,0,.48,.06,.46,'#c3d0e0'],[0,.84,-.21,.24,.05,.03,'#2b1f4a'],
+ [.36,.3,-.02,.08,.42,.08,'#d9a869'],[.36,.12,-.02,.16,.2,.14,'#f0cf6a'],[-.36,.42,0,.1,.28,.1,'#5d5478'],[-.36,.36,-.06,.16,.08,.18,'#c3d0e0']],
+ [[.1,.96,-.21,.13,.13,.03,'#ff8f2b'],[-.1,.98,-.21,.08,.08,.03,'#ff8f2b']]);
+const JUNK=[
+ ['pliiditoru',kit([[.08,1.22,.02,.16,.3,.16,'#3d3557'],[.08,1.5,.02,.24,.05,.24,'#3d3557']])],
+ ['reha',kit([[-.12,.2,.3,.05,1.2,.05,'#d9a869'],[-.12,1.38,.3,.42,.05,.05,'#d9a869'],...[-.3,-.18,-.06,.06].map(x=>[x,1.42,.3,.03,.12,.03,'#c3d0e0'])])],
+ ['teekann',kit([[-.44,.18,-.06,.24,.2,.22,'#4fc3e8'],[-.44,.38,-.06,.1,.05,.1,'#f6f1ff'],[-.44,.26,-.22,.06,.06,.12,'#4fc3e8']])],
+ ['seinakell',kit([[0,.38,-.25,.3,.3,.05,'#f6f1ff'],[0,.52,-.28,.03,.12,.02,'#1b1233'],[.04,.52,-.28,.1,.03,.02,'#1b1233']])],
+ ['jalgratta ratas',kit([[.34,.62,.12,.05,.06,.5,'#1b1233'],[.34,1.04,.12,.05,.06,.5,'#1b1233'],[.34,.66,-.12,.05,.4,.06,'#1b1233'],[.34,.66,.36,.05,.4,.06,'#1b1233'],[.34,.82,.12,.04,.04,.44,'#c3d0e0'],[.34,.66,.12,.04,.4,.04,'#c3d0e0']])],
+ ['tuledekett',kit([[0,.6,0,.62,.03,.52,'#2b1f4a']],[...Array(6)].map((_,i)=>[-.27+i*.11,.55+(i%2)*.05,-.28,.07,.07,.05,['#e2354b','#ffe19a','#4fc3e8'][i%3]]))],
+ ['teleantenn',kit([[-.12,1.24,0,.04,.4,.04,'#c3d0e0'],[-.12,1.6,0,.5,.04,.04,'#c3d0e0'],[-.12,1.48,0,.36,.04,.04,'#c3d0e0']])]];
+// mängija on jõuluvana (muutuja nimi kratt = mängitav tegelane), jälitaja on kratt (santa = jälitaja)
+const VANA=kit([[.13,0,-.03,.18,.2,.26,'#2b1a2e'],[-.13,0,-.03,.18,.2,.26,'#2b1a2e'],
+ [0,.18,0,.6,.46,.44,'#d12c42'],[0,.18,0,.64,.09,.48,'#fbf8ff'],[0,.38,0,.62,.07,.46,'#2b1a2e'],[0,.375,-.23,.12,.09,.03,'#ffc861'],
+ [.36,.3,-.06,.14,.3,.18,'#d12c42'],[.36,.22,-.06,.15,.09,.19,'#3f6fb0'],[-.36,.42,.06,.14,.2,.34,'#d12c42'],[-.36,.44,.24,.15,.14,.1,'#3f6fb0'],
+ [0,.64,0,.4,.36,.36,'#f0b795'],[0,.54,-.2,.42,.28,.1,'#fbf8ff'],[0,.46,-.2,.26,.1,.08,'#fbf8ff'],[0,.78,-.22,.1,.09,.08,'#e07a6a'],[.1,.88,-.185,.06,.06,.03,'#2b1a2e'],[-.1,.88,-.185,.06,.06,.03,'#2b1a2e'],
+ [0,.98,0,.48,.1,.46,'#fbf8ff'],[0,1.08,.01,.36,.15,.34,'#d12c42'],[.05,1.23,.06,.22,.13,.22,'#d12c42'],[.13,1.3,.15,.14,.14,.14,'#fbf8ff']]);
+const SACK=kit([[0,0,0,.56,.5,.42,'#b98a58'],[0,.08,0,.62,.3,.48,'#c4955f'],[0,.5,0,.3,.1,.24,'#b98a58'],[0,.46,0,.34,.05,.28,'#e2354b']]);
+const TOYS=[
+ ['suusapaar',kit([[.16,.1,.05,.07,1.15,.04,'#3aa0c9'],[.27,.1,.05,.07,1.05,.04,'#3aa0c9']])],
+ ['kaisukaru',kit([[-.14,.52,0,.22,.2,.18,'#8a5a3a'],[-.22,.7,0,.08,.08,.08,'#8a5a3a'],[-.06,.7,0,.08,.08,.08,'#8a5a3a'],[-.14,.55,.1,.1,.08,.04,'#e0b98a']])],
+ ['trumm',kit([[.4,.12,0,.18,.3,.3,'#f2c14e'],[.4,.1,0,.2,.04,.32,'#fbf8ff'],[.4,.4,0,.2,.04,.32,'#fbf8ff']])],
+ ['mängurong',kit([[-.4,.16,0,.16,.16,.36,'#2f8fd0'],[-.4,.32,.1,.16,.12,.14,'#e2354b'],[-.4,.32,-.1,.07,.12,.07,'#2b1a2e'],[-.4,.1,.1,.2,.09,.09,'#2b1a2e'],[-.4,.1,-.1,.2,.09,.09,'#2b1a2e']])],
+ ['suur pakk',kit([[.02,.58,-.02,.34,.28,.3,'#d95f8c'],[.02,.58,-.02,.08,.29,.32,'#fbf8ff']])],
+ ['tuledekett',kit([[0,.28,0,.65,.03,.51,'#2b1a2e']],[...Array(6)].map((_,i)=>[-.27+i*.11,.24+(i%2)*.05,.27,.07,.07,.05,['#e2354b','#ffe19a','#4fc3e8'][i%3]]))],
+ ['lumelabidas',kit([[-.24,.1,.1,.05,1.1,.05,'#d9a869'],[-.24,1.15,.1,.28,.26,.04,'#c3d0e0']])]];
+const kratt=new T.Group(),kb=put(VANA,kratt),sack=put(SACK,kb,-.04,.3,.44);scene.add(kratt);
+const parts=TOYS.map(j=>put(j[1],sack));
+const santa=new T.Group(),chb=put(KRATT,santa),chp=JUNK.map(j=>put(j[1],chb));scene.add(santa);
+
+// ---------- osakesed ja lumi ----------
+const NP=140,bits=new T.InstancedMesh(BOX,new T.MeshLambertMaterial(),NP),P=[...Array(NP)].map(()=>({t:0,p:new T.Vector3(0,-9,0),v:new T.Vector3(),s:0}));let pi=0;
+bits.frustumCulled=false;scene.add(bits);const mt=new T.Matrix4(),tc=new T.Color();
+for(let i=0;i<NP;i++)bits.setColorAt(i,tc.set('#fff'));
+function burst(x,y,z,n,cols,f=3){for(let i=0;i<n;i++){const o=P[pi];o.t=R(.4,.9);o.s=R(.07,.18);o.p.set(x+R(-.3,.3),y+R(0,.3),z+R(-.3,.3));o.v.set(R(-f,f),R(1,f*1.6),R(-f,f));bits.setColorAt(pi,tc.set(pick(cols)));pi=(pi+1)%NP}bits.instanceColor.needsUpdate=true}
+const FN=420,fp=new Float32Array(FN*3);for(let i=0;i<FN;i++){fp[i*3]=R(-14,14);fp[i*3+1]=R(0,13);fp[i*3+2]=R(-16,9)}
+const fg=new T.BufferGeometry();fg.setAttribute('position',new T.BufferAttribute(fp,3));
+const flakes=new T.Points(fg,new T.PointsMaterial({color:'#fff',size:.085}));flakes.frustumCulled=false;scene.add(flakes);
+
+// ---------- heli ----------
+let AC,snd=true;
+function tone(f,d=.1,type='square',v=.05,to=f,at=0){if(!AC||!snd)return;const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}
+const sfx={hop:()=>tone(230,.08,'square',.03,380),gift:()=>{tone(784,.09);tone(1175,.16,'square',.05,1175,.08)},smash:()=>tone(160,.2,'sawtooth',.07,50),die:()=>{tone(300,.5,'sawtooth',.07,60)},bell:()=>{tone(1900,.09,'triangle',.05);tone(1900,.09,'triangle',.05,1900,.14)},up:()=>[392,494,587,784].forEach((f,i)=>tone(f,.22,'square',.05,f,i*.11)),drop:()=>tone(520,.18,'triangle',.08,200)};
+$('snd').onclick=e=>{snd=!snd;e.target.textContent=snd?'Heli sees':'Heli väljas';e.target.setAttribute('aria-pressed',snd);e.target.blur()};
+
+// ---------- tase ----------
+let S={mode:'menu',lvl:1,score:0,base:0,gifts:0,row:0,x:0};
+let world,rows=[],goal=0;
+const HALF=5,WRAP=15;
+const scaleFor=l=>Math.min(1.75,.8+(l-1)*.12);
+function ground(c1,c2,h=0){const a=[];for(let x=-19;x<=19;x++)a.push([x,-.5+h,0,1,.5,1,(x&1)?c1:c2]);return a}
+const GR={};
+function ownGround(type,odd){const k=type+odd;if(GR[k])return GR[k];let g=[],w=[];
+  if(type=='snow')g=odd?ground('#e9e2fb','#e3daf8'):ground('#f6f1ff','#efe8fd');
+  if(type=='road'){g=[[0,-.58,0,39,.5,1,'#5a6e93']];for(let x=-18;x<=18;x+=3)g.push([x,-.1,-.48,1.1,.03,.06,'#dfe8f7'])}
+  if(type=='water')g=[[0,-.9,0,39,.5,1,odd?'#2a62a8':'#2f6cb5']];
+  if(type=='rail'){g=[[0,-.56,0,39,.5,1,'#8a93b4']];for(let x=-19;x<=19;x+=.8)g.push([x,-.07,0,.3,.06,.86,'#5b3a34']);g.push([0,-.02,.28,39,.08,.08,'#c3d0e0'],[0,-.02,-.28,39,.08,.08,'#c3d0e0'])}
+  return GR[k]=kit(g,w)}
+function addRow(type,r,path,sparse){
+  const g=new T.Group();g.position.z=-r;world.add(g);
+  const gm=put(ownGround(type,r&1),g);gm.children.forEach(m=>m.castShadow=false);
+  const o={type,g,ob:new Map(),gift:null,mov:[]},L=S.lvl;
+  if(type=='snow'){
+    for(let x=-HALF;x<=HALF;x++)if(!path.includes(x)&&Math.random()<(sparse?.12:.27)){const k=pick(['tree','tree','man','rock']);o.ob.set(x,{k,m:put(k=='tree'?pick(M.tree):M[k],g,x)})}
+    for(let s of[-1,1])for(let x=HALF+1;x<14;x++)if(x==HALF+1||Math.random()<.45){const m=put(pick(M.tree),g,s*x);m.scale.setScalar(R(1,1.5))}
+  }else if(type=='road'){
+    const d=pick([-1,1]),v=Math.min(4.6,R(1.4,2.3)+L*.16),n=Math.min(5,RI(2,3)+(L>4)),step=2*WRAP/n;
+    for(let i=0;i<n;i++){const c=Math.random()<.22?M.plow:pick(M.cars),m=put(c.k,g,0,-.08);if(d<0)m.rotation.y=Math.PI;o.mov.push({m,w:c.w,x:-WRAP+i*step+R(0,Math.max(0,step-5.5)),v:v*d})}
+  }else if(type=='water'){
+    const d=o.d=(rows[r-1]&&rows[r-1].d)?-rows[r-1].d:pick([-1,1]),v=R(.8,1.25)+Math.min(1,L*.07);let x=-WRAP;
+    while(x<WRAP-3){const i=Math.random()<Math.max(.3,.7-L*.05)?1:0,w=i+2;o.mov.push({m:put(M.floe[i],g,0,-.06),w,x:x+w/2,v:v*d});x+=w+R(1,1.7)}
+  }else if(type=='rail'){
+    o.t=R(2,5);o.tr=put(M.train,g,99);o.tr.visible=false;o.d=pick([-1,1]);if(o.d<0)o.tr.rotation.y=Math.PI;o.tx=null;
+    put(M.post,g,-2.5,0,.42);put(M.post,g,3.5,0,.42);o.lamps=[put(M.lampOn,g,-2.5,0,.42),put(M.lampOn,g,3.5,0,.42)];
+  }
+  if(r>2&&(type=='snow'||type=='road')&&Math.random()<.33){let x=type=='snow'?pick(path):RI(-3,3);o.gift=put(pick(M.gifts),g,x);o.gift.userData.x=x}
+  rows[r]=o;return o}
+function build(){
+  if(world)scene.remove(world); // geomeetria on jagatud, vabastada pole vaja
+  world=new T.Group();scene.add(world);rows=[];
+  const L=S.lvl;goal=20+Math.min(30,L*4);let p=0,r=0;
+  for(let b=-9;b<0;b++)addRow('snow',b,[-5,-4,-3,-2,-1,0,1,2,3,4,5]);
+  for(;r<3;r++)addRow('snow',r,[-2,-1,0,1,2]);
+  while(r<goal){
+    const kinds=['road','road','water'];if(L>1)kinds.push('rail');
+    const t=pick(kinds),n=Math.min(goal-1-r,t=='rail'?1:RI(1,Math.min(4,1+Math.ceil(L/2))));
+    for(let i=0;i<n;i++)addRow(t,r++,[]);
+    for(let i=0,k=RI(1,2);i<k&&r<goal;i++){const q=clamp(p+RI(-1,1),-4,4);addRow('snow',r++,[p,q],i==0);p=q}
+  }
+  for(let i=0;i<9;i++)addRow('snow',r++,[-5,-4,-3,-2,-1,0,1,2,3,4,5]);
+  rows.slice(goal).forEach(o=>{if(o.gift){o.g.remove(o.gift);o.gift=null}});
+  put(M.barn,world,0,0,-goal-3.2);put(M.lantern,world,-2.4,0,-goal);put(M.lantern,world,2.4,0,-goal);
+  Object.assign(S,{row:0,x:0,px:0,pz:0,fx:0,fz:0,hop:1,q:null,santa:-5,sx:0,stop:0,moved:false,trap:null,best:0,face:0,t:0,dead:0,gifts:S.gifts});
+  kratt.visible=true;kratt.rotation.set(0,0,0);kratt.position.set(0,0,0);dress();ui()}
+function dress(){parts.forEach((m,i)=>m.visible=i<S.lvl-1);S.sc=scaleFor(S.lvl);kratt.scale.setScalar(S.sc);const l=S.lvl;sack.scale.setScalar(Math.min(1.35,.92+l*.06));sack.visible=true;kb.rotation.set(0,0,0);chp.forEach((m,i)=>m.visible=i<l-1);santa.scale.setScalar(Math.min(1.9,1.1+l*.09))}
+
+// ---------- mängureeglid ----------
+const smashes=k=>k=='man'?S.lvl>=3:k=='tree'?S.lvl>=5:S.lvl>=7;
+function move(dx,dr){
+  if(S.mode!='play')return;if(S.hop<1){S.q=[dx,dr];return}
+  const from=rows[S.row],nr=S.row+dr;if(nr<0)return;const to=rows[nr];
+  let nx=S.x+dx;if(to.type!='water')nx=Math.round(nx);
+  S.face=dx?(dx>0?-Math.PI/2:Math.PI/2):dr<0?Math.PI:0;
+  if(Math.abs(nx)>HALF)return;
+  const ob=to.ob.get(nx);
+  if(ob){if(!smashes(ob.k)){tone(120,.05,'square',.03);return}
+    to.g.remove(ob.m);to.ob.delete(nx);sfx.smash();S.score+=3;burst(nx,.5,-nr,18,ob.k=='tree'?['#1f5a5e','#2a7070','#f6f1ff']:['#fbf8ff','#d9d0f2']);S.shake=.2}
+  S.fx=S.px;S.fz=S.pz;S.x=nx;S.row=nr;S.hop=0;S.moved=true;sfx.hop();
+  if(nr>S.best){S.best=nr;S.score++}}
+function dropGift(){if(S.mode!='play'||!S.gifts||S.trap)return;S.gifts--;const m=put(M.gifts[0],world,S.x,0,-S.row);S.trap={m,row:S.row};sfx.drop();ui()}
+function die(why){if(S.mode!='play')return;S.mode='dead';S.why=why;S.dead=0;sfx.die();S.shake=.35;
+  if(why=='car'||why=='train')burst(S.px,.5,S.pz,40,['#fbf8ff','#e2354b','#ffc861','#d9d0f2'],4);if(why=='santa')burst(S.px,.8,S.pz,26,['#e2354b','#ffc861','#2f8fd0','#d95f8c'],3);
+  if(why=='water')burst(S.px,0,S.pz,30,['#dff4ff','#2f6cb5'],3)}
+function win(){S.mode='win';S.wt=0;S.score+=20;sfx.up()}
+const JUNKTXT=l=>{const n=TOYS[l-2];let t=n?`Piparkoogid söödud, kotti läks ${n[0]}.`:'Piparkoogid söödud, kott on pungil.';if(l==3)t+=' Lumememmed enam ei peata.';if(l==5)t+=' Nüüd murrab ta läbi kuuskede.';if(l==7)t+=' Kivid ka enam ei pea.';return t};
+function toast(h,p,ms=2600){$('th').textContent=h;$('tp').textContent=p;$('toast').hidden=false;S.tt=ms/1000}
+
+function step(dt){
+  S.t+=dt;const tm=S.t;
+  // liiklus
+  for(let i=Math.max(0,S.row-10);i<Math.min(rows.length,S.row+24);i++){const o=rows[i];
+    for(const c of o.mov){c.x+=c.v*dt;if(c.x>WRAP)c.x-=2*WRAP;if(c.x<-WRAP)c.x+=2*WRAP;c.m.position.x=c.x}
+    if(o.type=='rail'){o.t-=dt;const w=o.t<1.3;o.lamps.forEach((l,k)=>l.visible=w&&(calm||Math.floor(tm*6+k)%2==0));
+      if(w&&!o.rang){o.rang=true;if(Math.abs(i-S.row)<7&&S.mode=='play')sfx.bell()}
+      if(o.t<=0){if(o.tx===null){o.tx=-24;o.tr.visible=true}o.tx+=26*dt;o.tr.position.x=o.tx*o.d;if(o.tx>38){o.tx=null;o.tr.visible=false;o.t=R(4,7.5);o.rang=false}}}}
+  for(let i=0;i<rows.length;i++)rows[i].g.visible=i>S.row-9&&i<(S.mode=='menu'?3:S.row+27);
+  // kratt
+  const here=rows[S.row];
+  if(S.mode=='play'){
+    if(S.hop<1){S.hop=Math.min(1,S.hop+dt/.14);S.px=S.fx+(S.x-S.fx)*S.hop;S.pz=S.fz+(-S.row-S.fz)*S.hop}
+    else{
+      if(here.type=='water'){const f=here.mov.find(c=>Math.abs(c.x-S.x)<c.w/2+.22);if(!f)die('water');else{S.x+=f.v*dt;if(Math.abs(S.x)>HALF+1.6)die('water')}}
+      S.px=S.x;S.pz=-S.row;
+      if(S.mode=='play'&&S.q){const q=S.q;S.q=null;move(...q)}}
+    if(S.mode=='play'){
+      const cr=rows[Math.round(-S.pz)],hw=.2*S.sc;
+      if(cr.type=='road'&&cr.mov.some(c=>Math.abs(c.x-S.px)<c.w/2+hw))die('car');
+      if(cr.type=='rail'&&cr.tx!==null){const a=cr.tx+1.6,b=cr.tx-11.9,p=S.px*cr.d;if(p<a+hw&&p>b-hw)die('train')}
+      if(here.gift&&S.hop>.6&&Math.abs(here.gift.userData.x-S.px)<.6){here.g.remove(here.gift);here.gift=null;S.gifts++;S.score+=5;sfx.gift();burst(S.px,.7,S.pz,8,['#ffc861','#f6f1ff'],2)}
+      // jõuluvana
+      if(S.moved){
+        if(S.stop>0)S.stop-=dt;else S.santa+=Math.min(1.55,.68+S.lvl*.08)*dt;
+        S.santa=Math.max(S.santa,S.row-8);
+        if(S.trap&&S.santa>=S.trap.row-.8){world.remove(S.trap.m);burst(S.trap.m.position.x,.3,-S.trap.row,14,['#e2354b','#ffc861']);S.trap=null;S.stop=2.6;sfx.bell()}
+        if(S.mode=='play'&&S.santa>=S.row-.55&&S.hop>=1)die('santa')}
+      if(S.mode=='play'&&S.row>=goal&&S.hop>=1)win()}
+  }else if(S.mode=='win'){
+    S.wt+=dt;const k=clamp(S.wt/1.1,0,1);S.px+=(0-S.px)*Math.min(1,dt*5);S.pz+=(-goal-1.2-S.pz)*Math.min(1,dt*3);S.face=0;
+    if(!S.grown&&S.wt>1){S.grown=true;S.lvl++;S.from=S.sc;dress();S.to=S.sc;burst(S.px,1,S.pz,26,['#ffc861','#e2354b','#f6f1ff'],3);toast('Jõuluvana kasvas!',JUNKTXT(S.lvl));ui();save()}
+    if(S.grown){const q=clamp((S.wt-1)/.6,0,1);kratt.scale.setScalar(S.from+(S.to-S.from)*(q+Math.sin(q*Math.PI)*.8))}
+    if(S.wt>3.4){S.grown=false;S.base=S.score;S.baseG=S.gifts;S.mode='play';build();toast('Tase '+S.lvl,'Kratt sai hoogu juurde.',1500)}
+  }else if(S.mode=='dead'){
+    const was=S.dead;S.dead+=dt;if(was<1.1&&S.dead>=1.1)over()}
+  // kuju
+  const h=S.hop<1?Math.sin(S.hop*Math.PI)*.55:S.mode=='win'?Math.abs(Math.sin(S.wt*7))*.35:0;
+  let y=h;if(S.mode=='dead'){if(S.why=='water')y=-S.dead*2.2;if(S.why=='car'||S.why=='train'){const q=Math.min(1,S.dead/.8);y=Math.sin(q*Math.PI)*2.2-q*.25;kb.rotation.x=calm?1.4:q*(Math.PI*2.45);S.px+=dt*(1-q)*3*(S.px<0?1:-1)}if(S.why=='santa'){sack.visible=false;kb.rotation.x=Math.min(.5,S.dead*3)}}
+  kratt.position.set(S.px,y,S.pz);let df=S.face-kratt.rotation.y;df=Math.atan2(Math.sin(df),Math.cos(df));kratt.rotation.y+=df*Math.min(1,dt*18);
+  if(!calm){kb.rotation.z=Math.sin(tm*5)*.035;kb.scale.y=1+Math.sin(tm*5)*.02}
+  S.sx+=(S.px-S.sx)*Math.min(1,dt*(S.why=='santa'&&S.mode=='dead'?8:1.6));
+  santa.position.set(S.sx,.06+(S.stop>0||calm?0:Math.abs(Math.sin(tm*8))*.1),-S.santa+.5);santa.rotation.x=S.stop>0?-.35:0;chb.rotation.z=calm||S.stop>0?0:Math.sin(tm*12)*.12;if(S.mode=='menu'){santa.position.set(-1.7,santa.position.y,2.6);santa.rotation.y=-.2}
+  // kaamera
+  const far=(cam.aspect<1?1+(1-cam.aspect)*.55:1)*(.86+(S.sc-.8)*.2),k=Math.min(1,dt*5);
+  if(S.mode=='menu'){const tall=cam.aspect<1;cam.position.set(1.6+(calm?0:Math.sin(tm*.3)*.4),1.7,tall?-5.6:-3.9);cam.lookAt(tall?-.3:.95,tall?-.35:.55,0);S.cx=0;S.cz=0;S.face=-.25}
+  else{S.cx+=(S.px*.55-S.cx)*k;S.cz+=(S.pz-S.cz)*k;S.shake=Math.max(0,(S.shake||0)-dt);const j=calm?0:S.shake*.5;
+    cam.position.set(S.cx+2.6*far+R(-j,j),11.5*far+R(-j,j),S.cz+8.2*far);cam.lookAt(S.cx,0,S.cz-1.9)}
+  sun.position.set(S.cx-7,14,S.cz+5);sun.target.position.set(S.cx,0,S.cz-3);
+  // osakesed
+  P.forEach((o,i)=>{if(o.t>0){o.t-=dt;o.v.y-=11*dt;o.p.addScaledVector(o.v,dt)}const s=o.t>0?o.s:0;mt.makeScale(s,s,s);mt.setPosition(o.p);bits.setMatrixAt(i,mt)});bits.instanceMatrix.needsUpdate=true;
+  flakes.position.set(S.cx,0,S.cz);if(!calm){for(let i=0;i<FN;i++){fp[i*3+1]-=dt*(1+i%3*.4);fp[i*3]+=Math.sin(tm+i)*dt*.3;if(fp[i*3+1]<0)fp[i*3+1]=13}fg.attributes.position.needsUpdate=true}
+  if(S.tt>0){S.tt-=dt;if(S.tt<=0)$('toast').hidden=true}
+  ui()}
+
+// ---------- kasutajaliides ----------
+const seen={};function set(id,v){if(seen[id]!==v){seen[id]=v;$(id).textContent=v}}
+function ui(){set('lv',S.lvl);set('pt',S.score);set('ht',Math.round((S.sc||.8)*25)+' kg');
+  set('drop',`Viska rauda (${S.gifts})`);$('drop').disabled=!S.gifts||!!S.trap;
+  const d=S.row-S.santa;set('gt',S.stop>0?'Kratt topib rauda külge':d<2.5?'Kratt haarab juba kotist!':d<5?'Kratt on lähedal':'Kratt on kaugel');
+  $('gb').style.width=clamp(d/8*100,3,100)+'%';$('gap').className=d<2.5&&!(S.stop>0)?'hot':''}
+const KEY='kratt-kannul';let rec={lvl:1,pts:0};
+try{rec=Object.assign(rec,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+function save(){rec.lvl=Math.max(rec.lvl,S.lvl);rec.pts=Math.max(rec.pts,S.score);try{localStorage.setItem(KEY,JSON.stringify(rec))}catch(e){}}
+const WHY={car:['Hange lennutatud','Vaata enne teele astumist mõlemale poole, ka jõuluvana.'],train:['Rong oli kiirem','Punane tuli tähendab, et rong on kohe kohal.'],water:['Sulpsti jõkke','Märja habemega kinke ei vii. Hüppa jääpangalt jääpangale.'],santa:['Kratt sai koti kätte','Viska talle vanarauda ette, siis jõuad eest ära.']};
+function over(){save();$('ph').textContent=WHY[S.why][0];$('pp').textContent=WHY[S.why][1];$('pk').textContent=`Tase ${S.lvl}, ${S.score} punkti. Sinu rekord: tase ${rec.lvl}, ${rec.pts} punkti.`;$('go').textContent='Proovi seda taset uuesti';$('panel').hidden=false;$('chase').hidden=$('hud').hidden=true;$('go').focus()}
+function start(){try{AC=AC||new(window.AudioContext||webkitAudioContext)();AC.resume()}catch(e){}
+  S.score=S.base||0;S.gifts=S.baseG||0;S.why=null;S.cx=0;S.cz=0;S.mode='play';build();$('panel').hidden=true;$('hud').hidden=$('chase').hidden=false;toast('Tase '+S.lvl,'Vii kingid majja!',1500);$('go').blur()}
+$('go').onclick=start;$('drop').onclick=e=>{dropGift();e.target.blur()};
+const K={ArrowUp:[0,1],KeyW:[0,1],ArrowDown:[0,-1],KeyS:[0,-1],ArrowLeft:[-1,0],KeyA:[-1,0],ArrowRight:[1,0],KeyD:[1,0]};
+addEventListener('keydown',e=>{if(K[e.code]){e.preventDefault();if(!e.repeat)move(...K[e.code])}else if(e.code=='Space'&&S.mode=='play'){e.preventDefault();if(!e.repeat)dropGift()}});
+let td=null;$('c').addEventListener('pointerdown',e=>{td=[e.clientX,e.clientY]});
+addEventListener('pointerup',e=>{if(!td)return;const x=e.clientX-td[0],y=e.clientY-td[1];td=null;if(Math.hypot(x,y)<24)move(0,1);else if(Math.abs(x)>Math.abs(y))move(Math.sign(x),0);else move(0,y<0?1:-1)});
+
+function boot(d){if(d&&d.lvl){S.lvl=d.lvl;S.base=d.base||0;S.baseG=d.baseG||0}
+  build();
+  let last=0;const loop=t=>{const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!document.hidden){step(dt);ren.render(scene,cam)}requestAnimationFrame(loop)};
+  if(window.__test)window.__g={S,step,move,start,dropGift,build,smashes,rows:()=>rows,goal:()=>goal,draw:()=>ren.render(scene,cam)};else requestAnimationFrame(loop)}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({lvl:S.lvl,base:S.base,baseG:S.baseG}));
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+}}
+</script></body></html>
