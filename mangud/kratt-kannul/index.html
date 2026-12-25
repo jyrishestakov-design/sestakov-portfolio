@@ -40,7 +40,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #panel{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:14px;padding:clamp(20px,5vw,56px);background:linear-gradient(#5b1a3300 25%,#3d0c20ee 78%)}
 #panel h1{font-size:clamp(38px,8vw,68px);max-width:11ch;text-shadow:0 4px 0 #3d0c20}
 #panel .back{position:absolute;top:14px;left:clamp(16px,5vw,56px);padding:10px 14px;background:#4a1028d9;color:var(--snow);font-weight:600;text-decoration:none}#panel .back:hover,#panel .back:focus-visible{color:var(--lamp)}
-#panel p{margin:0;max-width:52ch}
+#alt{color:var(--lamp);font-weight:600;padding:10px 0}#panel p{margin:0;max-width:52ch}
 #toast{position:fixed;left:0;right:0;top:19%;text-align:center;padding:14px 16px;background:#4a1028e6;pointer-events:none}
 #toast h2{font-size:clamp(30px,6vw,50px)}#toast p{margin:6px 0 0;font-size:18px}
 [hidden]{display:none!important}
@@ -63,6 +63,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
  <p id="pp">Jõuluvana viib kingikotti lastele, aga vanakraamist kratt tahab koti endale. Hüppa üle teede, jää ja raudtee, kuni jõuad soojade akendega majani. Seal ootavad piparkoogid: iga tasemega jõuluvana kasvab ja kott läheb täiemaks.</p>
  <p id="pk">Liigu nooltega või WASD-ga, telefonis viipa või puuduta. Korja teelt vanarauda ja viska see tühikuklahviga kratile ette: ta ei saa sellest mööda minna.</p>
  <button id="go">Pane ajama</button>
+ <a id="alt" href="../kratt/" hidden>Mängi nüüd kratina</a>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -315,7 +316,7 @@ const KEY='kratt-kannul';let rec={lvl:1,pts:0};
 try{rec=Object.assign(rec,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 function save(){rec.lvl=Math.max(rec.lvl,S.lvl);rec.pts=Math.max(rec.pts,S.score);try{localStorage.setItem(KEY,JSON.stringify(rec))}catch(e){}}
 const WHY={car:['Hange lennutatud','Vaata enne teele astumist mõlemale poole, ka jõuluvana.'],train:['Rong oli kiirem','Punane tuli tähendab, et rong on kohe kohal.'],water:['Sulpsti jõkke','Märja habemega kinke ei vii. Hüppa jääpangalt jääpangale.'],santa:['Kratt sai koti kätte','Viska talle vanarauda ette, siis jõuad eest ära.']};
-function over(){save();$('ph').textContent=WHY[S.why][0];$('pp').textContent=WHY[S.why][1];$('pk').textContent=`Tase ${S.lvl}, ${S.score} punkti. Sinu rekord: tase ${rec.lvl}, ${rec.pts} punkti.`;$('go').textContent='Proovi seda taset uuesti';$('panel').hidden=false;$('chase').hidden=$('hud').hidden=true;$('go').focus()}
+function over(){save();$('ph').textContent=WHY[S.why][0];$('pp').textContent=WHY[S.why][1];$('pk').textContent=`Tase ${S.lvl}, ${S.score} punkti. Sinu rekord: tase ${rec.lvl}, ${rec.pts} punkti.`;$('go').textContent='Proovi seda taset uuesti';$('panel').hidden=$('alt').hidden=false;$('chase').hidden=$('hud').hidden=true;$('go').focus()}
 function start(){try{AC=AC||new(window.AudioContext||webkitAudioContext)();AC.resume()}catch(e){}
   S.score=S.base||0;S.gifts=S.baseG||0;S.why=null;S.cx=0;S.cz=0;S.mode='play';build();$('panel').hidden=true;$('hud').hidden=$('chase').hidden=false;toast('Tase '+S.lvl,'Vii kingid majja!',1500);$('go').blur()}
 $('go').onclick=start;$('drop').onclick=e=>{dropGift();e.target.blur()};
