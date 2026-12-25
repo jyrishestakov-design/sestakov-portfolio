@@ -807,6 +807,6 @@ const marks=Array.from({length:9},()=>{const m=document.createElement("i");m.cla
 function placeMarks(){marks.forEach((m,i)=>{const e=gifts[i];let off=false;if(mode==="maze"&&e&&!e.got&&state==="play"){const[x,y]=pos(e),[X,Y]=view==="3d"?R3.project(x,y):[ox+(x+.5)*cell,oy+(y+.3)*cell];off=X<0||Y<0||X>cw||Y>ch;if(off){m.style.background=e.col;m.style.transform=`translate(${Math.max(5,Math.min(cw-27,X-11))}px,${Math.max(5,Math.min(ch-27,Y-11))}px)`}}m.hidden=!off})}
 let last=performance.now();
 function frame(n){const dt=Math.min(.05,(n-last)/1000);last=n;mode==="fly"?fupdate(dt):mode==="rally"?rupdate(dt):mode==="plat"?pupdate(dt):update(dt);music();view==="fly"?R6.render(dt,n/1000):view==="rally"?R5.render(dt,n/1000):view==="plat"?render4(n/1000,dt):view==="3d"?R3.render(dt,n/1000):render2(n/1000);if(state!=="paused")placeBubbles(dt);placeMarks();requestAnimationFrame(frame)}
-resize();new ResizeObserver(resize).observe(stage);intro();setView(store.get("view")||"3d");requestAnimationFrame(frame);
+resize();new ResizeObserver(resize).observe(stage);intro();/* otselingid /joulud/ lehelt: #pood #platvorm #ralli #lend */setView({"#pood":"3d","#platvorm":"plat","#ralli":"rally","#lend":"fly"}[location.hash]||store.get("view")||"3d");requestAnimationFrame(frame);
 </script>
 </body></html>
