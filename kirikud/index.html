@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kirikud lahti</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:title" content="Kirikud lahti">
+<meta property="og:description" content="Teenistused ja kontserdid: Saaremaa, Muhu, Hiiumaa, Tallinn, Tartu">
+<meta property="og:image" content="https://shesta.eu/kirikud/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Vollkorn:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1428);--ink:light-dark(#231a35,#f4eef8);--mut:light-dark(#5f5573,#b9adc9);--line:light-dark(#ddd6e6,#3d3152);--soft:light-dark(#f4f0f8,#271d39);--red:light-dark(#b3261e,#ff8f7d);--btn:light-dark(#3b2a55,#e9dcf6);--btnt:light-dark(#fff,#231a35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",Optima,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Vollkorn,Georgia,serif;line-height:1.1;margin:0}
+.w{max-width:1100px;margin:auto;padding-inline:max(16px,4vw)}
+a{color:inherit}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{position:relative;background:linear-gradient(#35254f,#8b4a74 62%,#e08a86);color:#fff;overflow:hidden}
+.hero .w{position:relative;min-height:330px;padding-block:26px 90px;z-index:1}
+.hero h1{font-size:clamp(20px,3vw,26px)}
+.hero .big{font:700 clamp(64px,13vw,120px)/.95 Vollkorn,Georgia,serif;margin:26px 0 6px;font-variant-numeric:lining-nums}
+.hero p{margin:0;max-width:48%;font-size:18px}
+#lead{font-size:19px;font-weight:700;margin-top:26px}#lead+.big{margin-top:2px}
+.hero svg{position:absolute;right:0;bottom:0;width:100%;height:100%;overflow:visible}
+.hero button{margin-top:16px;min-height:44px;padding:0 18px;border:0;border-radius:6px;background:#fff;color:#35254f;font-weight:700;cursor:pointer}
+@media(max-width:600px){.hero .w{padding-bottom:190px}.hero svg{height:180px}.bar{position:static}.hero p{max-width:none}}
+</style>
+<header class="hero">
+<svg viewBox="0 0 1100 420" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<g fill="#fff" opacity=".75"><circle cx="560" cy="50" r="1.6"/><circle cx="690" cy="110" r="1.3"/><circle cx="1040" cy="60" r="1.8"/><circle cx="980" cy="140" r="1.2"/><circle cx="610" cy="170" r="1.2"/><circle cx="470" cy="100" r="1.4"/><circle cx="300" cy="60" r="1.2"/></g>
+<path d="M-3000 330H0Q220 285 480 318T1100 300V420H-3000Z" fill="#b77a9b"/>
+<path d="M1010 312l16-62 16 62zM1046 314l20-80 20 80z" fill="#4a3160"/>
+<g>
+<path d="M780 235h190v125H780z" fill="#e9dfe6"/><path d="M890 235h80v125h-80z" fill="#cdbccd"/>
+<path d="M764 240l32-72h166l26 72z" fill="#a5342b"/><path d="M764 240l32-72h166l3 9H803l-26 63z" fill="#fff"/>
+<path d="M700 150h84v210h-84z" fill="#f6eff2"/><path d="M752 150h32v210h-32z" fill="#cdbccd"/>
+<path d="M692 154l50-116 50 116z" fill="#a5342b"/><path d="M742 38l50 116h-28z" fill="#7d211f"/><path d="M692 154l50-116 4 9-42 107z" fill="#fff"/>
+<path d="M742 38V12M733 21h18" stroke="#35254f" stroke-width="4"/>
+<g id="win" fill="#5a4470"><path d="M729 198v-14q9-15 18 0v14zM812 318v-38q11-20 22 0v38zM858 318v-38q11-20 22 0v38zM918 318v-38q11-20 22 0v38z"/><path d="M724 360v-44q15-26 30 0v44z"/></g>
+</g>
+<path d="M-3000 366H0Q300 330 620 356T1100 348V421H-3000Z" fill="#fff"/><path d="M640 420Q705 380 726 357h26Q748 388 780 420Z" fill="#e7d3e0"/>
+</svg>
+<div class="w"><h1>Kirikud lahti</h1><p id="lead"></p><div class="big" id="nt"></div><p id="nn"></p></div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;background:var(--bg);z-index:3;border-bottom:1px solid var(--line);padding-block:12px}
+#days{display:flex;gap:6px;overflow-x:auto;padding:3px;scrollbar-width:none}
+#days button{flex:none;width:66px;min-height:62px;border:0;border-radius:6px;background:var(--soft);cursor:pointer;line-height:1.15;padding:6px 2px;font-size:14px}
+#days b{display:block;font:700 21px/1.1 Vollkorn,serif;font-variant-numeric:lining-nums}
+#days button[aria-pressed=true],.ch button[aria-pressed=true]{background:var(--btn);color:var(--btnt)}
+#days .none{opacity:.55}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ch{display:flex;gap:4px;flex-wrap:wrap}.ch button{min-height:44px;border:0;border-radius:6px;padding:0 14px;background:var(--soft);cursor:pointer}
+#q{flex:1 1 180px;min-height:44px;border:1px solid var(--mut);border-radius:6px;background:var(--bg);padding:0 12px;font-size:16px}
+</style>
+<nav class="bar"><div class="w"><div id="days" aria-label="Päev"></div><div class="f"><div id="reg" class="ch" role="group" aria-label="Koht"></div><div id="kind" class="ch" role="group" aria-label="Koguduse tüüp"></div><div id="what" class="ch" role="group" aria-label="Mis toimub"></div><input id="q" type="search" placeholder="Otsi kirikut" aria-label="Otsi kirikut"></div></div></nav>
+
+<style>
+main{padding-block:30px 10px}
+main h2{font-size:clamp(28px,4vw,38px);margin-bottom:6px}
+.slot{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;border-top:2px solid var(--ink);padding-block:14px 22px;margin-top:18px}
+.slot>h3{font-size:42px;font-variant-numeric:lining-nums}.slot small{display:block;font:700 15px/1.3 "Alegreya Sans",sans-serif;color:var(--red);margin-top:4px}
+.past{opacity:.6}.slot>h3.v{font-size:19px}
+.c{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding-block:9px;border-bottom:1px solid var(--line)}.c:last-child{border:0}
+.c strong{font:700 21px/1.2 Vollkorn,serif}.c span{color:var(--mut)}.c div:last-child{display:flex;gap:4px;align-items:center}
+.c a,.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;text-underline-offset:3px}
+.c i{font-style:normal;font-size:14px;font-weight:700;white-space:nowrap;margin-left:4px;padding:1px 8px;border-radius:4px;background:var(--soft);color:var(--ink)}.c i.ko{background:var(--btn);color:var(--btnt)}.miss .c i{background:var(--bg)}.c i.og,.miss .c i.og{background:var(--red);color:var(--bg)}
+.c em{font-style:normal;color:var(--red);font-weight:700}
+.miss{background:var(--soft);margin-top:26px;padding-block:24px}.miss h2,.all h2{font-size:26px}.miss p{margin:6px 0 10px;max-width:65ch}
+@media(max-width:600px){.ch{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:3px}.ch button{flex:none}.slot{grid-template-columns:1fr;gap:2px}.c{grid-template-columns:1fr}.c a:first-child{padding-left:0}}
+</style>
+<main><div class="w"><h2 id="dt"></h2><div id="list" aria-live="polite"></div></div><section class="miss" id="miss" hidden><div class="w"><h2>Aeg on avaldamata</h2><p>Nende kirikute selle päeva kava ma ametlikest allikatest ei leidnud. Enne minekut helista või vaata koguduse lehte.</p><div id="ml"></div></div></section></main>
+
+<style>
+.all{padding-block:36px}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:0 32px;margin-top:12px}
+.g article{border-top:1px solid var(--line);padding-block:12px}.g h4{font:700 20px/1.2 Vollkorn,Georgia,serif;margin:0}#all>h3{font-size:22px;color:var(--red);margin-top:26px}.g p{margin:2px 0;color:var(--mut)}.g .r{color:var(--ink);font-weight:500}.links a:first-child{padding-left:0}
+footer{background:#35254f;color:#fff;padding-block:28px}footer p{max-width:70ch;margin:0 0 10px}
+</style>
+<section class="all"><div class="w"><h2>Kõik kirikud ja tavaajad</h2><div id="all"></div></div></section>
+<footer><div class="w"><p>Kirik on kindlasti lahti teenistuse ajal. Kindlad külastusajad on äpis nende kirikute juures, mille kohta need leidsin. Muul ajal lepi külastus kogudusega kokku.</p><p>Lõpuaegu kavades enamasti ei ole. Märge „praegu lahti“ kestab teenistuse juures tund aega algusest.</p><p>Kontsertide nimekiri ei pruugi olla täielik. Piletite saadavust kontrolli müüjalt.</p><p>Allikad, vaadatud 24.12.2026: EELK jõuluaeg (<a href="https://eelk.ee/inc.advent.php?prk=Saarte">Saarte</a>, <a href="https://eelk.ee/inc.advent.php?prk=Tallinna">Tallinna</a>, <a href="https://eelk.ee/inc.advent.php?prk=Tartu">Tartu praostkond</a>), <a href="https://eelk.ee/inc.kogudused.php">EELK koguduste tavaajad</a>, EAÕK (<a href="https://www.eoc.ee/uudised-teated/teenistused-p-rnu-ja-saare-piiskopkonnas-detsembrikuus/">Pärnu ja Saare</a>, <a href="https://www.eoc.ee/uudised-teated/jumalateenistused-p-hadeajal-2026-2027/">Tallinn</a>, <a href="https://tartu.eoc.ee/teenistused">Tartu</a>), <a href="https://katoliku.ee/en/announcements/">katoliku kirik</a>, <a href="https://oleviste.ee/rubriik/kuukava/">Oleviste</a>, <a href="https://kogudused.ee/">EKB Liit</a>, <a href="https://kultuuriaken.tartu.ee/">Tartu Kultuuriaken</a> ja koguduste oma lehed. Kontserdid lisaks: <a href="https://eestimuuseumid.ee/joulukontserdid-2026/">eestimuuseumid.ee</a>, <a href="https://www.piletilevi.ee/en/venues/21-61-547/tartu-jaani-kirik">Piletilevi</a>, <a href="https://allevents.in/tartu/all">AllEvents</a>, <a href="https://hiiumaa.ee/en/">hiiumaa.ee</a>.</p></div></footer>
+
+<script>
+{
+const S='Saaremaa',M='Muhu',H='Hiiumaa',L='Tallinn',D='Tartu';
+// id: nimi, saar, aadress, telefon, veeb, tavaaja tekst, reeglid [nädalapäev, mitmendad (0=kõik, 9=viimane), kell, koht]
+const C={
+kuressaare:['Kuressaare Laurentiuse',S,'Tallinna 13, Kuressaare','453 6560','https://kuressaare.eelk.ee','Pühapäeviti 11.00',[[0,[0],'11:00']]],
+nikolai:['Kuressaare Nikolai',S,'Lossi 8, Kuressaare','','https://www.eoc.ee/kogudus/kuressaare-puha-nikolai-kogudus/','Laupäeviti 17.00, pühapäeviti 10.00',[[6,[0],'17:00'],[0,[0],'10:00']]],
+ansekyla:['Anseküla Maarja',S,'Salme kirikumaja, Tiigi 4, Salme','','','Kuu 1. ja 3. laupäeval 15.00',[[6,[1,3],'15:00','Salme kirikumaja']]],
+jaani:['Jaani',S,'Jaani küla, Saaremaa','','','Kevadest sügiseni kord kuus pühapäeval 13.30',[]],
+jamaja:['Jämaja Kolmainu',S,'Jämaja küla, Saaremaa','','','Pühapäeviti 11.00',[[0,[0],'11:00']]],
+kaarma:['Kaarma Peeter-Pauli',S,'Kaarma-Kirikuküla, Saaremaa','529 1881','https://kaarma.eelk.ee','Kuu 1. ja 3. pühapäeval 15.00',[[0,[1,3],'15:00']]],
+abruka:['Abruka kabel',S,'Abruka saar','529 1881','https://kaarma.eelk.ee','Regulaarset aega ei ole',[]],
+karja:['Karja Katariina',S,'Linnaka küla, Saaremaa','529 4476','https://karja.eelk.ee','Pühapäeviti 11.00',[[0,[0],'11:00']]],
+kihelkonna:['Kihelkonna Mihkli',S,'Kiriku 6, Kihelkonna','454 6558','https://www.kihelkonnakogudus.ee','Pühapäeviti 11.00, jaanuaris pastoraadis',[[0,[0],'11:00']]],
+karla:['Kärla Maarja-Magdaleena',S,'Ülejõe 2, Kärla','517 7350','','Pühapäeviti 13.00',[[0,[0],'13:00']]],
+mustjala:['Mustjala Anna',S,'Kiriku 3, Mustjala','517 7350','','Pühapäeviti 15.00',[[0,[0],'15:00']]],
+poide:['Pöide Maarja',S,'Pöide, Saaremaa','5661 2829','https://poidekirik.ee','Kuu 2. ja 4. pühapäeval 13.30',[[0,[2,4],'13:30']]],
+pyha:['Püha Jakobi',S,'Püha küla, Saaremaa','510 7099','https://puha.eelk.ee','Pühapäeviti 15.00. Külastajatele lahti 2. maist 31. augustini E–R 8.00–17.00, P 14.00–17.00',[[0,[0],'15:00']]],
+tornimae:['Tornimäe Neitsi Maria',S,'Tornimäe, Saaremaa','','','Ajad kuu kaupa piiskopkonna kavas',[]],
+valjala:['Valjala Martini',S,'Kiriku tee 1, Valjala','529 1881','https://valjala.eelk.ee','Pühapäeviti 11.00',[[0,[0],'11:00']]],
+ruhnu:['Ruhnu Püha Magdaleena',S,'Kirikumaa 2, Ruhnu saar','504 5352','','Pühapäeviti 11.00',[[0,[0],'11:00']]],
+muhu:['Muhu Katariina',M,'Liiva küla, Muhu','529 1881','https://muhu.eelk.ee','Kuu 2. ja viimasel pühapäeval 14.00',[[0,[2,9],'14:00']]],
+hellamaa:['Hellamaa Peetruse ja Pauluse',M,'Hellamaa, Muhu','','','Ajad kuu kaupa piiskopkonna kavas',[]],
+emmaste:['Emmaste Immanueli',H,'Emmaste, Hiiumaa','5621 0324','','Laupäeviti 18.00 õhtupalvus, kuu 1. pühapäeval 11.00',[[6,[0],'18:00'],[0,[1],'11:00']]],
+manspae:['Mänspäe kabel',H,'Mänspäe, Hiiumaa','5621 0324','','Kuu 3. pühapäeval 11.00',[[0,[3],'11:00']]],
+kaina:['Käina Martini',H,'Hiiu mnt 20a, Käina','','','Pühapäeviti 11.00',[[0,[0],'11:00']]],
+kassari:['Kassari kabel',H,'Kassari, Hiiumaa','','','Kuu 1. pühapäeval 13.00',[[0,[1],'13:00']]],
+kardla:['Kärdla Johannese',H,'Posti 2, Kärdla','5621 0324','','Pühapäeviti 15.00',[[0,[0],'15:00']]],
+pyhalepa:['Pühalepa',H,'Pühalepa küla, Hiiumaa','5621 2357','','Kuu 2. ja 4. pühapäeval 13.00',[[0,[2,4],'13:00']]],
+reigi:['Reigi Jeesuse',H,'Pihla küla, Hiiumaa','5621 0324','','Kuu 2. ja 4. pühapäeval 11.00',[[0,[2,4],'11:00']]],
+toom:['Tallinna Toomkirik',L,'Toom-Kooli 6, Tallinn','644 4140','https://toomkirik.ee','Pühapäeviti 11.00. Külastajatele T–P 10.00–16.00',[[0,[0],'11:00']]],
+kaarli:['Toompea Kaarli',L,'Toompuiestee 4, Tallinn','5300 8086','https://www.kaarlikogudus.ee','Pühapäeviti 10.00, esmaspäeviti 13.00',[[0,[0],'10:00'],[1,[0],'13:00']]],
+tjaani:['Tallinna Jaani',L,'Vabaduse väljak 1, Tallinn','644 6206','https://www.tallinnajaani.ee','Pühapäeviti 10.00, kolmapäeviti 13.30, neljapäeviti 12.00',[[0,[0],'10:00'],[3,[0],'13:30'],[4,[0],'12:00']]],
+vaimu:['Tallinna Püha Vaimu',L,'Pühavaimu 2, Tallinn','646 4430','https://www.puhavaimu.ee','Pühapäeviti 11.00, inglise keeles 13.00, kuu 1. pühapäeval läti keeles 15.00, laupäeviti vene keeles 10.00',[[0,[0],'11:00'],[0,[0],'13:00','inglise keeles'],[0,[1],'15:00','läti keeles'],[6,[0],'10:00','vene keeles']]],
+mihkli:['Rootsi-Mihkli',L,'Rüütli 7/9, Tallinn','644 1938','https://www.stmikael.ee','Pühapäeviti soome keeles 10.00, rootsi keeles 12.00, kuu 2. ja 4. pühapäeval saksa keeles 15.00',[[0,[0],'10:00','soome keeles'],[0,[0],'12:00','rootsi keeles'],[0,[2,4],'15:00','saksa keeles']]],
+nomme:['Nõmme Rahu',L,'Võsu 5, Tallinn','670 1679','https://nommerahu.ee','Pühapäeviti 10.30',[[0,[0],'10:30']]],
+peeteli:['Tallinna Peeteli',L,'Preesi 5, Tallinn','526 9573','https://www.peetelikogudus.ee','Pühapäeviti 11.00',[[0,[0],'11:00']]],
+mustamae:['Mustamäe Maarja Magdaleena',L,'Kiili 9, Tallinn','5300 7734','https://mustamae.eelk.ee','Pühapäeviti 15.00',[[0,[0],'15:00']]],
+lasna:['Lasnamäe Püha Markuse',L,'Pae 21, Tallinn','551 2149','https://markuse.ee','Tavaajad koguduse kodulehel',[]],
+siimeon:['Siimeoni ja Hanna katedraal',L,'Ahtri 7, Tallinn','','https://www.eoc.ee/kogudus/kogudus-1/','Laupäeviti 17.00, pühapäeviti 10.00',[[6,[0],'17:00'],[0,[0],'10:00']]],
+peeterpauli:['Peeter-Pauli katedraal',L,'Vene 18, Tallinn','','https://katoliku.ee','Pühapäeviti poola keeles 10.00, eesti keeles 11.30, vene keeles 18.00',[[0,[0],'10:00','poola keeles'],[0,[0],'11:30','eesti keeles'],[0,[0],'18:00','vene keeles']]],
+oleviste:['Oleviste',L,'Lai 50, Tallinn','641 2241','https://oleviste.ee','Pühapäeviti 10.00 ja 12.00, korea keeles 17.00',[[0,[0],'10:00'],[0,[0],'12:00']]],
+kalju:['Kalju (Kalamaja)',L,'Kalju 1, Tallinn','','https://kalju.ee','Pühapäeviti 11.00, tõlge inglise keelde',[[0,[0],'11:00']]],
+tmetod:['Tallinna metodisti kirik',L,'Narva mnt 51, Tallinn','','https://www.metodistikirik.ee','Pühapäeviti 10.00, tõlge inglise keelde',[[0,[0],'10:00']]],
+tmaarja:['Tartu Maarja',D,'Pepleri 1, Tartu','734 1111','https://tartumaarja.eelk.ee','Pühapäeviti 12.00',[[0,[0],'12:00']]],
+pauluse:['Tartu Pauluse',D,'Riia 27, Tartu','5550 6363','https://tartupauluse.ee','Pühapäeviti 10.00',[[0,[0],'10:00']]],
+peetri:['Tartu Peetri',D,'Narva mnt 104, Tartu','5332 7137','https://tartupeetri.eelk.ee','Pühapäeviti 10.00',[[0,[0],'10:00']]],
+ujaani:['Tartu Ülikooli-Jaani',D,'Jaani 5, Tartu','744 2229','https://www.jaanikirik.ee','Pühapäeviti 11.00, kuu viimasel pühapäeval inglise keeles 14.00',[[0,[0],'11:00'],[0,[9],'14:00','inglise keeles']]],
+tsoome:['Tartu Soome kogudus',D,'Veski 35, Tartu','','','Kuu 1. ja 3. pühapäeval 14.00',[[0,[1,3],'14:00']]],
+uspenski:['Tartu Uspenski katedraal',D,'Magasini 1, Tartu','','https://tartu.eoc.ee/teenistused','Ajad kuu kaupa piiskopkonna kavas',[]],
+aleks:['Tartu Pühade Aleksandrite',D,'Sõbra 19a, Tartu','','https://tartu.eoc.ee/teenistused','Ajad kuu kaupa piiskopkonna kavas',[]],
+tkat:['Tartu katoliku kirik',D,'Veski 1, Tartu','742 2735','https://www.neitsimaarja.ee','Pühapäeviti poola keeles 10.30 ja 12.00',[[0,[0],'10:30','poola keeles'],[0,[0],'12:00']]],
+salem:['Tartu Salemi',D,'Kalevi 76, Tartu','','','Tavaaega ma ei leidnud',[]],
+kolgata:['Tartu Kolgata',D,'Veski 40, Tartu','5558 7098','https://kolgata.ee','Pühapäeviti 11.00, vene keeles 13.00',[[0,[0],'11:00'],[0,[0],'13:00','vene keeles']]],
+luuka:['Tartu Püha Luuka',D,'Vallikraavi 16a, Tartu','','https://tartu.metodistikirik.ee','Pühapäeviti 11.00',[[0,[0],'11:00']]]
+};
+// külastusajad: nädalapäevad, algus, lõpp, [hooaja algus, lõpp]
+const VIS=[['toom',[0,2,3,4,5,6],'10:00','16:00'],['pyha',[1,2,3,4,5],'08:00','17:00','05-02','08-31'],['pyha',[0],'14:00','17:00','05-02','08-31']];
+const LU='Luterlik',OG='Õigeusu',KA='Katoliku',BA='Baptisti (EKB)',ME='Metodisti',FULL={[LU]:'Luterlikud kogudused (EELK)',[OG]:'Õigeusu kogudused (EAÕK)',[KA]:'Katoliku kogudused',[BA]:'Evangeeliumi kristlaste ja baptistide kogudused (EKB Liit)',[ME]:'Metodisti kogudused (EMK)'};
+const TY={};for(const [k,l] of [[OG,'nikolai tornimae hellamaa siimeon uspenski aleks'],[KA,'peeterpauli tkat'],[BA,'oleviste kalju salem kolgata'],[ME,'tmetod luuka']])for(const i of l.split(' '))TY[i]=k;
+const type=i=>TY[i]||LU,KEYS=Object.keys(C);
+const J='Jõuluõhtu jumalateenistus',J1='1. jõulupüha jumalateenistus',V='Vana-aasta õhtu jumalateenistus',T='talvekirik, pastoraadi 2. korrus',K='Käina kogukonnamaja',P='pastoraadis';
+// kinnitatud ajad: kuupäev, kell, kirik, mis, koht
+const X=[
+['12-24','15:00','kaarma',J],['12-24','15:00','pyha',J],['12-24','15:00','poide',J],['12-24','15:00','jaani',J],['12-24','15:00','hellamaa','Kristuse sündimise püha õhtuteenistus'],['12-24','15:00','reigi',J],
+['12-24','17:00','karja',J],['12-24','17:00','kihelkonna',J+', laulab segakoor'],['12-24','17:00','valjala',J+', laulab Waldia'],['12-24','17:00','nikolai','Koguöine teenistus'],['12-24','17:00','tornimae','Kristuse sündimise püha õhtuteenistus'],['12-24','17:00','manspae',J],['12-24','17:00','kardla',J],['12-24','17:00','pyhalepa',J],
+['12-24','19:00','muhu',J],['12-24','19:00','emmaste',J],['12-24','19:00','kassari',J],
+['12-25','10:00','valjala',J1,T],['12-25','10:00','nikolai','Kristuse sündimise püha liturgia'],['12-25','11:00','abruka','Jõulujumalateenistus'],['12-25','11:00','karja','Jõulumissa'],['12-25','11:00','kihelkonna',J1],['12-25','11:00','kaina',J1,K],['12-25','11:00','reigi','Kristuse sündimise missa'],['12-25','12:00','muhu',J1],['12-25','15:00','kaarma',J1],['12-25','15:00','pyha',J1],['12-25','15:00','kardla','Kristuse sündimise missa'],['12-25','18:00','emmaste','Õhtupalvus'],
+['12-26','11:00','emmaste','Kristuse sündimise missa ja jõululaud','pastoraadi kabelis'],['12-26','17:00','nikolai','Koguöine teenistus'],['12-26','18:00','emmaste','Õhtupalvus'],
+['12-27','10:00','nikolai','Liturgia'],['12-27','11:00','kihelkonna','Jumalateenistus'],['12-27','11:00','valjala','Apostel Johannese päeva teenistus',T],['12-27','11:00','kaina','Jumalateenistus armulauaga',K],['12-27','13:00','pyhalepa','Jumalateenistus armulauaga'],['12-27','14:00','muhu','Apostel Johannese päeva teenistus'],['12-27','15:00','kardla','Apostel Johannese päeva missa'],
+['12-31','15:00','kaarma',V,P],['12-31','15:00','pyha',V],['12-31','17:00','karja','Vana-aasta õhtu missa'],['12-31','17:00','kihelkonna',V],['12-31','17:00','valjala',V,T],['12-31','18:00','emmaste','Õhtupalvus'],['12-31','19:00','muhu',V],
+['01-01','00:20','kihelkonna','Uusaasta palvus, küünalde süütamine'],['01-03','11:00','kihelkonna','Jumalateenistus',P],['01-10','10:00','kihelkonna','Kolmekuningapäeva jumalateenistus',P],['01-17','11:00','kihelkonna','Jumalateenistus',P],['01-24','11:00','kihelkonna','Jumalateenistus',P],['01-31','11:00','kihelkonna','Jumalateenistus',P],
+['12-24','10:00','tmaarja','Saksakeelne jõulujumalateenistus'],
+['12-24','12:00','tjaani','Armulauaga palvus'],
+['12-24','15:00','tjaani','Jõulukontsert'],
+['12-24','16:00','tjaani',J],
+['12-24','18:00','tjaani',J],
+['12-25','10:00','tjaani',J1],
+['12-27','10:00','tjaani','Jumalateenistus armulauaga'],
+['12-30','13:00','tjaani','Hardushetk'],
+['12-31','12:00','tjaani','Aastalõpupalvus armulauaga'],
+['12-31','17:00','tjaani',V],
+['01-01','12:00','tjaani','Uusaasta palvus armulauaga'],
+['01-03','10:00','tjaani','Jumalateenistus armulauaga'],
+['12-24','16:00','toom','Jõulumuusika „Püha öö, jõuluöö“'],
+['12-24','17:00','toom',J],
+['12-25','11:00','toom','Jõulupüha missa'],
+['12-25','17:00','toom','Jõulupüha kontsert, tasuta'],
+['12-26','12:00','toom','2. jõulupüha sõnajumalateenistus'],
+['12-26','14:00','toom','Orelipooltund'],
+['12-27','11:00','toom','Missa'],
+['12-31','17:00','toom','Vana-aasta õhtu missa'],
+['01-01','12:00','toom','Uusaasta missa'],
+['01-02','12:00','toom','Orelipooltund'],
+['01-03','11:00','toom','Missa'],
+['01-09','12:00','toom','Orelipooltund'],
+['12-24','11:00','vaimu','Venekeelne jõulujumalateenistus'],
+['12-24','13:00','vaimu','Ingliskeelne jõuluõhtu jumalateenistus'],
+['12-24','15:00','vaimu','Saint-Saënsi „Jõuluoratoorium“'],
+['12-24','17:00','vaimu',J],
+['12-25','11:00','vaimu',J1],
+['12-25','13:00','vaimu','Ingliskeelne jõulupüha jumalateenistus'],
+['12-27','11:00','vaimu','Jumalateenistus armulauaga'],
+['12-27','13:00','vaimu','Ingliskeelne jumalateenistus'],
+['12-28','18:00','vaimu','Muusikaline hetk'],
+['12-29','19:00','vaimu','Taizé palvus'],
+['12-31','15:00','vaimu',V],
+['01-03','11:00','vaimu','Jumalateenistus armulauaga'],
+['01-03','13:00','vaimu','Ingliskeelne kolmekuningapäeva jumalateenistus'],
+['01-03','15:00','vaimu','Lätikeelne jumalateenistus'],
+['12-24','15:00','mihkli','Soomekeelne jõuluhardus'],
+['12-24','23:00','mihkli','Rahvusvaheline jõuluöö missa'],
+['12-25','10:00','mihkli','Soomekeelne jõulupüha jumalateenistus'],
+['12-25','12:00','mihkli','Rootsikeelne jõulupüha jumalateenistus'],
+['12-25','15:00','mihkli','Saksakeelne jõulupüha jumalateenistus'],
+['12-27','12:00','mihkli','Rootsikeelne jumalateenistus'],
+['12-24','13:00','kaarli','Jõululaupäeva perejumalateenistus'],
+['12-24','15:00','kaarli','Jõulumuusika'],
+['12-24','16:00','kaarli',J],
+['12-24','17:30','kaarli','Jõulumuusika'],
+['12-24','18:00','kaarli',J],
+['12-24','22:00','kaarli','Jõululaupäeva missa'],
+['12-25','10:00','kaarli','1. jõulupüha missa'],
+['12-26','12:00','kaarli','2. jõulupüha missa'],
+['12-27','10:00','kaarli','Missa'],
+['12-28','13:00','kaarli','Missa'],
+['12-31','15:00','kaarli','Vana-aasta missa'],
+['01-01','12:00','kaarli','Uusaasta missa'],
+['01-03','10:00','kaarli','Missa'],
+['01-04','13:00','kaarli','Missa'],
+['01-05','17:30','kaarli','Muusikaõhtu'],
+['12-24','16:00','nomme',J],
+['12-24','18:00','nomme',J],
+['12-24','20:00','nomme',J],
+['12-25','10:30','nomme',J1],
+['12-27','10:30','nomme','Jumalateenistus armulauaga'],
+['12-31','16:00','nomme',V],
+['01-03','10:30','nomme','Jumalateenistus armulauaga'],
+['12-24','15:30','peeteli','Kammerkoori kontsert'],
+['12-24','16:00','peeteli',J],
+['12-24','16:00','mustamae',J],
+['12-25','12:00','mustamae',J1],
+['01-06','18:00','mustamae','Kolmekuningapäeva jumalateenistus'],
+['12-24','18:00','lasna','Venekeelne jõuluõhtu palvus'],
+['12-25','14:00','lasna','Jõulupüha missa, eesti ja vene keeles'],
+['12-27','11:00','lasna','Venekeelne missa'],
+['12-27','14:00','lasna','Eestikeelne missa'],
+['12-31','18:00','lasna','Venekeelne vana-aasta palvus'],
+['01-03','11:00','lasna','Venekeelne missa'],
+['01-03','14:00','lasna','Eestikeelne missa'],
+['12-24','16:00','siimeon','Õhtuteenistus ja liturgia'],
+['12-26','17:00','siimeon','Vigiilia'],
+['12-27','10:00','siimeon','Liturgia'],
+['01-01','10:00','siimeon','Liturgia'],
+['01-02','17:00','siimeon','Vigiilia'],
+['01-03','10:00','siimeon','Liturgia'],
+['01-05','17:00','siimeon','Vigiilia'],
+['01-06','10:00','siimeon','Liturgia ja suur veepühitsus'],
+['12-24','08:00','peeterpauli','Eestikeelne missa'],
+['12-24','17:00','peeterpauli','Venekeelne eelõhtumissa'],
+['12-24','22:00','peeterpauli','Eestikeelne kesköömissa'],
+['12-25','10:00','peeterpauli','Poolakeelne missa'],
+['12-25','12:00','peeterpauli','Eestikeelne missa'],
+['12-25','14:00','peeterpauli','Venekeelne missa'],
+['12-25','16:00','peeterpauli','Ingliskeelne missa'],
+['12-26','08:00','peeterpauli','Eestikeelne missa'],
+['12-26','18:00','peeterpauli','Ingliskeelne missa'],
+['12-27','10:00','peeterpauli','Poolakeelne missa'],
+['12-27','11:30','peeterpauli','Eestikeelne missa'],
+['12-27','15:30','peeterpauli','Ladinakeelne missa'],
+['12-27','18:00','peeterpauli','Venekeelne missa'],
+['12-31','08:00','peeterpauli','Eestikeelne missa'],
+['12-31','17:00','peeterpauli','Eestikeelne tänumissa'],
+['01-01','10:00','peeterpauli','Poolakeelne missa'],
+['01-01','11:30','peeterpauli','Eestikeelne missa'],
+['01-01','18:00','peeterpauli','Venekeelne missa'],
+['01-02','08:00','peeterpauli','Eestikeelne missa'],
+['01-02','18:00','peeterpauli','Ingliskeelne missa'],
+['01-03','10:00','peeterpauli','Poolakeelne missa'],
+['01-03','11:30','peeterpauli','Eestikeelne missa'],
+['01-03','18:00','peeterpauli','Venekeelne missa'],
+['01-10','10:00','peeterpauli','Poolakeelne missa'],
+['01-10','11:30','peeterpauli','Eestikeelne missa'],
+['01-10','15:30','peeterpauli','Ladinakeelne missa'],
+['01-10','18:00','peeterpauli','Venekeelne missa'],
+['12-24','15:30','oleviste','Jõulumuusika'],
+['12-24','16:00','oleviste',J],
+['12-25','12:00','oleviste',J1],
+['12-26','12:00','oleviste','Kontsert-jumalateenistus vähekindlustatutele'],
+['12-27','10:00','oleviste','Ristimisjumalateenistus ja koguduse päev'],
+['12-31','17:00','oleviste','Jumalateenistus ja palveõhtu'],
+['12-31','23:00','oleviste','Aastavahetuse palveteenistus'],
+['12-24','16:00','tmaarja',J+', ERRi otseülekanne, kohal olla 15.50'],
+['12-25','12:00','tmaarja',J1],
+['12-27','12:00','tmaarja','Apostel Johannese päeva teenistus'],
+['12-31','23:30','tmaarja','Aastalõpupalvus'],
+['01-01','12:00','tmaarja','Uusaasta jumalateenistus'],
+['01-03','12:00','tmaarja','Jumalateenistus'],
+['01-06','17:30','tmaarja','Kolmekuningapäeva jumalateenistus'],
+['12-24','16:00','pauluse',J],
+['12-25','10:00','pauluse',J1],
+['12-25','12:00','pauluse','Laste ja perede jumalateenistus'],
+['12-26','10:00','pauluse','2. jõulupüha jumalateenistus'],
+['12-27','10:00','pauluse','Jumalateenistus'],
+['12-24','17:00','peetri',J],
+['12-25','10:00','peetri',J1],
+['12-31','17:00','peetri',V],
+['12-24','15:00','ujaani','Jõululaupäeva jumalateenistus, laulab Cantate Domino'],
+['12-24','17:00','ujaani',J],
+['12-25','11:00','ujaani',J1],
+['12-25','13:00','ujaani','Ingliskeelne jõulupüha missa'],
+['12-27','11:00','ujaani','Jumalateenistus armulauaga'],
+['12-31','11:00','ujaani','Ingliskeelne aastalõpumissa'],
+['12-31','17:00','ujaani',V],
+['12-24','09:00','aleks','Kuninglikud tunnid'],
+['12-24','16:00','aleks','Õhtuteenistus'],
+['12-25','10:00','aleks','Liturgia'],
+['12-26','18:00','aleks','Õhtuteenistus'],
+['12-27','10:00','aleks','Liturgia'],
+['12-30','18:00','aleks','Palveteenistus Jumalaemale'],
+['12-31','18:00','aleks','Õhtuteenistus'],
+['12-24','17:00','uspenski','Koguöine teenistus'],
+['12-25','10:00','uspenski','Liturgia'],
+['12-26','10:00','uspenski','Eestikeelne liturgia'],
+['12-26','17:00','uspenski','Koguöine teenistus'],
+['12-27','10:00','uspenski','Liturgia'],
+['12-24','16:00','salem',J],
+['12-25','12:00','salem',J1],
+['12-24','16:00','kolgata',J],
+['12-28','08:00','peeterpauli','Eestikeelne missa'],
+['12-28','18:00','peeterpauli','Eestikeelne missa'],
+['12-29','08:00','peeterpauli','Eestikeelne missa'],
+['12-29','18:00','peeterpauli','Eestikeelne missa'],
+['12-30','08:00','peeterpauli','Eestikeelne missa'],
+['12-30','18:00','peeterpauli','Eestikeelne missa'],
+['01-04','08:00','peeterpauli','Eestikeelne missa'],
+['01-04','18:00','peeterpauli','Eestikeelne missa'],
+['01-05','08:00','peeterpauli','Eestikeelne missa'],
+['01-05','18:00','peeterpauli','Eestikeelne missa'],
+['01-06','08:00','peeterpauli','Eestikeelne missa'],
+['01-06','18:00','peeterpauli','Eestikeelne missa'],
+['12-25','15:00','tjaani','1. jõulupüha kontsert','',2],
+['12-26','19:00','tjaani','Koit Toome ja Karl-Erik Taukar, jõulukontsert','',2],
+['12-27','19:00','tjaani','Kontsert, kava teatamata','',2],
+['12-30','19:00','tjaani','Birgit Sarrap ja Marek Sadam, kontsert „Lumevalgest lumevalgem“','',2],
+['01-27','19:00','tjaani','Glassi, Richteri ja Einaudi tribuutkontsert: orel, gongid, sopran','',2],
+['12-27','17:00','toom','Kontsert „Vita Christi“, Orthodox Singers, dirigent Valeri Petrov','',2],
+['01-01','16:00','toom','bachFesti uusaastakontsert, dirigent Jaan Ots','',2],
+['01-03','18:00','toom','bachFesti kontsert „Tuuleiil roosipuus“, Tanel-Eiko Novikov ja Aare-Paul Lattik','',2],
+['01-05','18:00','toom','bachFesti kontsert „Roueni müsteerium“, Jean-Baptiste Monnot','',2],
+['12-25','18:00','kaarli','Rolf Roosalu kontsert „Pühad põues“','',2],
+['12-26','19:00','kaarli','Les Bohèmes, kontsert „Tribute to Three Tenors“','',2],
+['12-29','19:00','kaarli','Inese jõuluajakontsert „Kus kulgeb kuu“','',2],
+['12-30','19:00','kaarli','Koit Toome ja Karl-Erik Taukar, jõulukontsert','',2],
+['12-25','19:00','peetri','Koit Toome ja Karl-Erik Taukar, jõulukontsert','',2],
+['12-28','19:00','peetri','Inese jõuluajakontsert „Kus kulgeb kuu“','',2],
+['12-25','19:00','ujaani','Valter Soosalu pühadekontsert','',1],
+['12-26','18:00','ujaani','Arsise kellade jõulukontsert „Hõbedane jõulurapsoodia“','',2],
+['12-30','19:00','ujaani','Glassi, Richteri ja Einaudi tribuutkontsert: orel, gongid, sopran','',2],
+['12-26','18:00','kardla','Eleryn Tiidu ja Jüri Pootsmanni kontsert, välja müüdud','',2]
+].map(x=>[(x[0]<'06'?'2027-':'2026-')+x[0],...x.slice(1)]);
+const MUS=/kontsert(?!-jum)|jõulumuusika|orelipool|muusika(õhtu|line)|oratoorium/i;
+const until={nikolai:'2026-12-27',kihelkonna:'2027-01-31'};
+for(const i of ['kaarma','karja','valjala','muhu','poide','emmaste','manspae','kaina','kassari','kardla','pyhalepa','reigi'])until[i]='2026-12-31';
+Object.assign(until,{toom:'2027-01-03',kaarli:'2027-01-05',tjaani:'2027-01-03',vaimu:'2027-01-03',mihkli:'2026-12-31',nomme:'2027-01-03',mustamae:'2026-12-31',siimeon:'2027-01-06',peeterpauli:'2027-01-10',oleviste:'2026-12-31',tmaarja:'2027-01-03',pauluse:'2026-12-27',peetri:'2026-12-31',ujaani:'2026-12-31'});
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const dot=t=>t.replace(':','.').replace(/^0(\d)/,'$1');
+const now=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Tallinn',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{d:`${p.year}-${p.month}-${p.day}`,m:+p.hour*60+ +p.minute}};
+const add=(d,n)=>{const x=new Date(d+'T12:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const wd=d=>new Date(d+'T12:00Z').getUTCDay(),mins=t=>+t.slice(0,2)*60+ +t.slice(3);
+const W=['pühapäev','esmaspäev','teisipäev','kolmapäev','neljapäev','reede','laupäev'],WS='P E T K N R L'.split(' '),MN='jaanuar veebruar märts aprill mai juuni juuli august september oktoober november detsember'.split(' ');
+const FEAST={'12-24':'jõululaupäev','12-25':'1. jõulupüha','12-26':'2. jõulupüha','12-31':'vana-aasta õhtu','01-01':'uusaasta','01-06':'kolmekuningapäev'};
+const on=d=>{const r=X.filter(x=>x[0]===d).map(x=>({t:x[1],i:x[2],n:x[3],p:x[4]||'',ok:1,k:x[5]===2,c:MUS.test(x[3])})),w=wd(d),n=Math.ceil(+d.slice(8)/7),last=add(d,7).slice(5,7)!==d.slice(5,7);
+ for(const i in C)if(!(until[i]>=d))for(const [a,b,t,p] of C[i][6])if(a===w&&(b.includes(0)||b.includes(n)||(last&&b.includes(9))))r.push({t,i,n:'Tavaline teenistuse aeg',p:p||'',ok:0});
+ return r.sort((a,b)=>a.t.localeCompare(b.t)||KEYS.indexOf(a.i)-KEYS.indexOf(b.i))};
+let st={d:'',r:'Kõik',k:'Kõik',m:'Kõik',q:''};
+const hit=i=>(st.r==='Kõik'||C[i][1]===st.r)&&(st.k==='Kõik'||type(i)===st.k)&&(C[i][0]+' '+C[i][2]).toLowerCase().includes(st.q.trim().toLowerCase());
+const fit=e=>hit(e.i)&&(st.m==='Kõik'||(st.m==='Kontserdid')===!!e.c);
+const links=i=>{const c=C[i];return `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c[0].replace(/ \(.*/,'')+' kirik, '+c[2])}">Kaart</a>`+(c[3]?`<a href="tel:+372${c[3].replace(/ /g,'')}">${c[3]}</a>`:'')+(c[4]?`<a href="${c[4]}">Koduleht</a>`:'')};
+const row=(i,t,ok,c,k)=>`<div class="c"><div><strong>${E(C[i][0])}</strong> <i class="${type(i)===OG?'og':''}">${type(i)}</i>${c?` <i class="ko">Kontsert${k?', piletiga':''}</i>`:''}<br><span>${t}</span>${ok===0?'<br><em>Kinnitamata, kontrolli enne minekut</em>':''}</div><div>${links(i)}</div></div>`;
+const draw=()=>{const z=now();if(!st.d||st.d<z.d)st.d=z.d;
+ let nx,live=on(z.d).filter(e=>fit(e)&&mins(e.t)<=z.m&&z.m<mins(e.t)+60);
+ for(let k=0;k<40&&!nx;k++){const d=add(z.d,k),l=on(d).filter(e=>fit(e)&&(k||mins(e.t)>z.m));if(l.length)nx={k,d,t:l[0].t,l:l.filter(e=>e.t===l[0].t)}}
+ const show=live.length?{t:live.at(-1).t,l:live}:nx;
+ $('win').setAttribute('fill',live.length?'#ffd970':'#5a4470');
+ const wh=!nx||nx.l.every(e=>!e.c)?'teenistus':nx.l.every(e=>e.c)?'kontsert':'teenistus või kontsert';
+ const left=nx?mins(nx.t)-z.m:0;
+ $('lead').textContent=live.length?'Praegu lahti, algas kell':!nx?'Selle otsinguga aegu ei ole':nx.k?`Järgmine ${wh}, ${nx.k===1?'homme':W[wd(nx.d)]+' '+ +nx.d.slice(8)+'.'+ +nx.d.slice(5,7)+'.'}`:`Järgmine ${wh} täna, ${left>=60?Math.floor(left/60)+' h ':''}${left%60} min pärast`;
+ $('nt').textContent=show?dot(show.t):'';$('nn').textContent=show?(n=>n.slice(0,5).join(', ')+(n.length>5?` ja veel ${n.length-5}`:''))([...new Set(show.l.map(e=>C[e.i][0].replace(/ \(.*/,'')))]):'';
+ $('days').innerHTML=Array.from({length:21},(_,k)=>{const d=add(z.d,k),n=on(d).filter(e=>fit(e)).length;return `<button data-d="${d}" class="${n?'':'none'}" aria-pressed="${d===st.d}" aria-label="${W[wd(d)]} ${+d.slice(8)}. ${MN[d.slice(5,7)-1]}, ${n} sündmust">${k?WS[wd(d)]:'Täna'}<b>${+d.slice(8)}.${+d.slice(5,7)}</b>${n||'–'}</button>`}).join('');
+ $('reg').innerHTML=['Kõik',S,M,H,L,D].map(r=>`<button data-r="${r}" aria-pressed="${r===st.r}">${r==='Kõik'?'Kõik kohad':r}</button>`).join('');
+ $('kind').innerHTML=['Kõik',LU,OG,KA,BA,ME].map(k=>`<button data-k="${k}" aria-pressed="${k===st.k}">${k==='Kõik'?'Kõik kogudused':k}</button>`).join('');
+ $('what').innerHTML=['Kõik','Teenistused','Kontserdid'].map(m=>`<button data-m="${m}" aria-pressed="${m===st.m}">${m==='Kõik'?'Kõik sündmused':m}</button>`).join('');
+ const d=st.d,f=FEAST[d.slice(5)],l=on(d).filter(e=>fit(e)),w=W[wd(d)];
+ $('dt').textContent=`${w[0].toUpperCase()+w.slice(1)}, ${+d.slice(8)}. ${MN[d.slice(5,7)-1]}${f?', '+f:''}`;
+ const vis=VIS.filter(v=>st.m!=='Kontserdid'&&v[1].includes(wd(d))&&(!v[4]||d.slice(5)>=v[4]&&d.slice(5)<=v[5])&&hit(v[0]));
+ $('list').innerHTML=(vis.length?`<section class="slot"><h3 class="v">Külastajatele lahti</h3><div>${vis.map(v=>row(v[0],`${dot(v[2])}–${dot(v[3])}${d===z.d&&z.m>=mins(v[2])&&z.m<mins(v[3])?', <em>praegu lahti</em>':''}<br>${E(C[v[0]][2])}`)).join('')}</div></section>`:'')+([...new Set(l.map(e=>e.t))].sort((x,y)=>{const o=t=>d===z.d&&z.m-mins(t)>=60?1:0;return o(x)-o(y)||x.localeCompare(y)}).map(t=>{const a=d===z.d?z.m-mins(t):-1,past=a>=60;return `<section class="slot${past?' past':''}"><h3>${dot(t)}${past?'<small>alanud varem</small>':a>=0?'<small>praegu lahti</small>':''}</h3><div>${l.filter(e=>e.t===t).map(e=>row(e.i,E(e.n)+(e.p?', '+E(e.p):'')+'<br>'+E(C[e.i][2]),e.ok,e.c,e.k)).join('')}</div></section>`}).join('')||'<p>Sel päeval ei ole valitud kirikutes ühtegi teadaolevat teenistust ega kontserti.</p>');
+ const has=new Set(on(d).map(e=>e.i)),ms=st.m!=='Kontserdid'&&['12-24','12-25'].includes(d.slice(5))?Object.keys(C).filter(i=>C[i][6].length&&!until[i]&&!has.has(i)&&hit(i)):[];
+ $('miss').hidden=!ms.length;$('ml').innerHTML=ms.map(i=>row(i,E(C[i][2]))).join('');
+ $('all').innerHTML=Object.keys(FULL).map(k=>{const a=Object.keys(C).filter(i=>type(i)===k&&hit(i));return a.length?`<h3>${FULL[k]}, ${a.length}</h3><div class="g">${a.map(i=>`<article><h4>${E(C[i][0])}</h4><p class="r">${E(C[i][5])}</p><p>${E(C[i][2])}</p><div class="links">${links(i)}</div></article>`).join('')}</div>`:''}).join('')||'<p>Sellist kirikut nimekirjas ei ole.</p>';
+};
+const redraw=()=>{const I=['days','reg','kind','what'],s=I.map(i=>$(i).scrollLeft);draw();I.forEach((i,k)=>$(i).scrollLeft=s[k])};
+const save=()=>{try{localStorage.setItem('kirik-saar',st.r);localStorage.setItem('kirik-tyyp',st.k);localStorage.setItem('kirik-mis',st.m)}catch{}};
+$('days').onclick=e=>{const b=e.target.closest('button');if(b){st.d=b.dataset.d;redraw();document.querySelector(`[data-d="${st.d}"]`).focus({preventScroll:true})}};
+$('reg').onclick=e=>{const b=e.target.closest('button');if(b){st.r=b.dataset.r;save();redraw();document.querySelector(`[data-r="${st.r}"]`).focus({preventScroll:true})}};
+$('kind').onclick=e=>{const b=e.target.closest('button');if(b){st.k=b.dataset.k;save();redraw();document.querySelector(`[data-k="${st.k}"]`).focus({preventScroll:true})}};
+$('what').onclick=e=>{const b=e.target.closest('button');if(b){st.m=b.dataset.m;save();redraw();document.querySelector(`[data-m="${st.m}"]`).focus({preventScroll:true})}};
+$('q').oninput=e=>{st.q=e.target.value;redraw()};
+try{const r=localStorage.getItem('kirik-saar');if([S,M,H,L,D].includes(r))st.r=r;const k=localStorage.getItem('kirik-tyyp');if(FULL[k])st.k=k;const m=localStorage.getItem('kirik-mis');if(['Teenistused','Kontserdid'].includes(m))st.m=m}catch{}
+const start=x=>{if(x&&x.r)st={...st,...x};$('q').value=st.q;draw()};
+start();
+let key='';setInterval(()=>{const z=now(),k=z.d+z.m;if(k!==key&&!$('days').contains(document.activeElement)&&!$('list').contains(document.activeElement)){key=k;redraw()}},15000);
+}
+</script>
+</body>
+</html>
