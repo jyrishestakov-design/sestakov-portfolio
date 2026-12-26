@@ -29,4 +29,5 @@ jobs:
           git -c user.name=kirikud -c user.email=kirikud@users.noreply.github.com commit -qm "Ajad $(date +%F)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" kirikud-ajad
       - name: Hoia ajakava töös
-        run: curl -sf -X PUT -H "Authorization: Bearer ${{ github.token }}" "https://api.github.com/repos/${{ github.repository }}/actions/workflows/kirikud-ajad.yml/enable" || true
+        run: |
+          curl -sf -X PUT -H "Authorization: Bearer ${{ github.token }}" "https://api.github.com/repos/${{ github.repository }}/actions/workflows/kirikud-ajad.yml/enable" || true
