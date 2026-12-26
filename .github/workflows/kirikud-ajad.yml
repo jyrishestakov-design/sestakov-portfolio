@@ -21,10 +21,11 @@ jobs:
         run: |
           curl -sf "https://raw.githubusercontent.com/${{ github.repository }}/kirikud-ajad/ajad.json" -o vana.json || rm -f vana.json
           mkdir valmis
-          python3 scripts/kirikud_ajad.py vana.json valmis/ajad.json
+          python3 -V; python3 scripts/kirikud_ajad.py vana.json valmis/ajad.json 2>&1 | tee valmis/logi.txt
+          test -s valmis/ajad.json || cp vana.json valmis/ajad.json || true
       - name: Pane harusse kirikud-ajad
         run: |
-          cd valmis && git init -q -b kirikud-ajad && git add ajad.json
+          cd valmis && git init -q -b kirikud-ajad && git add .
           git -c user.name=kirikud -c user.email=kirikud@users.noreply.github.com commit -qm "Ajad $(date +%F)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" kirikud-ajad
       - name: Hoia ajakava töös
