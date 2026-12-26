@@ -1,0 +1,31 @@
+name: Kirikute ajad
+on:
+  schedule:
+    - cron: '23 3 * * *'
+    - cron: '23 13 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/kirikud_ajad.py', 'scripts/kirikud_alg.json', '.github/workflows/kirikud-ajad.yml']
+permissions:
+  contents: write
+  actions: write
+concurrency: kirikud-ajad
+jobs:
+  uuenda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kogu ajad
+        run: |
+          curl -sf "https://raw.githubusercontent.com/${{ github.repository }}/kirikud-ajad/ajad.json" -o vana.json || rm -f vana.json
+          mkdir valmis
+          python3 scripts/kirikud_ajad.py vana.json valmis/ajad.json
+      - name: Pane harusse kirikud-ajad
+        run: |
+          cd valmis && git init -q -b kirikud-ajad && git add ajad.json
+          git -c user.name=kirikud -c user.email=kirikud@users.noreply.github.com commit -qm "Ajad $(date +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" kirikud-ajad
+      - name: Hoia ajakava töös
+        run: curl -sf -X PUT -H "Authorization: Bearer ${{ github.token }}" "https://api.github.com/repos/${{ github.repository }}/actions/workflows/kirikud-ajad.yml/enable" || true
