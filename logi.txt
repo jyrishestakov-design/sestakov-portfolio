@@ -1,0 +1,15 @@
+  eelk-advent-Saarte: 0 tulevast, 0 uut
+  eelk-advent-Tallinna: 15 tulevast, 0 uut
+  eelk-advent-Tartu: 2 tulevast, 0 uut
+  eelk-ypyhad-Saarte: 0 tulevast, 0 uut
+  eelk-ypyhad-Tallinna: 0 tulevast, 0 uut
+  eelk-ypyhad-Tartu: 0 tulevast, 0 uut
+  eaok: 4 tulevast, 0 uut
+  eaok-tartu: 38 tulevast, 0 uut
+  oleviste: 10 tulevast, 0 uut
+  kihelkonna: 53 tulevast, 0 uut
+  pyha: 4 tulevast, 0 uut
+  piletilevi: 10 tulevast, 0 uut
+  saaremaa: 0 tulevast, 0 uut
+  hiiumaa: 0 tulevast, 0 uut
+150 aega, allikaid korras 14 / 14
